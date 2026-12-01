@@ -8,17 +8,22 @@
   thead {
     /* The header row is its own band — it has to read as a divider between whatever
        sits above the table (card head, toolbar, filters) and the first data row. */
-    background: var(--ntn-surface-2);
+    background: var(--ntn-table-head-fill);
   }
   th {
     padding: calc(var(--ntn-row-pad-y) - 2px) var(--ntn-space-4); text-align: left; white-space: nowrap; user-select: none;
-    border-bottom: 1px solid var(--ntn-border-default);
+    border-bottom: 1px solid var(--ntn-table-rule);
     font-size: var(--ntn-font-size-xs); font-weight: var(--ntn-weight-medium); color: var(--ntn-text-muted);
 
     i { font-size: 12px; color: var(--ntn-text-disabled); margin-left: var(--ntn-space-1); }
     &[aria-sort] { cursor: pointer; color: var(--ntn-text-secondary); }
     &[aria-sort="ascending"] i, &[aria-sort="descending"] i { color: var(--ntn-accent-300); }
   }
+  tfoot :is(td, th) { border-top: 1px solid var(--ntn-table-rule); border-bottom: 0; }
+  // A footer row or a card foot under the table opens on the head's rule; the last body row drops
+  // its own so the two never stack (a collapsed border from the row above would win the colour).
+  &:has(tfoot) tbody tr:last-child td { border-bottom-color: var(--ntn-table-rule); }
+  &:has(+ .ntn-card__foot) tbody tr:last-child td { border-bottom: 0; }
   td { padding: var(--ntn-row-pad-y) var(--ntn-space-4); border-bottom: 1px solid var(--ntn-border-subtle); color: var(--ntn-text-secondary); vertical-align: middle; }
   tbody tr {
     transition: tr(background);
@@ -30,16 +35,30 @@
   &__primary { color: var(--ntn-text-primary); font-weight: var(--ntn-weight-medium); }
   &__actions { text-align: right; white-space: nowrap; }
   &__empty { padding: 34px var(--ntn-space-4); text-align: center; color: var(--ntn-text-muted); }
-  &--zebra tbody {
-    tr:nth-child(even) {
-      background: var(--ntn-alpha-ink-04);
-
-      &:hover { background: var(--ntn-surface-hover); }
-    }
-    td { border-bottom: 0; }
+  // Bevel: a raised header. Lit from above, each cell with a lit left edge and a shaded right.
+  &--bevel {
+    --ntn-table-rule: var(--ntn-table-head-rule);
+    thead { background-image: var(--ntn-table-head-bg); }
+    thead th { font-weight: var(--ntn-weight-semibold); }
+    // Collapsed borders merge into one line, so the lit edge is an inset shadow beside the shaded border.
+    thead th:not(:first-child) { box-shadow: inset 1px 0 0 var(--ntn-table-head-hi); }
+    thead th:not(:last-child) { border-right: 1px solid var(--ntn-table-head-lo); }
+  }
+  // Striped: odd rows sit a step darker than the faint even fill, and a 1px rule divides the
+  // rows. Hover is stronger than either stripe; selection wins over all three (same
+  // specificity, later in source). The last row keeps the table's closing rule.
+  &--striped tbody {
+    tr:nth-child(odd) { background: var(--ntn-table-stripe-odd); }
+    tr:nth-child(even) { background: var(--ntn-table-stripe); }
+    tr:hover { background: var(--ntn-table-row-hover); }
+    tr[aria-selected="true"] { background: var(--ntn-accent-softer); }
+    td { border-bottom: 1px solid var(--ntn-table-row-rule); }
     tr:last-child td { border-bottom: 1px solid var(--ntn-border-subtle); }
   }
 }
+.ntn-table + .ntn-card__foot { border-top-color: var(--ntn-table-rule); }
+.ntn-table--bevel + .ntn-card__foot { border-top-color: var(--ntn-table-head-rule); }
+
 /* Inside a card the outer cells line up with the card's own gutter. */
 .ntn-card--flush .ntn-table {
   th:first-child, td:first-child { padding-left: var(--ntn-gutter); }

@@ -6,6 +6,50 @@ renamed or removed class names and tokens.
 
 ## [Unreleased]
 
+### Added
+- **Bevelled table head (`ntn-table--bevel`).** A raised header row: a gradient lit from above,
+  a lit left edge and a shaded right edge on each cell, a closing rule and semibold labels.
+  It reads the new `--ntn-table-head-bg`, `--ntn-table-head-hi`, `--ntn-table-head-lo` and
+  `--ntn-table-head-rule` tokens, with light values in the light theme. The gradient is two
+  translucent stops lit like a button face, laid over the head fill. Inside `ntn-glass` the band
+  keeps the glass tint.
+  (NTN-56)
+- **Striped table rows (`ntn-table--striped`).** Odd rows take `--ntn-table-stripe-odd`, a step
+  darker than the even rows' `--ntn-table-stripe`. Every row is divided by a 1px
+  `--ntn-table-row-rule` (a white highlight line in light mode). Hover takes the stronger
+  `--ntn-table-row-hover` so it reads over both stripes, and `aria-selected` wins over all three.
+  It combines with `--bevel`. (NTN-56)
+
+### Changed
+- **Cards draw a `--ntn-border-default` border in light mode.** The 8% ink hairline all but
+  vanished on light surfaces, above all on amber's warm paper. `.ntn-card` now reads the new
+  `--ntn-card-border` token. It stays the hairline in dark mode, where that already reads well,
+  and is `--ntn-border-default` in light, so it follows each theme's border colour. Stat,
+  accordion, modal and `ntn-edge` keep the hairline. An interactive card's hover, `--glow` and
+  `--processing` still set their own border. Every light-mode card looks different after
+  upgrading. (NTN-57)
+- **Table heads are darker.** A table's header band reads the new `--ntn-table-head-fill`, a
+  translucent wash darker than the surface (`rgba(0,0,0,0.10)` in light mode, `0.20` in dark),
+  in place of `--ntn-surface-2`. Being translucent, it takes on a theme's paper (amber stays warm).
+  Inside `ntn-glass` the head keeps the glass tint. Every table looks different after upgrading.
+  (NTN-56)
+- **A table head closes on a stronger rule, and a footer opens on it.** The rule under every
+  `th` reads the new `--ntn-table-rule`: `#9494949c` in light mode (it was `--ntn-border-default`),
+  unchanged in dark. A `<tfoot>` row and a `ntn-card__foot` right after a `.ntn-table` take the
+  same rule as their top border, and the last body row drops its own. In `--bevel` that rule is
+  `--ntn-table-head-rule`: `#9494949c` in light, `--ntn-border-default` in dark. (NTN-56)
+- **Card heads are a band.** Every `ntn-card__head` paints the new `--ntn-card-band` token (2%
+  ink), takes the engraved rule underneath with the tighter bottom padding, and rounds its own
+  top corners. A head holding only an `ntn-eyebrow` takes `--ntn-space-3` vertical padding. A
+  tab strip heading a card (`.ntn-card > .ntn-tabs:first-child`, or the first child of a flush
+  card's body) paints the same band. Pill and vertical tabs don't. Every card head looks
+  different after upgrading. (NTN-58)
+
+### Removed
+- **`ntn-table--zebra`.** Use `ntn-table--striped`, which also keeps a selected even row
+  highlighted. `--zebra`'s stripe used to cover the selection. (NTN-56)
+- **`ntn-card__head--divided`.** Every head is divided now, so drop the class. (NTN-58)
+
 ## 1.17.2 — 2026-11-10
 
 ### Fixed

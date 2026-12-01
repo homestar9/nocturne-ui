@@ -428,15 +428,25 @@ once a star is chosen. Render `checked` on the value-0 radio when there is no ra
 ## Card — `ntn-card`
 
 Elements: `__head` `__title` `__sub` `__actions` `__body` `__foot`.
-Modifiers: `--flush` (body padding 0 — use for tables; its `__head` gets a rule underneath
-automatically), `--interactive`. On any other card, add the rule yourself with
-`ntn-card__head--divided`.
+Modifiers: `--flush` (body padding 0, for tables), `--interactive`.
+
+Every `__head` is a band. It paints `--ntn-card-band` (2% ink), is closed by the engraved rule,
+and rounds its own top corners. There is no `__head--divided`: every head is divided. A head
+that holds only an eyebrow (`<div class="ntn-card__head"><div class="ntn-eyebrow">Tags</div></div>`)
+takes a tighter band, so the small label doesn't sit in one sized for a title. Use it where a
+subtle label is right, and `__heading > __title` where an eyebrow would get lost.
+
+A tab strip heading a card paints the same band: `.ntn-card > .ntn-tabs:first-child`, or, in a
+flush card, `.ntn-card__body > .ntn-tabs:first-child` with its panels as sibling
+`role="tabpanel"` sections. The strip's own rule closes the band. Give the strip its padding
+yourself. Pill and vertical tabs don't take the band.
 
 Border effects are **not** card modifiers — see **Border effects** below. `ntn-card--glow` and
 `ntn-card--processing` remain as shorthands for the two most common cases.
 
 Every card, stat, accordion and modal is lit the same way: a translucent hairline frame
-(`--ntn-edge-line-strong`), a dark separation ring, the top-lit sheen (`--ntn-surface-sheen`)
+(`--ntn-edge-line-strong`; a card reads `--ntn-card-border`, which is that hairline in dark mode
+and `--ntn-border-default` in light, so a card reads as a bordered panel on light surfaces), a dark separation ring, the top-lit sheen (`--ntn-surface-sheen`)
 and a lit rim along the top edge. The rim is the host's `::after`, so don't put your own
 `::after` on these blocks. Move the light with `--ntn-edge-light-x` / `-y` (default
 `50% 0%`, the top centre) and its beam with `--ntn-edge-light-size` (default `200px 200px`,
@@ -884,11 +894,25 @@ the `?` means nothing to a screen reader:
 
 A wrapper block; `table`, `th`, `td` are styled by tag. Cell classes: `__num` (right-aligned
 mono), `__primary` (emphasised first column), `__actions` (right-aligned button cell),
-`__empty` (empty-state cell). Modifier: `--zebra`. For a denser table, put
+`__empty` (empty-state cell). Modifiers: `--bevel`, `--striped`; they combine
+(`ntn-table ntn-table--bevel ntn-table--striped`). For a denser table, put
 `data-density="compact"` on the `.ntn-table` (see Density).
-The header row is a filled band (`--ntn-surface-2`) with a stronger rule under it, so it separates
-the table from whatever sits above it. Reach for `--zebra` on long, number-heavy lists; leave
-it off when rows carry badges and avatars.
+The header row is a filled band (`--ntn-table-head-fill`, a wash darker than the surface: 10% black
+in light mode, 20% in dark) with a stronger rule under it (`--ntn-table-rule`, `#9494949c` in light mode), so it separates
+the table from whatever sits above it.
+A `<tfoot>` row, or a `ntn-card__foot` placed right after the `.ntn-table`, opens on that same
+rule, and the last body row drops its own rule so two lines never stack. In a `--bevel` table
+the rule is `--ntn-table-head-rule`.
+
+- `--bevel` raises that band. A two-stop gradient lit from above, like a button face (`--ntn-table-head-bg`, translucent white at the top to translucent black at the foot), lays over the head fill. Each
+  head cell gets a lit left edge (`--ntn-table-head-hi`), a shaded right edge
+  (`--ntn-table-head-lo`) and a closing rule (`--ntn-table-head-rule`), and the labels are
+  semibold. Inside `ntn-glass` the band keeps the glass tint, and only the cell edges draw.
+- `--striped` alternates two fills: odd rows (`--ntn-table-stripe-odd`) sit a step darker than
+  even ones (`--ntn-table-stripe`). A 1px rule (`--ntn-table-row-rule`, a highlight line in light
+  mode) divides every row. Hover takes a stronger fill (`--ntn-table-row-hover`) so it reads over
+  both stripes, and `aria-selected` wins over all three. Reach for it on long, number-heavy lists, and leave it off when rows carry
+  badges and avatars. It replaces `--zebra`, which is gone.
 Sortable headers carry `aria-sort="none|ascending|descending"`. Selection uses
 `data-ntn-select-all` on the header checkbox; rows get `aria-selected` from `nocturne.js`.
 
@@ -1445,6 +1469,12 @@ Tokens that carry theme meaning, when you need them directly:
 | `--ntn-switch-knob` | A switch's off-state knob |
 | `--ntn-alpha-ink-04/06/10` | Wash over the current surface — white on dark, black on light |
 | `--ntn-bg-blur` | Translucent fill behind the sticky top bar |
+| `--ntn-table-head-fill` | Every table's head band, a translucent wash darker than the surface it sits on |
+| `--ntn-table-head-bg`, `-head-hi`, `-head-lo`, `-head-rule` | `ntn-table--bevel`: the head's gradient (a `background-image`), each cell's lit left and shaded right edge, its closing rule |
+| `--ntn-table-rule` | The rule under every table head, and the top border of a `<tfoot>` or a card foot under the table (`--ntn-border-default` in dark, `#9494949c` in light) |
+| `--ntn-table-stripe`, `--ntn-table-stripe-odd`, `--ntn-table-row-rule`, `--ntn-table-row-hover` | `ntn-table--striped`: the even- and odd-row fills (odd a step darker), the 1px rule between rows, the hover fill |
+| `--ntn-card-border` | A card's frame: `--ntn-edge-line-strong` in dark mode, `--ntn-border-default` in light |
+| `--ntn-card-band` | The faint fill behind a card's head, or a tab strip heading a card |
 | `--ntn-accent-line`, `--ntn-success-line`, `--ntn-warning-line`, `--ntn-danger-line`, `--ntn-info-line` | Hairlines for tinted surfaces |
 
 ## Density

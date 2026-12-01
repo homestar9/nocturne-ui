@@ -61,6 +61,22 @@
   --ntn-alpha-ink-06: rgba(255,255,255,0.06);
   --ntn-alpha-ink-10: rgba(255,255,255,0.10);
 
+  /* Table looks (ntn-table--bevel, --striped). The bevelled head stays lit from above in both
+     modes; flipped, it would read as pressed. Each head cell has a lit left edge (hi), a shaded
+     right edge (lo) and a closing rule. Striped rows take a faint fill and a 1px rule. */
+  --ntn-table-head-fill: rgba(0,0,0,0.20);   /* every table's head band: a wash darker than the surface */
+  --ntn-table-head-bg:   linear-gradient(180deg, rgba(255,255,255,0.08), rgba(0,0,0,0.08));   /* lit like a button face: lighter at the top, darker at the foot, over the head fill */
+  --ntn-table-head-hi:   rgba(255,255,255,0.06);
+  --ntn-table-head-lo:   rgba(0,0,0,0.45);
+  --ntn-table-head-rule: var(--ntn-border-default);   /* a darker line vanishes against dark rows */
+  --ntn-table-stripe:    rgba(255,255,255,0.02);
+  --ntn-table-stripe-odd: rgba(0,0,0,0.10);
+  --ntn-table-row-hover: rgba(255,255,255,0.07);
+  --ntn-table-row-rule:  rgba(0,0,0,0.35);
+
+  /* The band behind a card's head, or a tab strip heading a card: fainter than --ntn-alpha-ink-04. */
+  --ntn-card-band: rgba(255,255,255,0.02);
+
   /* A per-person avatar (--ntn-avatar-hue): the OKLCH lightness its gradient starts from */
   --ntn-avatar-lightness: 0.78;
 
@@ -179,6 +195,10 @@
      any fill, glass included, and a theme's ramp gives it its own tint. */
   --ntn-edge-line:        color-mix(in srgb, var(--ntn-n-1000) 5%, transparent);
   --ntn-edge-line-strong: color-mix(in srgb, var(--ntn-n-1000) 8%, transparent);
+  /* A card's frame: the 8% edge in dark mode; light mode swaps in --ntn-border-default, where
+     the edge all but vanishes. */
+  --ntn-card-border:      var(--ntn-edge-line-strong);
+  --ntn-table-rule:       var(--ntn-border-default);   /* a table head's closing rule, and the top of a footer under it */
 
   /* Inner hairlines sit halfway between the raised surfaces */
   --ntn-border-subtle:  color-mix(in srgb, var(--ntn-n-200), var(--ntn-n-300));
