@@ -904,9 +904,10 @@ the table from whatever sits above it.
   head cell gets a lit left edge (`--ntn-table-head-hi`), a shaded right edge
   (`--ntn-table-head-lo`) and a darker closing rule (`--ntn-table-head-rule`), and the labels are
   semibold. Inside `ntn-glass` the band keeps the glass tint, and only the cell edges draw.
-- `--striped` fills even rows (`--ntn-table-stripe`) and divides every row with a 1px rule
-  (`--ntn-table-row-rule`, a highlight line in light mode). Hover and `aria-selected` still win
-  over the stripe. Reach for it on long, number-heavy lists, and leave it off when rows carry
+- `--striped` alternates two fills: odd rows (`--ntn-table-stripe-odd`) sit a step darker than
+  even ones (`--ntn-table-stripe`). A 1px rule (`--ntn-table-row-rule`, a highlight line in light
+  mode) divides every row. Hover takes a stronger fill (`--ntn-table-row-hover`) so it reads over
+  both stripes, and `aria-selected` wins over all three. Reach for it on long, number-heavy lists, and leave it off when rows carry
   badges and avatars. It replaces `--zebra`, which is gone.
 Sortable headers carry `aria-sort="none|ascending|descending"`. Selection uses
 `data-ntn-select-all` on the header checkbox; rows get `aria-selected` from `nocturne.js`.
@@ -1465,7 +1466,7 @@ Tokens that carry theme meaning, when you need them directly:
 | `--ntn-alpha-ink-04/06/10` | Wash over the current surface — white on dark, black on light |
 | `--ntn-bg-blur` | Translucent fill behind the sticky top bar |
 | `--ntn-table-head-bg`, `-head-hi`, `-head-lo`, `-head-rule` | `ntn-table--bevel`: the head's gradient (a `background-image`), each cell's lit left and shaded right edge, its closing rule |
-| `--ntn-table-stripe`, `--ntn-table-row-rule` | `ntn-table--striped`: the even-row fill and the 1px rule between rows |
+| `--ntn-table-stripe`, `--ntn-table-stripe-odd`, `--ntn-table-row-rule`, `--ntn-table-row-hover` | `ntn-table--striped`: the even- and odd-row fills (odd a step darker), the 1px rule between rows, the hover fill |
 | `--ntn-card-border` | A card's frame: `--ntn-edge-line-strong` in dark mode, `--ntn-border-default` in light |
 | `--ntn-card-band` | The faint fill behind a card's head, or a tab strip heading a card |
 | `--ntn-accent-line`, `--ntn-success-line`, `--ntn-warning-line`, `--ntn-danger-line`, `--ntn-info-line` | Hairlines for tinted surfaces |

@@ -13,9 +13,11 @@ renamed or removed class names and tokens.
   `--ntn-table-head-rule` tokens, with light values in the light theme. `themes/mono.css` sets
   the gradient and rule again in pure greys. Inside `ntn-glass` the band keeps the glass tint.
   (NTN-56)
-- **Striped table rows (`ntn-table--striped`).** Even rows take `--ntn-table-stripe`, and every
-  row is divided by a 1px `--ntn-table-row-rule` (a white highlight line in light mode). Hover and
-  `aria-selected` still win over the stripe. It combines with `--bevel`. (NTN-56)
+- **Striped table rows (`ntn-table--striped`).** Odd rows take `--ntn-table-stripe-odd`, a step
+  darker than the even rows' `--ntn-table-stripe`. Every row is divided by a 1px
+  `--ntn-table-row-rule` (a white highlight line in light mode). Hover takes the stronger
+  `--ntn-table-row-hover` so it reads over both stripes, and `aria-selected` wins over all three.
+  It combines with `--bevel`. (NTN-56)
 
 ### Changed
 - **Cards draw a `--ntn-border-default` border in light mode.** The 8% ink hairline all but

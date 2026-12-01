@@ -264,8 +264,11 @@ try {
     && tableLook.some((r) => /th:not\(:first-child\)$/.test(r.sel) && /var\(--ntn-table-head-hi\)/.test(r.body))
     && tableLook.some((r) => /th:not\(:last-child\)$/.test(r.sel) && /var\(--ntn-table-head-lo\)/.test(r.body)),
     'ntn-table--bevel draws the head gradient and each cell\'s lit and shaded edges from tokens');
-  check(tableLook.some((r) => /tr:nth-child\(even\)\[aria-selected=("?)true\1\]$/.test(r.sel) && /var\(--ntn-accent-softer\)/.test(r.body)),
-    'a selected even row stays highlighted over the stripe');
+  const stripedAt = (re) => tableLook.findIndex((r) => r.sel.startsWith('.ntn-table--striped') && re.test(r.sel));
+  const [oddAt, evenAt, hoverAt, selAt] = [/nth-child\(odd\)$/, /nth-child\(even\)$/, /tbody tr:hover$/, /tbody tr\[aria-selected=("?)true\1\]$/].map(stripedAt);
+  check(oddAt >= 0 && evenAt >= 0 && hoverAt > Math.max(oddAt, evenAt) && selAt > hoverAt
+    && /var\(--ntn-table-stripe-odd\)/.test(tableLook[oddAt].body) && /var\(--ntn-table-row-hover\)/.test(tableLook[hoverAt].body),
+    'striped rows: odd and even fills, then a stronger hover, then selection, each winning over the last');
   const rawTable = tableLook.filter((r) => /#[0-9a-f]{3,8}\b|rgba?\(/i.test(r.body)).map((r) => r.sel);
   check(rawTable.length === 0, 'the table looks read tokens, never raw colours' + (rawTable.length ? ': ' + rawTable.join(', ') : ''));
 

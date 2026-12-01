@@ -37,15 +37,14 @@
     th:not(:first-child) { border-left: 1px solid var(--ntn-table-head-hi); }
     th:not(:last-child) { border-right: 1px solid var(--ntn-table-head-lo); }
   }
-  // Striped: even rows take a faint fill, and a 1px rule divides the rows. Hover and selection
-  // still win over the stripe; the last row keeps the table's closing rule.
+  // Striped: odd rows sit a step darker than the faint even fill, and a 1px rule divides the
+  // rows. Hover is stronger than either stripe; selection wins over all three (same
+  // specificity, later in source). The last row keeps the table's closing rule.
   &--striped tbody {
-    tr:nth-child(even) {
-      background: var(--ntn-table-stripe);
-
-      &:hover { background: var(--ntn-surface-hover); }
-      &[aria-selected="true"] { background: var(--ntn-accent-softer); }
-    }
+    tr:nth-child(odd) { background: var(--ntn-table-stripe-odd); }
+    tr:nth-child(even) { background: var(--ntn-table-stripe); }
+    tr:hover { background: var(--ntn-table-row-hover); }
+    tr[aria-selected="true"] { background: var(--ntn-accent-softer); }
     td { border-bottom: 1px solid var(--ntn-table-row-rule); }
     tr:last-child td { border-bottom: 1px solid var(--ntn-border-subtle); }
   }
