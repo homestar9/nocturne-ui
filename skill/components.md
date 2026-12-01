@@ -906,7 +906,7 @@ the rule is `--ntn-table-head-rule`.
 
 - `--bevel` raises that band. A two-stop gradient lit from above, like a button face (`--ntn-table-head-bg`, translucent white at the top to translucent black at the foot), lays over the head fill. Each
   head cell gets a lit left edge (`--ntn-table-head-hi`), a shaded right edge
-  (`--ntn-table-head-lo`) and a darker closing rule (`--ntn-table-head-rule`), and the labels are
+  (`--ntn-table-head-lo`) and a closing rule (`--ntn-table-head-rule`), and the labels are
   semibold. Inside `ntn-glass` the band keeps the glass tint, and only the cell edges draw.
 - `--striped` alternates two fills: odd rows (`--ntn-table-stripe-odd`) sit a step darker than
   even ones (`--ntn-table-stripe`). A 1px rule (`--ntn-table-row-rule`, a highlight line in light

@@ -68,7 +68,7 @@
   --ntn-table-head-bg:   linear-gradient(180deg, rgba(255,255,255,0.08), rgba(0,0,0,0.08));   /* lit like a button face: lighter at the top, darker at the foot, over the head fill */
   --ntn-table-head-hi:   rgba(255,255,255,0.06);
   --ntn-table-head-lo:   rgba(0,0,0,0.45);
-  --ntn-table-head-rule: #0b0c0e;
+  --ntn-table-head-rule: var(--ntn-border-default);   /* a darker line vanishes against dark rows */
   --ntn-table-stripe:    rgba(255,255,255,0.02);
   --ntn-table-stripe-odd: rgba(0,0,0,0.10);
   --ntn-table-row-hover: rgba(255,255,255,0.07);

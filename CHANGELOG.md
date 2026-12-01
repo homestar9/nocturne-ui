@@ -8,11 +8,11 @@ renamed or removed class names and tokens.
 
 ### Added
 - **Bevelled table head (`ntn-table--bevel`).** A raised header row: a gradient lit from above,
-  a lit left edge and a shaded right edge on each cell, a darker closing rule and semibold labels.
+  a lit left edge and a shaded right edge on each cell, a closing rule and semibold labels.
   It reads the new `--ntn-table-head-bg`, `--ntn-table-head-hi`, `--ntn-table-head-lo` and
   `--ntn-table-head-rule` tokens, with light values in the light theme. The gradient is two
-  translucent stops lit like a button face, laid over the head fill. `themes/mono.css` sets
-  the rule again in pure grey. Inside `ntn-glass` the band keeps the glass tint.
+  translucent stops lit like a button face, laid over the head fill. Inside `ntn-glass` the band
+  keeps the glass tint.
   (NTN-56)
 - **Striped table rows (`ntn-table--striped`).** Odd rows take `--ntn-table-stripe-odd`, a step
   darker than the even rows' `--ntn-table-stripe`. Every row is divided by a 1px
@@ -37,7 +37,7 @@ renamed or removed class names and tokens.
   `th` reads the new `--ntn-table-rule`: `#9494949c` in light mode (it was `--ntn-border-default`),
   unchanged in dark. A `<tfoot>` row and a `ntn-card__foot` right after a `.ntn-table` take the
   same rule as their top border, and the last body row drops its own. In `--bevel` that rule is
-  `--ntn-table-head-rule`, now `#9494949c` in light too. (NTN-56)
+  `--ntn-table-head-rule`: `#9494949c` in light, `--ntn-border-default` in dark. (NTN-56)
 - **Card heads are a band.** Every `ntn-card__head` paints the new `--ntn-card-band` token (2%
   ink), takes the engraved rule underneath with the tighter bottom padding, and rounds its own
   top corners. A head holding only an `ntn-eyebrow` takes `--ntn-space-3` vertical padding. A

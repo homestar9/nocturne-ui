@@ -65,9 +65,6 @@
   --ntn-picker-option-active: lch(25.69 0 0);
   --ntn-picker-tick:          lch(66.215 0 0);
   --ntn-picker-scrollbar:     lch(30 0 0);
-
-  /* The bevelled table head (ntn-table--bevel), with the blue taken out */
-  --ntn-table-head-rule: #0c0c0c;
 }
 
 /* ── Light ──────────────────────────────────────────────────────────────── */
@@ -144,9 +141,6 @@
   --ntn-picker-option-active: var(--ntn-n-200);
   --ntn-picker-tick:          var(--ntn-n-700);
   --ntn-picker-scrollbar:     var(--ntn-n-400);
-
-  /* The bevelled table head (ntn-table--bevel), with the violet taken out */
-  --ntn-table-head-rule: #9494949c;
 }
 
 /* ── Aliases, on every data-theme element ───────────────────────────────── */
