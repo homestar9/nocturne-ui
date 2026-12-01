@@ -81,6 +81,8 @@
   --ntn-table-head-rule: #0b0c0e;
   --ntn-table-stripe: rgba(255,255,255,0.02);
   --ntn-table-row-rule: rgba(0,0,0,0.35);
+  /* The band behind a card's head, or a tab strip heading a card: fainter than --ntn-alpha-ink-04. */
+  --ntn-card-band: rgba(255,255,255,0.02);
   /* A per-person avatar (--ntn-avatar-hue): the OKLCH lightness its gradient starts from */
   --ntn-avatar-lightness: 0.78;
   /* The raised control face (control-surface): field, select, search, combo and date triggers,
@@ -451,6 +453,8 @@
   --ntn-table-head-rule: #949494;
   --ntn-table-stripe: rgba(0,0,0,0.02);
   --ntn-table-row-rule: #ffffff;
+  /* The card head band */
+  --ntn-card-band: rgba(0,0,0,0.02);
   /* A per-person avatar starts a touch deeper, so it holds its shape on white */
   --ntn-avatar-lightness: 0.76;
   /* Surfaces are set outright: grey canvas, white paper, grey recesses. */

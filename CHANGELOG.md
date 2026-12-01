@@ -23,10 +23,17 @@ renamed or removed class names and tokens.
   follows each mode and theme. Stat, accordion, modal and `ntn-edge` keep the hairline. An
   interactive card's hover, `--glow` and `--processing` still set their own border. Every card
   looks different after upgrading. (NTN-57)
+- **Card heads are a band.** Every `ntn-card__head` paints the new `--ntn-card-band` token (2%
+  ink), takes the engraved rule underneath with the tighter bottom padding, and rounds its own
+  top corners. A head holding only an `ntn-eyebrow` takes `--ntn-space-3` vertical padding. A
+  tab strip heading a card (`.ntn-card > .ntn-tabs:first-child`, or the first child of a flush
+  card's body) paints the same band. Pill and vertical tabs don't. Every card head looks
+  different after upgrading. (NTN-58)
 
 ### Removed
 - **`ntn-table--zebra`.** Use `ntn-table--striped`, which also keeps a selected even row
   highlighted. `--zebra`'s stripe used to cover the selection. (NTN-56)
+- **`ntn-card__head--divided`.** Every head is divided now, so drop the class. (NTN-58)
 
 ## 1.17.2 — 2026-11-10
 

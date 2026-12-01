@@ -79,6 +79,8 @@
   --ntn-table-head-rule: #0b0c0e;
   --ntn-table-stripe: rgba(255,255,255,0.02);
   --ntn-table-row-rule: rgba(0,0,0,0.35);
+  /* The band behind a card's head, or a tab strip heading a card: fainter than --ntn-alpha-ink-04. */
+  --ntn-card-band: rgba(255,255,255,0.02);
   /* A per-person avatar (--ntn-avatar-hue): the OKLCH lightness its gradient starts from */
   --ntn-avatar-lightness: 0.78;
   /* The raised control face (control-surface): field, select, search, combo and date triggers,
@@ -449,6 +451,8 @@
   --ntn-table-head-rule: #949494;
   --ntn-table-stripe: rgba(0,0,0,0.02);
   --ntn-table-row-rule: #ffffff;
+  /* The card head band */
+  --ntn-card-band: rgba(0,0,0,0.02);
   /* A per-person avatar starts a touch deeper, so it holds its shape on white */
   --ntn-avatar-lightness: 0.76;
   /* Surfaces are set outright: grey canvas, white paper, grey recesses. */
@@ -4226,11 +4230,21 @@ i:is([class*=fa-], [data-icon], :empty) {
   transition: border-color var(--ntn-dur-fast) var(--ntn-ease-standard), transform var(--ntn-dur-fast) var(--ntn-ease-out);
 }
 .ntn-card__head {
+  /* A head is a band: a faint fill closed by the engraved rule. A card doesn't clip, so the
+     head rounds its own top corners (as __foot rounds its bottom ones). */
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: var(--ntn-space-4);
-  padding: var(--ntn-gutter) var(--ntn-gutter) 0;
+  padding: var(--ntn-gutter) var(--ntn-gutter) calc(var(--ntn-gutter) - 4px);
+  background: var(--ntn-card-band);
+  border-bottom: var(--ntn-hairline) solid var(--ntn-edge-line);
+  box-shadow: var(--ntn-edge-groove);
+  border-radius: calc(var(--ntn-radius-xl) - var(--ntn-hairline)) calc(var(--ntn-radius-xl) - var(--ntn-hairline)) 0 0;
+  /* A head that holds only an eyebrow is a label, not a title: a tighter band. */
+}
+.ntn-card__head:has(> .ntn-eyebrow:only-child) {
+  padding-block: var(--ntn-space-3);
 }
 .ntn-card__title {
   margin: 0;
@@ -4269,18 +4283,6 @@ i:is([class*=fa-], [data-icon], :empty) {
 }
 .ntn-card--flush .ntn-card__body {
   padding: 0;
-}
-.ntn-card--flush > .ntn-card__head {
-  /* A flush card is the table/list shell: its head always needs a rule under it,
-     otherwise the head, the toolbar and the first row run together. */
-  padding-bottom: calc(var(--ntn-gutter) - 4px);
-  border-bottom: var(--ntn-hairline) solid var(--ntn-edge-line);
-  box-shadow: var(--ntn-edge-groove);
-}
-.ntn-card__head--divided {
-  border-bottom: var(--ntn-hairline) solid var(--ntn-edge-line);
-  box-shadow: var(--ntn-edge-groove);
-  padding-bottom: calc(var(--ntn-gutter) - 4px);
 }
 .ntn-card__heading {
   display: flex;
@@ -5980,6 +5982,18 @@ i:is([class*=fa-], [data-icon], :empty) {
 }
 :is(.ntn-tabs--vertical, .ntn-tabs[aria-orientation=vertical])[data-ntn-ink] .ntn-tabs__tab[aria-selected=true] {
   border-right-color: transparent;
+}
+
+/* A tab strip heading a card is the card's head band: the same faint fill, closed by the strip's
+   own rule. Directly in a card it rounds its top corners (a card doesn't clip); at the top of a
+   flush card's body the card clips it. Pill and vertical tabs keep their own look. */
+.ntn-card > .ntn-tabs:first-child:not(.ntn-tabs--pill, .ntn-tabs--vertical, [aria-orientation=vertical]) {
+  background: var(--ntn-card-band);
+  border-radius: calc(var(--ntn-radius-xl) - var(--ntn-hairline)) calc(var(--ntn-radius-xl) - var(--ntn-hairline)) 0 0;
+}
+
+.ntn-card--flush > .ntn-card__body > .ntn-tabs:first-child:not(.ntn-tabs--pill, .ntn-tabs--vertical, [aria-orientation=vertical]) {
+  background: var(--ntn-card-band);
 }
 
 .ntn-tabs--sm .ntn-tabs__tab {

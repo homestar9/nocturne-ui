@@ -179,6 +179,16 @@
   }
 }
 
+/* A tab strip heading a card is the card's head band: the same faint fill, closed by the strip's
+   own rule. Directly in a card it rounds its top corners (a card doesn't clip); at the top of a
+   flush card's body the card clips it. Pill and vertical tabs keep their own look. */
+$-band-tabs: ".ntn-tabs:first-child:not(.ntn-tabs--pill, .ntn-tabs--vertical, [aria-orientation=\"vertical\"])";
+.ntn-card > #{$-band-tabs} {
+  background: var(--ntn-card-band);
+  border-radius: calc(var(--ntn-radius-xl) - var(--ntn-hairline)) calc(var(--ntn-radius-xl) - var(--ntn-hairline)) 0 0;
+}
+.ntn-card--flush > .ntn-card__body > #{$-band-tabs} { background: var(--ntn-card-band); }
+
 .ntn-tabs--sm .ntn-tabs__tab { font-size: var(--ntn-font-size-xs); }
 .ntn-tabs__panel:focus-visible { @include focus-ring; border-radius: var(--ntn-radius-lg); }
 

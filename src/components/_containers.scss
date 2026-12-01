@@ -19,7 +19,17 @@
   backdrop-filter: var(--ntn-surface-filter);
   transition: tr(border-color), tr(transform, fast, out);
 
-  &__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ntn-space-4); padding: var(--ntn-gutter) var(--ntn-gutter) 0; }
+  &__head {
+    /* A head is a band: a faint fill closed by the engraved rule. A card doesn't clip, so the
+       head rounds its own top corners (as __foot rounds its bottom ones). */
+    display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ntn-space-4);
+    padding: var(--ntn-gutter) var(--ntn-gutter) calc(var(--ntn-gutter) - 4px);
+    background: var(--ntn-card-band); @include edge-rule;
+    border-radius: calc(var(--ntn-radius-xl) - var(--ntn-hairline)) calc(var(--ntn-radius-xl) - var(--ntn-hairline)) 0 0;
+
+    /* A head that holds only an eyebrow is a label, not a title: a tighter band. */
+    &:has(> .ntn-eyebrow:only-child) { padding-block: var(--ntn-space-3); }
+  }
   &__title { margin: 0; font-size: var(--ntn-font-size-lg); font-weight: var(--ntn-weight-semibold); letter-spacing: var(--ntn-tracking-heading); color: var(--ntn-text-primary); }
   &__sub { margin: 3px 0 0; font-size: var(--ntn-font-size-xs); color: var(--ntn-text-muted); }
   &__actions { display: flex; align-items: center; gap: var(--ntn-space-2); flex: 0 0 auto; }
@@ -29,13 +39,7 @@
     @include clip-to-edge;
 
     .ntn-card__body { padding: 0; }
-    > .ntn-card__head {
-      /* A flush card is the table/list shell: its head always needs a rule under it,
-         otherwise the head, the toolbar and the first row run together. */
-      padding-bottom: calc(var(--ntn-gutter) - 4px); @include edge-rule;
-    }
   }
-  &__head--divided { @include edge-rule; padding-bottom: calc(var(--ntn-gutter) - 4px); }
   &__heading {
     display: flex; flex-direction: column; gap: 3px; min-width: 0;
 

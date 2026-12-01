@@ -275,6 +275,17 @@ try {
   const otherFrames = ['.ntn-stat', '.ntn-accordion', '.ntn-modal'].filter((s) => rules.some((r) => r.sel === s && /--ntn-border-default/.test(r.body)));
   check(otherFrames.length === 0, 'stat, accordion and modal keep the edge-surface hairline' + (otherFrames.length ? ': ' + otherFrames.join(' ') : ''));
 
+  console.log('Card band (NTN-58)');
+  const cardHead = rules.find((r) => r.sel === '.ntn-card__head');
+  check(cardHead && /background:\s*var\(--ntn-card-band\)/.test(cardHead.body) && /border-bottom:[^;]*var\(--ntn-edge-line\)/.test(cardHead.body)
+    && /border-radius:[^;]*0 0\s*;/.test(cardHead.body), 'every card head paints the band, closes it with the rule and rounds its top corners');
+  check(!/ntn-card__head--divided/.test(css), 'ntn-card__head--divided is gone (every head is divided)');
+  check(rules.some((r) => /^\.ntn-card__head:has\(> \.ntn-eyebrow:only-child\)$/.test(r.sel) && /padding-block:\s*var\(--ntn-space-3\)/.test(r.body)),
+    'an eyebrow-only head takes a tighter band');
+  const bandTabs = rules.filter((r) => /\.ntn-tabs:first-child/.test(r.sel) && /background:\s*var\(--ntn-card-band\)/.test(r.body)).map((r) => r.sel);
+  check(bandTabs.some((s) => s.startsWith('.ntn-card > ')) && bandTabs.some((s) => s.startsWith('.ntn-card--flush > .ntn-card__body > '))
+    && bandTabs.every((s) => /--pill/.test(s)), 'a tab strip heading a card (or a flush card\'s body) paints the band, pill tabs excepted');
+
   console.log('Breakpoints');
   const drawerPx = (js.match(/DRAWER_QUERY\s*=\s*'\(max-width:\s*(\d+)px\)'/) || [])[1];
   const drawerCss = css.match(/@media \(width <= (\d+)px\) \{\s*\.ntn-sidebar \{[^}]*position: fixed/);

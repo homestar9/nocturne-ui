@@ -428,9 +428,18 @@ once a star is chosen. Render `checked` on the value-0 radio when there is no ra
 ## Card — `ntn-card`
 
 Elements: `__head` `__title` `__sub` `__actions` `__body` `__foot`.
-Modifiers: `--flush` (body padding 0 — use for tables; its `__head` gets a rule underneath
-automatically), `--interactive`. On any other card, add the rule yourself with
-`ntn-card__head--divided`.
+Modifiers: `--flush` (body padding 0, for tables), `--interactive`.
+
+Every `__head` is a band. It paints `--ntn-card-band` (2% ink), is closed by the engraved rule,
+and rounds its own top corners. There is no `__head--divided`: every head is divided. A head
+that holds only an eyebrow (`<div class="ntn-card__head"><div class="ntn-eyebrow">Tags</div></div>`)
+takes a tighter band, so the small label doesn't sit in one sized for a title. Use it where a
+subtle label is right, and `__heading > __title` where an eyebrow would get lost.
+
+A tab strip heading a card paints the same band: `.ntn-card > .ntn-tabs:first-child`, or, in a
+flush card, `.ntn-card__body > .ntn-tabs:first-child` with its panels as sibling
+`role="tabpanel"` sections. The strip's own rule closes the band. Give the strip its padding
+yourself. Pill and vertical tabs don't take the band.
 
 Border effects are **not** card modifiers — see **Border effects** below. `ntn-card--glow` and
 `ntn-card--processing` remain as shorthands for the two most common cases.
@@ -1457,6 +1466,7 @@ Tokens that carry theme meaning, when you need them directly:
 | `--ntn-bg-blur` | Translucent fill behind the sticky top bar |
 | `--ntn-table-head-bg`, `-head-hi`, `-head-lo`, `-head-rule` | `ntn-table--bevel`: the head's gradient (a `background-image`), each cell's lit left and shaded right edge, its closing rule |
 | `--ntn-table-stripe`, `--ntn-table-row-rule` | `ntn-table--striped`: the even-row fill and the 1px rule between rows |
+| `--ntn-card-band` | The faint fill behind a card's head, or a tab strip heading a card |
 | `--ntn-accent-line`, `--ntn-success-line`, `--ntn-warning-line`, `--ntn-danger-line`, `--ntn-info-line` | Hairlines for tinted surfaces |
 
 ## Density
