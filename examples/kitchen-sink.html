@@ -242,8 +242,8 @@
           </header>
           <div class="ntn-card"><div class="ntn-card__body ntn-stack">
             <textarea hidden data-sink-source="From a CDN" data-sink-lang="html" data-sink-inline>
-              <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.17.2/dist/nocturne.css">
-              <script type="module" src="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.17.2/js/nocturne.js"></script>
+              <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.18.0/dist/nocturne.css">
+              <script type="module" src="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.18.0/js/nocturne.js"></script>
             </textarea>
             <div class="ntn-row">
               <a class="ntn-btn ntn-btn--sm ntn-btn--primary" href="dashboard.html"><i class="fa-light fa-gauge-high"></i>Example: Dashboard</a>
@@ -262,8 +262,8 @@
               <title>My app</title>
               <!-- Paint the stored theme before first paint, so light users never see a dark flash. -->
               <script>try{var p=localStorage.getItem('ntn-theme')||'dark';document.documentElement.setAttribute('data-theme',p==='auto'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):p)}catch(e){}</script>
-              <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.17.2/dist/nocturne.css">
-              <script type="module" src="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.17.2/js/nocturne.js"></script>
+              <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.18.0/dist/nocturne.css">
+              <script type="module" src="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.18.0/js/nocturne.js"></script>
               <!-- Icons: Font Awesome. The free set has no Light weight, so the rule below draws Light
                    classes with the Solid faces. Swap both for your Pro kit if you have one. -->
               <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
@@ -321,7 +321,7 @@
             <html lang="en" data-theme="dark">
 
             <!-- Accent: load at most one theme after nocturne.css. Violet needs none. -->
-            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.17.2/themes/emerald.css">
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.18.0/themes/emerald.css">
 
             <!-- Density: compact tightens the whole app; it also works on any subtree. -->
             <html lang="en" data-theme="dark" data-density="compact">
@@ -1366,18 +1366,18 @@
             </footer>
           </section>
 
-          <p class="sink__label">Striped · data-density="compact"</p>
-          <section class="ntn-card ntn-card--flush" data-sink-example="Striped, compact density">
+          <p class="sink__label">Bevel + striped · data-density="compact"</p>
+          <section class="ntn-card ntn-card--flush" data-sink-example="Bevelled head, striped rows, compact density">
             <header class="ntn-card__head">
               <div class="ntn-card__heading">
                 <h3 class="ntn-card__title">Recent invoices</h3>
-                <p class="ntn-card__sub">Zebra rows earn their keep on long, number-heavy lists.</p>
+                <p class="ntn-card__sub">Striped rows earn their keep on long, number-heavy lists.</p>
               </div>
               <div class="ntn-card__actions">
                 <button class="ntn-btn ntn-btn--sm"><i class="fa-light fa-download"></i>Download all</button>
               </div>
             </header>
-            <div class="ntn-table ntn-table--zebra" data-density="compact">
+            <div class="ntn-table ntn-table--bevel ntn-table--striped" data-density="compact">
               <table>
                 <thead>
                   <tr>
@@ -2231,11 +2231,11 @@
               <div class="ntn-card__body">Body copy sits here.</div>
               <footer class="ntn-card__foot">Updated 2 hours ago</footer>
             </section>
-            <section class="ntn-card ntn-card--interactive" data-sink-example="Interactive, divided head">
-              <header class="ntn-card__head ntn-card__head--divided">
+            <section class="ntn-card ntn-card--interactive" data-sink-example="Interactive">
+              <header class="ntn-card__head">
                 <div class="ntn-card__heading">
-                  <h3 class="ntn-card__title">Divided head <span class="ntn-badge ntn-badge--sm">new</span></h3>
-                  <p class="ntn-card__sub">A rule under the header.</p>
+                  <h3 class="ntn-card__title">Interactive <span class="ntn-badge ntn-badge--sm">new</span></h3>
+                  <p class="ntn-card__sub">Every head is a band, closed by a rule.</p>
                 </div>
                 <div class="ntn-card__actions"><button class="ntn-icon-btn ntn-icon-btn--sm" aria-label="More"><i class="fa-light fa-ellipsis"></i></button></div>
               </header>
@@ -2249,6 +2249,31 @@
                 </div>
               </header>
               <div class="ntn-card__body">Effects live in <a href="#edges">Border effects</a>; the card just wears one.</div>
+            </section>
+          </div>
+          <span class="sink__label">An eyebrow-only head takes a tighter band · tabs heading a flush card paint the same band</span>
+          <div class="ntn-grid ntn-grid--2">
+            <section class="ntn-card" data-sink-example="Eyebrow head">
+              <div class="ntn-card__head"><div class="ntn-eyebrow">Tags</div></div>
+              <div class="ntn-card__body">
+                <div class="ntn-row">
+                  <span class="ntn-badge">design</span>
+                  <span class="ntn-badge">release</span>
+                  <span class="ntn-badge">cms</span>
+                </div>
+              </div>
+            </section>
+            <section class="ntn-card ntn-card--flush" data-sink-example="Tabs heading a flush card">
+              <div class="ntn-card__body">
+                <div class="ntn-tabs" role="tablist" aria-label="Entry" style="padding:var(--ntn-space-3) var(--ntn-gutter) 0">
+                  <button class="ntn-tabs__tab" id="card-tab-btn-content" role="tab" aria-selected="true" data-ntn-panel="#card-tab-content"><i class="fa-light fa-file-lines"></i>Content</button>
+                  <button class="ntn-tabs__tab" id="card-tab-btn-seo" role="tab" aria-selected="false" data-ntn-panel="#card-tab-seo"><i class="fa-light fa-magnifying-glass"></i>SEO</button>
+                  <button class="ntn-tabs__tab" id="card-tab-btn-history" role="tab" aria-selected="false" data-ntn-panel="#card-tab-history"><i class="fa-light fa-clock-rotate-left"></i>History</button>
+                </div>
+                <section id="card-tab-content" role="tabpanel" aria-labelledby="card-tab-btn-content" style="padding:var(--ntn-gutter)">The strip is the card's head band: the same faint fill, closed by its own rule.</section>
+                <section id="card-tab-seo" role="tabpanel" aria-labelledby="card-tab-btn-seo" hidden style="padding:var(--ntn-gutter)">Title, description and the canonical link.</section>
+                <section id="card-tab-history" role="tabpanel" aria-labelledby="card-tab-btn-history" hidden style="padding:var(--ntn-gutter)">Twelve revisions, the last one 2 hours ago.</section>
+              </div>
             </section>
           </div>
         </section>
@@ -2270,7 +2295,7 @@
               <a class="ntn-btn ntn-btn--subtle ntn-btn--sm" href="#frame" style="justify-content:flex-start"><i class="fa-light fa-folder"></i>Projects</a>
             </nav>
             <div class="ntn-frame__view">
-              <div class="ntn-card__head ntn-card__head--divided">
+              <div class="ntn-card__head">
                 <div class="ntn-card__heading">
                   <h3 class="ntn-card__title">Faster app launch</h3>
                   <p class="ntn-card__sub">Render the shell before the data lands.</p>

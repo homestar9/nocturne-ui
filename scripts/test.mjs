@@ -257,6 +257,40 @@ try {
   check(importantRules.length === 0, 'no !important outside the [hidden] reset' + (importantRules.length ? ': ' + importantRules.join(' | ') : ''));
   check(!/@layer\b/.test(css), 'the stylesheet is unlayered (apps opt in with @import … layer())');
 
+  console.log('Table looks (NTN-56)');
+  const tableLook = rules.filter((r) => /\.ntn-table--(bevel|striped)\b/.test(r.sel));
+  check(!/ntn-table--zebra/.test(css), 'ntn-table--zebra is gone (ntn-table--striped replaces it)');
+  check(tableLook.some((r) => /thead$/.test(r.sel) && /background-image:\s*var\(--ntn-table-head-bg\)/.test(r.body))
+    && tableLook.some((r) => /thead th:not\(:first-child\)$/.test(r.sel) && /var\(--ntn-table-head-hi\)/.test(r.body))
+    && tableLook.some((r) => /thead th:not\(:last-child\)$/.test(r.sel) && /var\(--ntn-table-head-lo\)/.test(r.body)),
+    'ntn-table--bevel draws the head gradient and each cell\'s lit and shaded edges from tokens');
+  const stripedAt = (re) => tableLook.findIndex((r) => r.sel.startsWith('.ntn-table--striped') && re.test(r.sel));
+  const [oddAt, evenAt, hoverAt, selAt] = [/nth-child\(odd\)$/, /nth-child\(even\)$/, /tbody tr:hover$/, /tbody tr\[aria-selected=("?)true\1\]$/].map(stripedAt);
+  check(oddAt >= 0 && evenAt >= 0 && hoverAt > Math.max(oddAt, evenAt) && selAt > hoverAt
+    && /var\(--ntn-table-stripe-odd\)/.test(tableLook[oddAt].body) && /var\(--ntn-table-row-hover\)/.test(tableLook[hoverAt].body),
+    'striped rows: odd and even fills, then a stronger hover, then selection, each winning over the last');
+  const rawTable = tableLook.filter((r) => /#[0-9a-f]{3,8}\b|rgba?\(/i.test(r.body)).map((r) => r.sel);
+  check(rawTable.length === 0, 'the table looks read tokens, never raw colours' + (rawTable.length ? ': ' + rawTable.join(', ') : ''));
+
+  console.log('Card border (NTN-57)');
+  const cardBase = rules.find((r) => r.sel === '.ntn-card');
+  check(cardBase && /border-color:\s*var\(--ntn-card-border\)/.test(cardBase.body), 'a card draws its frame in --ntn-card-border');
+  check(/\[data-theme="?light"?\] \{[^}]*--ntn-card-border:\s*var\(--ntn-border-default\)/.test(css)
+    && /--ntn-card-border:\s*var\(--ntn-edge-line-strong\)/.test(css), '--ntn-card-border is the hairline in dark mode and --ntn-border-default in light');
+  const otherFrames = ['.ntn-stat', '.ntn-accordion', '.ntn-modal'].filter((s) => rules.some((r) => r.sel === s && /--ntn-border-default/.test(r.body)));
+  check(otherFrames.length === 0, 'stat, accordion and modal keep the edge-surface hairline' + (otherFrames.length ? ': ' + otherFrames.join(' ') : ''));
+
+  console.log('Card band (NTN-58)');
+  const cardHead = rules.find((r) => r.sel === '.ntn-card__head');
+  check(cardHead && /background:\s*var\(--ntn-card-band\)/.test(cardHead.body) && /border-bottom:[^;]*var\(--ntn-edge-line\)/.test(cardHead.body)
+    && /border-radius:[^;]*0 0\s*;/.test(cardHead.body), 'every card head paints the band, closes it with the rule and rounds its top corners');
+  check(!/ntn-card__head--divided/.test(css), 'ntn-card__head--divided is gone (every head is divided)');
+  check(rules.some((r) => /^\.ntn-card__head:has\(> \.ntn-eyebrow:only-child\)$/.test(r.sel) && /padding-block:\s*var\(--ntn-space-3\)/.test(r.body)),
+    'an eyebrow-only head takes a tighter band');
+  const bandTabs = rules.filter((r) => /\.ntn-tabs:first-child/.test(r.sel) && /background:\s*var\(--ntn-card-band\)/.test(r.body)).map((r) => r.sel);
+  check(bandTabs.some((s) => s.startsWith('.ntn-card > ')) && bandTabs.some((s) => s.startsWith('.ntn-card--flush > .ntn-card__body > '))
+    && bandTabs.every((s) => /--pill/.test(s)), 'a tab strip heading a card (or a flush card\'s body) paints the band, pill tabs excepted');
+
   console.log('Breakpoints');
   const drawerPx = (js.match(/DRAWER_QUERY\s*=\s*'\(max-width:\s*(\d+)px\)'/) || [])[1];
   const drawerCss = css.match(/@media \(width <= (\d+)px\) \{\s*\.ntn-sidebar \{[^}]*position: fixed/);
