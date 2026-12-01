@@ -67,7 +67,6 @@
   --ntn-picker-scrollbar:     lch(30 0 0);
 
   /* The bevelled table head (ntn-table--bevel), with the blue taken out */
-  --ntn-table-head-bg:   linear-gradient(to bottom, #363636 0%, #303030 16%, #282828 49%, #232323 50%, #202020 84%, #1a1a1a 100%);
   --ntn-table-head-rule: #0c0c0c;
 }
 
@@ -147,7 +146,6 @@
   --ntn-picker-scrollbar:     var(--ntn-n-400);
 
   /* The bevelled table head (ntn-table--bevel), with the violet taken out */
-  --ntn-table-head-bg:   linear-gradient(to bottom, #fbfbfb 0%, #f8f8f8 16%, #eaeaea 49%, #e0e0e0 50%, #dbdbdb 84%, #cbcbcb 100%);
   --ntn-table-head-rule: #949494;
 }
 

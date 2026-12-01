@@ -901,7 +901,7 @@ The header row is a filled band (`--ntn-table-head-fill`, a wash darker than the
 in light mode, 20% in dark) with a stronger rule under it, so it separates
 the table from whatever sits above it.
 
-- `--bevel` raises that band. A gradient lit from above (`--ntn-table-head-bg`) fills it. Each
+- `--bevel` raises that band. A two-stop gradient lit from above, like a button face (`--ntn-table-head-bg`, translucent white at the top to translucent black at the foot), lays over the head fill. Each
   head cell gets a lit left edge (`--ntn-table-head-hi`), a shaded right edge
   (`--ntn-table-head-lo`) and a darker closing rule (`--ntn-table-head-rule`), and the labels are
   semibold. Inside `ntn-glass` the band keeps the glass tint, and only the cell edges draw.
