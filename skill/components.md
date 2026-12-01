@@ -897,7 +897,8 @@ mono), `__primary` (emphasised first column), `__actions` (right-aligned button 
 `__empty` (empty-state cell). Modifiers: `--bevel`, `--striped`; they combine
 (`ntn-table ntn-table--bevel ntn-table--striped`). For a denser table, put
 `data-density="compact"` on the `.ntn-table` (see Density).
-The header row is a filled band (`--ntn-surface-2`) with a stronger rule under it, so it separates
+The header row is a filled band (`--ntn-table-head-fill`, a wash darker than the surface: 10% black
+in light mode, 20% in dark) with a stronger rule under it, so it separates
 the table from whatever sits above it.
 
 - `--bevel` raises that band. A gradient lit from above (`--ntn-table-head-bg`) fills it. Each
@@ -1465,6 +1466,7 @@ Tokens that carry theme meaning, when you need them directly:
 | `--ntn-switch-knob` | A switch's off-state knob |
 | `--ntn-alpha-ink-04/06/10` | Wash over the current surface — white on dark, black on light |
 | `--ntn-bg-blur` | Translucent fill behind the sticky top bar |
+| `--ntn-table-head-fill` | Every table's head band, a translucent wash darker than the surface it sits on |
 | `--ntn-table-head-bg`, `-head-hi`, `-head-lo`, `-head-rule` | `ntn-table--bevel`: the head's gradient (a `background-image`), each cell's lit left and shaded right edge, its closing rule |
 | `--ntn-table-stripe`, `--ntn-table-stripe-odd`, `--ntn-table-row-rule`, `--ntn-table-row-hover` | `ntn-table--striped`: the even- and odd-row fills (odd a step darker), the 1px rule between rows, the hover fill |
 | `--ntn-card-border` | A card's frame: `--ntn-edge-line-strong` in dark mode, `--ntn-border-default` in light |

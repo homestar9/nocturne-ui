@@ -8,7 +8,7 @@
   thead {
     /* The header row is its own band — it has to read as a divider between whatever
        sits above the table (card head, toolbar, filters) and the first data row. */
-    background: var(--ntn-surface-2);
+    background: var(--ntn-table-head-fill);
   }
   th {
     padding: calc(var(--ntn-row-pad-y) - 2px) var(--ntn-space-4); text-align: left; white-space: nowrap; user-select: none;

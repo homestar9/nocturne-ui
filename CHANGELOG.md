@@ -27,6 +27,11 @@ renamed or removed class names and tokens.
   accordion, modal and `ntn-edge` keep the hairline. An interactive card's hover, `--glow` and
   `--processing` still set their own border. Every light-mode card looks different after
   upgrading. (NTN-57)
+- **Table heads are darker.** A table's header band reads the new `--ntn-table-head-fill`, a
+  translucent wash darker than the surface (`rgba(0,0,0,0.10)` in light mode, `0.20` in dark),
+  in place of `--ntn-surface-2`. Being translucent, it takes on a theme's paper (amber stays warm).
+  Inside `ntn-glass` the head keeps the glass tint. Every table looks different after upgrading.
+  (NTN-56)
 - **Card heads are a band.** Every `ntn-card__head` paints the new `--ntn-card-band` token (2%
   ink), takes the engraved rule underneath with the tighter bottom padding, and rounds its own
   top corners. A head holding only an `ntn-eyebrow` takes `--ntn-space-3` vertical padding. A

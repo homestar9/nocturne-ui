@@ -75,6 +75,7 @@
   /* Table looks (ntn-table--bevel, --striped). The bevelled head stays lit from above in both
      modes; flipped, it would read as pressed. Each head cell has a lit left edge (hi), a shaded
      right edge (lo) and a closing rule. Striped rows take a faint fill and a 1px rule. */
+  --ntn-table-head-fill: rgba(0,0,0,0.20); /* every table's head band: a wash darker than the surface */
   --ntn-table-head-bg: linear-gradient(to bottom, #34363c 0%, #2e3036 16%, #26282d 49%, #212328 50%, #1e2024 84%, #18191d 100%);
   --ntn-table-head-hi: rgba(255,255,255,0.06);
   --ntn-table-head-lo: rgba(0,0,0,0.45);
@@ -452,6 +453,7 @@
   --ntn-alpha-ink-06: rgba(0,0,0,0.055);
   --ntn-alpha-ink-10: rgba(0,0,0,0.10);
   /* Table looks (ntn-table--bevel, --striped) */
+  --ntn-table-head-fill: rgba(0,0,0,0.10);
   --ntn-table-head-bg: linear-gradient(to bottom, #fbfbfb 0%, #f8f7f9 16%, #eaeaec 49%, #e0dfe3 50%, #dcdbde 84%, #cbcbce 100%);
   --ntn-table-head-hi: #ffffff;
   --ntn-table-head-lo: rgba(130,130,130,0.33);
@@ -5087,7 +5089,7 @@ i:is([class*=fa-], [data-icon], :empty) {
 .ntn-table thead {
   /* The header row is its own band — it has to read as a divider between whatever
      sits above the table (card head, toolbar, filters) and the first data row. */
-  background: var(--ntn-surface-2);
+  background: var(--ntn-table-head-fill);
 }
 .ntn-table th {
   padding: calc(var(--ntn-row-pad-y) - 2px) var(--ntn-space-4);
