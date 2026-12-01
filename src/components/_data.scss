@@ -34,7 +34,8 @@
   &--bevel {
     thead { background-image: var(--ntn-table-head-bg); }
     th { border-bottom-color: var(--ntn-table-head-rule); font-weight: var(--ntn-weight-semibold); }
-    th:not(:first-child) { border-left: 1px solid var(--ntn-table-head-hi); }
+    // Collapsed borders merge into one line, so the lit edge is an inset shadow beside the shaded border.
+    th:not(:first-child) { box-shadow: inset 1px 0 0 var(--ntn-table-head-hi); }
     th:not(:last-child) { border-right: 1px solid var(--ntn-table-head-lo); }
   }
   // Striped: odd rows sit a step darker than the faint even fill, and a 1px rule divides the

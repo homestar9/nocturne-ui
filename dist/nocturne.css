@@ -5155,7 +5155,7 @@ i:is([class*=fa-], [data-icon], :empty) {
   font-weight: var(--ntn-weight-semibold);
 }
 .ntn-table--bevel th:not(:first-child) {
-  border-left: 1px solid var(--ntn-table-head-hi);
+  box-shadow: inset 1px 0 0 var(--ntn-table-head-hi);
 }
 .ntn-table--bevel th:not(:last-child) {
   border-right: 1px solid var(--ntn-table-head-lo);
