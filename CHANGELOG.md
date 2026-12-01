@@ -33,6 +33,11 @@ renamed or removed class names and tokens.
   in place of `--ntn-surface-2`. Being translucent, it takes on a theme's paper (amber stays warm).
   Inside `ntn-glass` the head keeps the glass tint. Every table looks different after upgrading.
   (NTN-56)
+- **A table head closes on a stronger rule, and a footer opens on it.** The rule under every
+  `th` reads the new `--ntn-table-rule`: `#9494949c` in light mode (it was `--ntn-border-default`),
+  unchanged in dark. A `<tfoot>` row and a `ntn-card__foot` right after a `.ntn-table` take the
+  same rule as their top border, and the last body row drops its own. In `--bevel` that rule is
+  `--ntn-table-head-rule`, now `#9494949c` in light too. (NTN-56)
 - **Card heads are a band.** Every `ntn-card__head` paints the new `--ntn-card-band` token (2%
   ink), takes the engraved rule underneath with the tighter bottom padding, and rounds its own
   top corners. A head holding only an `ntn-eyebrow` takes `--ntn-space-3` vertical padding. A

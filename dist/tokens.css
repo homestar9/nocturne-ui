@@ -203,6 +203,7 @@
   /* A card's frame: the 8% edge in dark mode; light mode swaps in --ntn-border-default, where
      the edge all but vanishes. */
   --ntn-card-border: var(--ntn-edge-line-strong);
+  --ntn-table-rule: var(--ntn-border-default); /* a table head's closing rule, and the top of a footer under it */
   /* Inner hairlines sit halfway between the raised surfaces */
   --ntn-border-subtle: color-mix(in srgb, var(--ntn-n-200), var(--ntn-n-300));
   --ntn-border-default: var(--ntn-n-400);
@@ -457,7 +458,8 @@
   --ntn-table-head-bg: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(0,0,0,0.04));
   --ntn-table-head-hi: #ffffff;
   --ntn-table-head-lo: rgba(130,130,130,0.33);
-  --ntn-table-head-rule: #949494;
+  --ntn-table-rule: #9494949c;
+  --ntn-table-head-rule: #9494949c;
   --ntn-table-stripe: rgba(0,0,0,0.02);
   --ntn-table-stripe-odd: rgba(0,0,0,0.035);
   --ntn-table-row-hover: rgba(0,0,0,0.07);

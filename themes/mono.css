@@ -146,7 +146,7 @@
   --ntn-picker-scrollbar:     var(--ntn-n-400);
 
   /* The bevelled table head (ntn-table--bevel), with the violet taken out */
-  --ntn-table-head-rule: #949494;
+  --ntn-table-head-rule: #9494949c;
 }
 
 /* ── Aliases, on every data-theme element ───────────────────────────────── */

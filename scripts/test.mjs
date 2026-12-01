@@ -261,8 +261,8 @@ try {
   const tableLook = rules.filter((r) => /\.ntn-table--(bevel|striped)\b/.test(r.sel));
   check(!/ntn-table--zebra/.test(css), 'ntn-table--zebra is gone (ntn-table--striped replaces it)');
   check(tableLook.some((r) => /thead$/.test(r.sel) && /background-image:\s*var\(--ntn-table-head-bg\)/.test(r.body))
-    && tableLook.some((r) => /th:not\(:first-child\)$/.test(r.sel) && /var\(--ntn-table-head-hi\)/.test(r.body))
-    && tableLook.some((r) => /th:not\(:last-child\)$/.test(r.sel) && /var\(--ntn-table-head-lo\)/.test(r.body)),
+    && tableLook.some((r) => /thead th:not\(:first-child\)$/.test(r.sel) && /var\(--ntn-table-head-hi\)/.test(r.body))
+    && tableLook.some((r) => /thead th:not\(:last-child\)$/.test(r.sel) && /var\(--ntn-table-head-lo\)/.test(r.body)),
     'ntn-table--bevel draws the head gradient and each cell\'s lit and shaded edges from tokens');
   const stripedAt = (re) => tableLook.findIndex((r) => r.sel.startsWith('.ntn-table--striped') && re.test(r.sel));
   const [oddAt, evenAt, hoverAt, selAt] = [/nth-child\(odd\)$/, /nth-child\(even\)$/, /tbody tr:hover$/, /tbody tr\[aria-selected=("?)true\1\]$/].map(stripedAt);

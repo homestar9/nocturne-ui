@@ -198,6 +198,7 @@
   /* A card's frame: the 8% edge in dark mode; light mode swaps in --ntn-border-default, where
      the edge all but vanishes. */
   --ntn-card-border:      var(--ntn-edge-line-strong);
+  --ntn-table-rule:       var(--ntn-border-default);   /* a table head's closing rule, and the top of a footer under it */
 
   /* Inner hairlines sit halfway between the raised surfaces */
   --ntn-border-subtle:  color-mix(in srgb, var(--ntn-n-200), var(--ntn-n-300));

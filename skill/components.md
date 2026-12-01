@@ -898,8 +898,11 @@ mono), `__primary` (emphasised first column), `__actions` (right-aligned button 
 (`ntn-table ntn-table--bevel ntn-table--striped`). For a denser table, put
 `data-density="compact"` on the `.ntn-table` (see Density).
 The header row is a filled band (`--ntn-table-head-fill`, a wash darker than the surface: 10% black
-in light mode, 20% in dark) with a stronger rule under it, so it separates
+in light mode, 20% in dark) with a stronger rule under it (`--ntn-table-rule`, `#9494949c` in light mode), so it separates
 the table from whatever sits above it.
+A `<tfoot>` row, or a `ntn-card__foot` placed right after the `.ntn-table`, opens on that same
+rule, and the last body row drops its own rule so two lines never stack. In a `--bevel` table
+the rule is `--ntn-table-head-rule`.
 
 - `--bevel` raises that band. A two-stop gradient lit from above, like a button face (`--ntn-table-head-bg`, translucent white at the top to translucent black at the foot), lays over the head fill. Each
   head cell gets a lit left edge (`--ntn-table-head-hi`), a shaded right edge
@@ -1468,6 +1471,7 @@ Tokens that carry theme meaning, when you need them directly:
 | `--ntn-bg-blur` | Translucent fill behind the sticky top bar |
 | `--ntn-table-head-fill` | Every table's head band, a translucent wash darker than the surface it sits on |
 | `--ntn-table-head-bg`, `-head-hi`, `-head-lo`, `-head-rule` | `ntn-table--bevel`: the head's gradient (a `background-image`), each cell's lit left and shaded right edge, its closing rule |
+| `--ntn-table-rule` | The rule under every table head, and the top border of a `<tfoot>` or a card foot under the table (`--ntn-border-default` in dark, `#9494949c` in light) |
 | `--ntn-table-stripe`, `--ntn-table-stripe-odd`, `--ntn-table-row-rule`, `--ntn-table-row-hover` | `ntn-table--striped`: the even- and odd-row fills (odd a step darker), the 1px rule between rows, the hover fill |
 | `--ntn-card-border` | A card's frame: `--ntn-edge-line-strong` in dark mode, `--ntn-border-default` in light |
 | `--ntn-card-band` | The faint fill behind a card's head, or a tab strip heading a card |

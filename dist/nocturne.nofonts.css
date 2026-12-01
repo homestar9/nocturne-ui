@@ -201,6 +201,7 @@
   /* A card's frame: the 8% edge in dark mode; light mode swaps in --ntn-border-default, where
      the edge all but vanishes. */
   --ntn-card-border: var(--ntn-edge-line-strong);
+  --ntn-table-rule: var(--ntn-border-default); /* a table head's closing rule, and the top of a footer under it */
   /* Inner hairlines sit halfway between the raised surfaces */
   --ntn-border-subtle: color-mix(in srgb, var(--ntn-n-200), var(--ntn-n-300));
   --ntn-border-default: var(--ntn-n-400);
@@ -455,7 +456,8 @@
   --ntn-table-head-bg: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(0,0,0,0.04));
   --ntn-table-head-hi: #ffffff;
   --ntn-table-head-lo: rgba(130,130,130,0.33);
-  --ntn-table-head-rule: #949494;
+  --ntn-table-rule: #9494949c;
+  --ntn-table-head-rule: #9494949c;
   --ntn-table-stripe: rgba(0,0,0,0.02);
   --ntn-table-stripe-odd: rgba(0,0,0,0.035);
   --ntn-table-row-hover: rgba(0,0,0,0.07);
@@ -5094,7 +5096,7 @@ i:is([class*=fa-], [data-icon], :empty) {
   text-align: left;
   white-space: nowrap;
   user-select: none;
-  border-bottom: 1px solid var(--ntn-border-default);
+  border-bottom: 1px solid var(--ntn-table-rule);
   font-size: var(--ntn-font-size-xs);
   font-weight: var(--ntn-weight-medium);
   color: var(--ntn-text-muted);
@@ -5110,6 +5112,16 @@ i:is([class*=fa-], [data-icon], :empty) {
 }
 .ntn-table th[aria-sort=ascending] i, .ntn-table th[aria-sort=descending] i {
   color: var(--ntn-accent-300);
+}
+.ntn-table tfoot :is(td, th) {
+  border-top: 1px solid var(--ntn-table-rule);
+  border-bottom: 0;
+}
+.ntn-table:has(tfoot) tbody tr:last-child td {
+  border-bottom-color: var(--ntn-table-rule);
+}
+.ntn-table:has(+ .ntn-card__foot) tbody tr:last-child td {
+  border-bottom: 0;
 }
 .ntn-table td {
   padding: var(--ntn-row-pad-y) var(--ntn-space-4);
@@ -5145,17 +5157,19 @@ i:is([class*=fa-], [data-icon], :empty) {
   text-align: center;
   color: var(--ntn-text-muted);
 }
+.ntn-table--bevel {
+  --ntn-table-rule: var(--ntn-table-head-rule);
+}
 .ntn-table--bevel thead {
   background-image: var(--ntn-table-head-bg);
 }
-.ntn-table--bevel th {
-  border-bottom-color: var(--ntn-table-head-rule);
+.ntn-table--bevel thead th {
   font-weight: var(--ntn-weight-semibold);
 }
-.ntn-table--bevel th:not(:first-child) {
+.ntn-table--bevel thead th:not(:first-child) {
   box-shadow: inset 1px 0 0 var(--ntn-table-head-hi);
 }
-.ntn-table--bevel th:not(:last-child) {
+.ntn-table--bevel thead th:not(:last-child) {
   border-right: 1px solid var(--ntn-table-head-lo);
 }
 .ntn-table--striped tbody tr:nth-child(odd) {
@@ -5175,6 +5189,14 @@ i:is([class*=fa-], [data-icon], :empty) {
 }
 .ntn-table--striped tbody tr:last-child td {
   border-bottom: 1px solid var(--ntn-border-subtle);
+}
+
+.ntn-table + .ntn-card__foot {
+  border-top-color: var(--ntn-table-rule);
+}
+
+.ntn-table--bevel + .ntn-card__foot {
+  border-top-color: var(--ntn-table-head-rule);
 }
 
 /* Inside a card the outer cells line up with the card's own gutter. */
