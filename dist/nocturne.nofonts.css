@@ -1,4 +1,4 @@
-/*! Nocturne nocturne.nofonts.css v1.18.0 — dark-first SaaS design system.
+/*! Nocturne nocturne.nofonts.css v1.18.1 — dark-first SaaS design system.
  *  Compiled from src/*.scss. Edit files in src/, never in dist/. */
 
 /* Nocturne — full stylesheet: tokens + reset + components. */
@@ -5256,7 +5256,8 @@ i:is([class*=fa-], [data-icon], :empty) {
     width: auto;
   }
 }
-/* Expandable filter form — hidden until its disclosure button reveals it. */
+/* Expandable filter form — hidden until its disclosure button reveals it. A rule above and below
+   sets the panel apart from the toolbar and the table head; the bottom one matches a divided toolbar's. */
 .ntn-filters {
   display: flex;
   align-items: flex-end;
@@ -5264,6 +5265,7 @@ i:is([class*=fa-], [data-icon], :empty) {
   flex-wrap: wrap;
   padding: calc(var(--ntn-gutter) - 4px) var(--ntn-gutter);
   border-top: 1px solid var(--ntn-border-subtle);
+  border-bottom: 1px solid var(--ntn-border-default);
   background: var(--ntn-alpha-ink-04);
   animation: ntn-rise var(--ntn-dur-base) var(--ntn-ease-out);
 }
