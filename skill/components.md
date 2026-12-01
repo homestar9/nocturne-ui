@@ -884,11 +884,20 @@ the `?` means nothing to a screen reader:
 
 A wrapper block; `table`, `th`, `td` are styled by tag. Cell classes: `__num` (right-aligned
 mono), `__primary` (emphasised first column), `__actions` (right-aligned button cell),
-`__empty` (empty-state cell). Modifier: `--zebra`. For a denser table, put
+`__empty` (empty-state cell). Modifiers: `--bevel`, `--striped`; they combine
+(`ntn-table ntn-table--bevel ntn-table--striped`). For a denser table, put
 `data-density="compact"` on the `.ntn-table` (see Density).
 The header row is a filled band (`--ntn-surface-2`) with a stronger rule under it, so it separates
-the table from whatever sits above it. Reach for `--zebra` on long, number-heavy lists; leave
-it off when rows carry badges and avatars.
+the table from whatever sits above it.
+
+- `--bevel` raises that band. A gradient lit from above (`--ntn-table-head-bg`) fills it. Each
+  head cell gets a lit left edge (`--ntn-table-head-hi`), a shaded right edge
+  (`--ntn-table-head-lo`) and a darker closing rule (`--ntn-table-head-rule`), and the labels are
+  semibold. Inside `ntn-glass` the band keeps the glass tint, and only the cell edges draw.
+- `--striped` fills even rows (`--ntn-table-stripe`) and divides every row with a 1px rule
+  (`--ntn-table-row-rule`, a highlight line in light mode). Hover and `aria-selected` still win
+  over the stripe. Reach for it on long, number-heavy lists, and leave it off when rows carry
+  badges and avatars. It replaces `--zebra`, which is gone.
 Sortable headers carry `aria-sort="none|ascending|descending"`. Selection uses
 `data-ntn-select-all` on the header checkbox; rows get `aria-selected` from `nocturne.js`.
 
@@ -1445,6 +1454,8 @@ Tokens that carry theme meaning, when you need them directly:
 | `--ntn-switch-knob` | A switch's off-state knob |
 | `--ntn-alpha-ink-04/06/10` | Wash over the current surface — white on dark, black on light |
 | `--ntn-bg-blur` | Translucent fill behind the sticky top bar |
+| `--ntn-table-head-bg`, `-head-hi`, `-head-lo`, `-head-rule` | `ntn-table--bevel`: the head's gradient (a `background-image`), each cell's lit left and shaded right edge, its closing rule |
+| `--ntn-table-stripe`, `--ntn-table-row-rule` | `ntn-table--striped`: the even-row fill and the 1px rule between rows |
 | `--ntn-accent-line`, `--ntn-success-line`, `--ntn-warning-line`, `--ntn-danger-line`, `--ntn-info-line` | Hairlines for tinted surfaces |
 
 ## Density

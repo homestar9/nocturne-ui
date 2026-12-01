@@ -6,6 +6,21 @@ renamed or removed class names and tokens.
 
 ## [Unreleased]
 
+### Added
+- **Bevelled table head (`ntn-table--bevel`).** A raised header row: a gradient lit from above,
+  a lit left edge and a shaded right edge on each cell, a darker closing rule and semibold labels.
+  It reads the new `--ntn-table-head-bg`, `--ntn-table-head-hi`, `--ntn-table-head-lo` and
+  `--ntn-table-head-rule` tokens, with light values in the light theme. `themes/mono.css` sets
+  the gradient and rule again in pure greys. Inside `ntn-glass` the band keeps the glass tint.
+  (NTN-56)
+- **Striped table rows (`ntn-table--striped`).** Even rows take `--ntn-table-stripe`, and every
+  row is divided by a 1px `--ntn-table-row-rule` (a white highlight line in light mode). Hover and
+  `aria-selected` still win over the stripe. It combines with `--bevel`. (NTN-56)
+
+### Removed
+- **`ntn-table--zebra`.** Use `ntn-table--striped`, which also keeps a selected even row
+  highlighted. `--zebra`'s stripe used to cover the selection. (NTN-56)
+
 ## 1.17.2 — 2026-11-10
 
 ### Fixed

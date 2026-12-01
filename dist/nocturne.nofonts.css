@@ -70,6 +70,15 @@
   --ntn-alpha-ink-04: rgba(255,255,255,0.04);
   --ntn-alpha-ink-06: rgba(255,255,255,0.06);
   --ntn-alpha-ink-10: rgba(255,255,255,0.10);
+  /* Table looks (ntn-table--bevel, --striped). The bevelled head stays lit from above in both
+     modes; flipped, it would read as pressed. Each head cell has a lit left edge (hi), a shaded
+     right edge (lo) and a closing rule. Striped rows take a faint fill and a 1px rule. */
+  --ntn-table-head-bg: linear-gradient(to bottom, #34363c 0%, #2e3036 16%, #26282d 49%, #212328 50%, #1e2024 84%, #18191d 100%);
+  --ntn-table-head-hi: rgba(255,255,255,0.06);
+  --ntn-table-head-lo: rgba(0,0,0,0.45);
+  --ntn-table-head-rule: #0b0c0e;
+  --ntn-table-stripe: rgba(255,255,255,0.02);
+  --ntn-table-row-rule: rgba(0,0,0,0.35);
   /* A per-person avatar (--ntn-avatar-hue): the OKLCH lightness its gradient starts from */
   --ntn-avatar-lightness: 0.78;
   /* The raised control face (control-surface): field, select, search, combo and date triggers,
@@ -433,6 +442,13 @@
   --ntn-alpha-ink-04: rgba(0,0,0,0.035);
   --ntn-alpha-ink-06: rgba(0,0,0,0.055);
   --ntn-alpha-ink-10: rgba(0,0,0,0.10);
+  /* Table looks (ntn-table--bevel, --striped) */
+  --ntn-table-head-bg: linear-gradient(to bottom, #fbfbfb 0%, #f8f7f9 16%, #eaeaec 49%, #e0dfe3 50%, #dcdbde 84%, #cbcbce 100%);
+  --ntn-table-head-hi: #ffffff;
+  --ntn-table-head-lo: rgba(130,130,130,0.33);
+  --ntn-table-head-rule: #949494;
+  --ntn-table-stripe: rgba(0,0,0,0.02);
+  --ntn-table-row-rule: #ffffff;
   /* A per-person avatar starts a touch deeper, so it holds its shape on white */
   --ntn-avatar-lightness: 0.76;
   /* Surfaces are set outright: grey canvas, white paper, grey recesses. */
@@ -5113,16 +5129,39 @@ i:is([class*=fa-], [data-icon], :empty) {
   text-align: center;
   color: var(--ntn-text-muted);
 }
-.ntn-table--zebra tbody tr:nth-child(even) {
-  background: var(--ntn-alpha-ink-04);
+.ntn-table {
+  /* Bevel: a raised header. Lit from above, each cell with a lit left edge and a shaded right. */
 }
-.ntn-table--zebra tbody tr:nth-child(even):hover {
+.ntn-table--bevel thead {
+  background-image: var(--ntn-table-head-bg);
+}
+.ntn-table--bevel th {
+  border-bottom-color: var(--ntn-table-head-rule);
+  font-weight: var(--ntn-weight-semibold);
+}
+.ntn-table--bevel th:not(:first-child) {
+  border-left: 1px solid var(--ntn-table-head-hi);
+}
+.ntn-table--bevel th:not(:last-child) {
+  border-right: 1px solid var(--ntn-table-head-lo);
+}
+.ntn-table {
+  /* Striped: even rows take a faint fill, and a 1px rule divides the rows. Hover and selection
+     still win over the stripe; the last row keeps the table's closing rule. */
+}
+.ntn-table--striped tbody tr:nth-child(even) {
+  background: var(--ntn-table-stripe);
+}
+.ntn-table--striped tbody tr:nth-child(even):hover {
   background: var(--ntn-surface-hover);
 }
-.ntn-table--zebra tbody td {
-  border-bottom: 0;
+.ntn-table--striped tbody tr:nth-child(even)[aria-selected=true] {
+  background: var(--ntn-accent-softer);
 }
-.ntn-table--zebra tbody tr:last-child td {
+.ntn-table--striped tbody td {
+  border-bottom: 1px solid var(--ntn-table-row-rule);
+}
+.ntn-table--striped tbody tr:last-child td {
   border-bottom: 1px solid var(--ntn-border-subtle);
 }
 

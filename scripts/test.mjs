@@ -257,6 +257,18 @@ try {
   check(importantRules.length === 0, 'no !important outside the [hidden] reset' + (importantRules.length ? ': ' + importantRules.join(' | ') : ''));
   check(!/@layer\b/.test(css), 'the stylesheet is unlayered (apps opt in with @import … layer())');
 
+  console.log('Table looks (NTN-56)');
+  const tableLook = rules.filter((r) => /\.ntn-table--(bevel|striped)\b/.test(r.sel));
+  check(!/ntn-table--zebra/.test(css), 'ntn-table--zebra is gone (ntn-table--striped replaces it)');
+  check(tableLook.some((r) => /thead$/.test(r.sel) && /background-image:\s*var\(--ntn-table-head-bg\)/.test(r.body))
+    && tableLook.some((r) => /th:not\(:first-child\)$/.test(r.sel) && /var\(--ntn-table-head-hi\)/.test(r.body))
+    && tableLook.some((r) => /th:not\(:last-child\)$/.test(r.sel) && /var\(--ntn-table-head-lo\)/.test(r.body)),
+    'ntn-table--bevel draws the head gradient and each cell\'s lit and shaded edges from tokens');
+  check(tableLook.some((r) => /tr:nth-child\(even\)\[aria-selected=("?)true\1\]$/.test(r.sel) && /var\(--ntn-accent-softer\)/.test(r.body)),
+    'a selected even row stays highlighted over the stripe');
+  const rawTable = tableLook.filter((r) => /#[0-9a-f]{3,8}\b|rgba?\(/i.test(r.body)).map((r) => r.sel);
+  check(rawTable.length === 0, 'the table looks read tokens, never raw colours' + (rawTable.length ? ': ' + rawTable.join(', ') : ''));
+
   console.log('Breakpoints');
   const drawerPx = (js.match(/DRAWER_QUERY\s*=\s*'\(max-width:\s*(\d+)px\)'/) || [])[1];
   const drawerCss = css.match(/@media \(width <= (\d+)px\) \{\s*\.ntn-sidebar \{[^}]*position: fixed/);

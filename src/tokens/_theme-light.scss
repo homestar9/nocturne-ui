@@ -39,6 +39,14 @@
   --ntn-alpha-ink-06: rgba(0,0,0,0.055);
   --ntn-alpha-ink-10: rgba(0,0,0,0.10);
 
+  /* Table looks (ntn-table--bevel, --striped) */
+  --ntn-table-head-bg:   linear-gradient(to bottom, #fbfbfb 0%, #f8f7f9 16%, #eaeaec 49%, #e0dfe3 50%, #dcdbde 84%, #cbcbce 100%);
+  --ntn-table-head-hi:   #ffffff;
+  --ntn-table-head-lo:   rgba(130,130,130,0.33);
+  --ntn-table-head-rule: #949494;
+  --ntn-table-stripe:    rgba(0,0,0,0.02);
+  --ntn-table-row-rule:  #ffffff;
+
   /* A per-person avatar starts a touch deeper, so it holds its shape on white */
   --ntn-avatar-lightness: 0.76;
 
