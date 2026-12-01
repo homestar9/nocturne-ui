@@ -47,6 +47,9 @@
   --ntn-table-stripe:    rgba(0,0,0,0.02);
   --ntn-table-row-rule:  #ffffff;
 
+  /* A card's frame: the 8% edge is close to invisible on light surfaces */
+  --ntn-card-border: var(--ntn-border-default);
+
   /* The card head band */
   --ntn-card-band: rgba(0,0,0,0.02);
 

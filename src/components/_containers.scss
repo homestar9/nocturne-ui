@@ -8,14 +8,14 @@
 
    Containers (card, stat, accordion, modal) take the edge-surface frame: a translucent hairline
    at 8% ink, the top-lit sheen, a dark separation ring and (cards, modals) a soft drop. A card
-   swaps that hairline for --ntn-border-default, so it reads as a bordered panel even on light
-   and warm-paper surfaces. The lit rim on the top edge is their ::after, drawn in _effects.scss.
+   frames itself in --ntn-card-border: that hairline in dark mode, --ntn-border-default in light,
+   where the hairline all but vanishes on light and warm-paper surfaces. The lit rim on the top edge is their ::after, drawn in _effects.scss.
    Rules inside them (foot, divided head, accordion items) are the 5% ink, so the frame reads
    first. */
 .ntn-card {
   position: relative;
   display: flex; flex-direction: column;
-  background: var(--ntn-surface-1); @include edge-surface; border-color: var(--ntn-border-default); border-radius: var(--ntn-radius-xl);
+  background: var(--ntn-surface-1); @include edge-surface; border-color: var(--ntn-card-border); border-radius: var(--ntn-radius-xl);
   backdrop-filter: var(--ntn-surface-filter);
   transition: tr(border-color), tr(transform, fast, out);
 

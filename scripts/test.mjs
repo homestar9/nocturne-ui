@@ -271,7 +271,9 @@ try {
 
   console.log('Card border (NTN-57)');
   const cardBase = rules.find((r) => r.sel === '.ntn-card');
-  check(cardBase && /border-color:\s*var\(--ntn-border-default\)/.test(cardBase.body), 'a card draws a --ntn-border-default border');
+  check(cardBase && /border-color:\s*var\(--ntn-card-border\)/.test(cardBase.body), 'a card draws its frame in --ntn-card-border');
+  check(/\[data-theme="?light"?\] \{[^}]*--ntn-card-border:\s*var\(--ntn-border-default\)/.test(css)
+    && /--ntn-card-border:\s*var\(--ntn-edge-line-strong\)/.test(css), '--ntn-card-border is the hairline in dark mode and --ntn-border-default in light');
   const otherFrames = ['.ntn-stat', '.ntn-accordion', '.ntn-modal'].filter((s) => rules.some((r) => r.sel === s && /--ntn-border-default/.test(r.body)));
   check(otherFrames.length === 0, 'stat, accordion and modal keep the edge-surface hairline' + (otherFrames.length ? ': ' + otherFrames.join(' ') : ''));
 

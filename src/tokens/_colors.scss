@@ -192,6 +192,9 @@
      any fill, glass included, and a theme's ramp gives it its own tint. */
   --ntn-edge-line:        color-mix(in srgb, var(--ntn-n-1000) 5%, transparent);
   --ntn-edge-line-strong: color-mix(in srgb, var(--ntn-n-1000) 8%, transparent);
+  /* A card's frame: the 8% edge in dark mode; light mode swaps in --ntn-border-default, where
+     the edge all but vanishes. */
+  --ntn-card-border:      var(--ntn-edge-line-strong);
 
   /* Inner hairlines sit halfway between the raised surfaces */
   --ntn-border-subtle:  color-mix(in srgb, var(--ntn-n-200), var(--ntn-n-300));

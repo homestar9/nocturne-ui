@@ -445,8 +445,8 @@ Border effects are **not** card modifiers — see **Border effects** below. `ntn
 `ntn-card--processing` remain as shorthands for the two most common cases.
 
 Every card, stat, accordion and modal is lit the same way: a translucent hairline frame
-(`--ntn-edge-line-strong`; a card draws it in `--ntn-border-default` instead, so it reads as a
-bordered panel on light surfaces), a dark separation ring, the top-lit sheen (`--ntn-surface-sheen`)
+(`--ntn-edge-line-strong`; a card reads `--ntn-card-border`, which is that hairline in dark mode
+and `--ntn-border-default` in light, so a card reads as a bordered panel on light surfaces), a dark separation ring, the top-lit sheen (`--ntn-surface-sheen`)
 and a lit rim along the top edge. The rim is the host's `::after`, so don't put your own
 `::after` on these blocks. Move the light with `--ntn-edge-light-x` / `-y` (default
 `50% 0%`, the top centre) and its beam with `--ntn-edge-light-size` (default `200px 200px`,
@@ -1466,6 +1466,7 @@ Tokens that carry theme meaning, when you need them directly:
 | `--ntn-bg-blur` | Translucent fill behind the sticky top bar |
 | `--ntn-table-head-bg`, `-head-hi`, `-head-lo`, `-head-rule` | `ntn-table--bevel`: the head's gradient (a `background-image`), each cell's lit left and shaded right edge, its closing rule |
 | `--ntn-table-stripe`, `--ntn-table-row-rule` | `ntn-table--striped`: the even-row fill and the 1px rule between rows |
+| `--ntn-card-border` | A card's frame: `--ntn-edge-line-strong` in dark mode, `--ntn-border-default` in light |
 | `--ntn-card-band` | The faint fill behind a card's head, or a tab strip heading a card |
 | `--ntn-accent-line`, `--ntn-success-line`, `--ntn-warning-line`, `--ntn-danger-line`, `--ntn-info-line` | Hairlines for tinted surfaces |
 

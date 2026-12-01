@@ -197,6 +197,9 @@
      any fill, glass included, and a theme's ramp gives it its own tint. */
   --ntn-edge-line: color-mix(in srgb, var(--ntn-n-1000) 5%, transparent);
   --ntn-edge-line-strong: color-mix(in srgb, var(--ntn-n-1000) 8%, transparent);
+  /* A card's frame: the 8% edge in dark mode; light mode swaps in --ntn-border-default, where
+     the edge all but vanishes. */
+  --ntn-card-border: var(--ntn-edge-line-strong);
   /* Inner hairlines sit halfway between the raised surfaces */
   --ntn-border-subtle: color-mix(in srgb, var(--ntn-n-200), var(--ntn-n-300));
   --ntn-border-default: var(--ntn-n-400);
@@ -453,6 +456,8 @@
   --ntn-table-head-rule: #949494;
   --ntn-table-stripe: rgba(0,0,0,0.02);
   --ntn-table-row-rule: #ffffff;
+  /* A card's frame: the 8% edge is close to invisible on light surfaces */
+  --ntn-card-border: var(--ntn-border-default);
   /* The card head band */
   --ntn-card-band: rgba(0,0,0,0.02);
   /* A per-person avatar starts a touch deeper, so it holds its shape on white */

@@ -18,11 +18,13 @@ renamed or removed class names and tokens.
   `aria-selected` still win over the stripe. It combines with `--bevel`. (NTN-56)
 
 ### Changed
-- **Cards draw a `--ntn-border-default` border.** The 8% ink hairline all but vanished on light
-  surfaces, above all on amber's warm paper. `.ntn-card` now takes the full border colour, which
-  follows each mode and theme. Stat, accordion, modal and `ntn-edge` keep the hairline. An
-  interactive card's hover, `--glow` and `--processing` still set their own border. Every card
-  looks different after upgrading. (NTN-57)
+- **Cards draw a `--ntn-border-default` border in light mode.** The 8% ink hairline all but
+  vanished on light surfaces, above all on amber's warm paper. `.ntn-card` now reads the new
+  `--ntn-card-border` token. It stays the hairline in dark mode, where that already reads well,
+  and is `--ntn-border-default` in light, so it follows each theme's border colour. Stat,
+  accordion, modal and `ntn-edge` keep the hairline. An interactive card's hover, `--glow` and
+  `--processing` still set their own border. Every light-mode card looks different after
+  upgrading. (NTN-57)
 - **Card heads are a band.** Every `ntn-card__head` paints the new `--ntn-card-band` token (2%
   ink), takes the engraved rule underneath with the tighter bottom padding, and rounds its own
   top corners. A head holding only an `ntn-eyebrow` takes `--ntn-space-3` vertical padding. A
