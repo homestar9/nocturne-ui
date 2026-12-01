@@ -6,6 +6,8 @@ renamed or removed class names and tokens.
 
 ## [Unreleased]
 
+## 1.18.0 — 2026-11-30
+
 ### Added
 - **Bevelled table head (`ntn-table--bevel`).** A raised header row: a gradient lit from above,
   a lit left edge and a shaded right edge on each cell, a closing rule and semibold labels.
