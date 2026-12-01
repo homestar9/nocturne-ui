@@ -6,6 +6,13 @@ renamed or removed class names and tokens.
 
 ## [Unreleased]
 
+## 1.18.1 — 2026-11-30
+
+### Fixed
+- **An open filter panel is ruled off from the table head.** `ntn-filters` now draws a
+  `--ntn-border-default` rule along its bottom, matching the rule under a divided toolbar, so
+  the revealed panel no longer runs straight into the table head below it.
+
 ## 1.18.0 — 2026-11-30
 
 ### Added

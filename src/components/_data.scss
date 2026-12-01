@@ -86,11 +86,12 @@
   .ntn-toolbar__search { flex: 1; width: auto; }
 }
 
-/* Expandable filter form — hidden until its disclosure button reveals it. */
+/* Expandable filter form — hidden until its disclosure button reveals it. A rule above and below
+   sets the panel apart from the toolbar and the table head; the bottom one matches a divided toolbar's. */
 .ntn-filters {
   display: flex; align-items: flex-end; gap: var(--ntn-space-3); flex-wrap: wrap;
   padding: calc(var(--ntn-gutter) - 4px) var(--ntn-gutter);
-  border-top: 1px solid var(--ntn-border-subtle); background: var(--ntn-alpha-ink-04);
+  border-top: 1px solid var(--ntn-border-subtle); border-bottom: 1px solid var(--ntn-border-default); background: var(--ntn-alpha-ink-04);
   animation: ntn-rise var(--ntn-dur-base) var(--ntn-ease-out);
 
   &__field { flex: 0 1 190px; min-width: 150px; }
