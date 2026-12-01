@@ -436,7 +436,8 @@ Border effects are **not** card modifiers — see **Border effects** below. `ntn
 `ntn-card--processing` remain as shorthands for the two most common cases.
 
 Every card, stat, accordion and modal is lit the same way: a translucent hairline frame
-(`--ntn-edge-line-strong`), a dark separation ring, the top-lit sheen (`--ntn-surface-sheen`)
+(`--ntn-edge-line-strong`; a card draws it in `--ntn-border-default` instead, so it reads as a
+bordered panel on light surfaces), a dark separation ring, the top-lit sheen (`--ntn-surface-sheen`)
 and a lit rim along the top edge. The rim is the host's `::after`, so don't put your own
 `::after` on these blocks. Move the light with `--ntn-edge-light-x` / `-y` (default
 `50% 0%`, the top centre) and its beam with `--ntn-edge-light-size` (default `200px 200px`,

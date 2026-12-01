@@ -17,6 +17,13 @@ renamed or removed class names and tokens.
   row is divided by a 1px `--ntn-table-row-rule` (a white highlight line in light mode). Hover and
   `aria-selected` still win over the stripe. It combines with `--bevel`. (NTN-56)
 
+### Changed
+- **Cards draw a `--ntn-border-default` border.** The 8% ink hairline all but vanished on light
+  surfaces, above all on amber's warm paper. `.ntn-card` now takes the full border colour, which
+  follows each mode and theme. Stat, accordion, modal and `ntn-edge` keep the hairline. An
+  interactive card's hover, `--glow` and `--processing` still set their own border. Every card
+  looks different after upgrading. (NTN-57)
+
 ### Removed
 - **`ntn-table--zebra`.** Use `ntn-table--striped`, which also keeps a selected even row
   highlighted. `--zebra`'s stripe used to cover the selection. (NTN-56)

@@ -269,6 +269,12 @@ try {
   const rawTable = tableLook.filter((r) => /#[0-9a-f]{3,8}\b|rgba?\(/i.test(r.body)).map((r) => r.sel);
   check(rawTable.length === 0, 'the table looks read tokens, never raw colours' + (rawTable.length ? ': ' + rawTable.join(', ') : ''));
 
+  console.log('Card border (NTN-57)');
+  const cardBase = rules.find((r) => r.sel === '.ntn-card');
+  check(cardBase && /border-color:\s*var\(--ntn-border-default\)/.test(cardBase.body), 'a card draws a --ntn-border-default border');
+  const otherFrames = ['.ntn-stat', '.ntn-accordion', '.ntn-modal'].filter((s) => rules.some((r) => r.sel === s && /--ntn-border-default/.test(r.body)));
+  check(otherFrames.length === 0, 'stat, accordion and modal keep the edge-surface hairline' + (otherFrames.length ? ': ' + otherFrames.join(' ') : ''));
+
   console.log('Breakpoints');
   const drawerPx = (js.match(/DRAWER_QUERY\s*=\s*'\(max-width:\s*(\d+)px\)'/) || [])[1];
   const drawerCss = css.match(/@media \(width <= (\d+)px\) \{\s*\.ntn-sidebar \{[^}]*position: fixed/);
