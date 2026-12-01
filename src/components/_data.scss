@@ -30,15 +30,15 @@
   &__primary { color: var(--ntn-text-primary); font-weight: var(--ntn-weight-medium); }
   &__actions { text-align: right; white-space: nowrap; }
   &__empty { padding: 34px var(--ntn-space-4); text-align: center; color: var(--ntn-text-muted); }
-  /* Bevel: a raised header. Lit from above, each cell with a lit left edge and a shaded right. */
+  // Bevel: a raised header. Lit from above, each cell with a lit left edge and a shaded right.
   &--bevel {
     thead { background-image: var(--ntn-table-head-bg); }
     th { border-bottom-color: var(--ntn-table-head-rule); font-weight: var(--ntn-weight-semibold); }
     th:not(:first-child) { border-left: 1px solid var(--ntn-table-head-hi); }
     th:not(:last-child) { border-right: 1px solid var(--ntn-table-head-lo); }
   }
-  /* Striped: even rows take a faint fill, and a 1px rule divides the rows. Hover and selection
-     still win over the stripe; the last row keeps the table's closing rule. */
+  // Striped: even rows take a faint fill, and a 1px rule divides the rows. Hover and selection
+  // still win over the stripe; the last row keeps the table's closing rule.
   &--striped tbody {
     tr:nth-child(even) {
       background: var(--ntn-table-stripe);

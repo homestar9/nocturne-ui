@@ -5134,9 +5134,6 @@ i:is([class*=fa-], [data-icon], :empty) {
   text-align: center;
   color: var(--ntn-text-muted);
 }
-.ntn-table {
-  /* Bevel: a raised header. Lit from above, each cell with a lit left edge and a shaded right. */
-}
 .ntn-table--bevel thead {
   background-image: var(--ntn-table-head-bg);
 }
@@ -5149,10 +5146,6 @@ i:is([class*=fa-], [data-icon], :empty) {
 }
 .ntn-table--bevel th:not(:last-child) {
   border-right: 1px solid var(--ntn-table-head-lo);
-}
-.ntn-table {
-  /* Striped: even rows take a faint fill, and a 1px rule divides the rows. Hover and selection
-     still win over the stripe; the last row keeps the table's closing rule. */
 }
 .ntn-table--striped tbody tr:nth-child(even) {
   background: var(--ntn-table-stripe);
