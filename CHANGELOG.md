@@ -6,6 +6,8 @@ renamed or removed class names and tokens.
 
 ## [Unreleased]
 
+## 1.19.0 — 2026-12-04
+
 ### Changed
 - **One control size scale, matching Bootstrap 5.3.** Every control is now the same height at
   the same size: 31px small, 38px default, 48px large, borders included. Before, a default button
