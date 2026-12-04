@@ -17,15 +17,16 @@ $tick-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
   &__label { @include field-label; }
   &__control {
     display: flex; align-items: center; gap: var(--ntn-space-2);
-    @include face-height; padding: 0 10px;
     @include control-surface;
+    @include control-size;
     @include transition(background-color, border-color, box-shadow);
 
-    i { font-size: 14px; color: var(--ntn-face-muted); flex: 0 0 auto; }
+    i { font-size: control-step(md, icon); color: var(--ntn-face-muted); flex: 0 0 auto; }
+    // The input takes the control's type size, so a size modifier sets it once, on the control.
     input, textarea {
       flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; box-shadow: none; padding: 0;
       color: var(--ntn-face-text); caret-color: var(--ntn-accent-500);
-      font-family: var(--ntn-font-sans); font-size: var(--ntn-font-size-sm); font-weight: var(--ntn-weight-book); letter-spacing: var(--ntn-tracking-body);
+      font-family: var(--ntn-font-sans); font-size: inherit; font-weight: var(--ntn-weight-book); letter-spacing: var(--ntn-tracking-body);
 
       &::placeholder { color: var(--ntn-face-placeholder); opacity: 1; }
     }
@@ -45,18 +46,17 @@ $tick-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
   &__control &__action i { font-size: 14px; color: inherit; }
   &__hint { font-size: var(--ntn-font-size-xs); color: var(--ntn-text-muted); }
   &__error { font-size: var(--ntn-font-size-xs); color: var(--ntn-danger-400); }
-  &--sm &__control {
-    @include face-height(sm); padding: 0 var(--ntn-space-2);
+  @each $size in $control-sizes {
+    &--#{$size} &__control {
+      @include control-size($size);
 
-    input { font-size: var(--ntn-font-size-xs); }
+      i { font-size: control-step($size, icon); }
+    }
   }
-  &--lg &__control {
-    @include face-height(lg); padding: 0 var(--ntn-space-3);
-
-    input { font-size: var(--ntn-font-size-md); }
-  }
+  // The inline action is a small control; a tiny field has room for a tiny one only.
+  &--xs &__action { width: var(--ntn-control-xs); height: var(--ntn-control-xs); }
   &--textarea {
-    .ntn-field__control { height: auto; padding: 7px 10px; align-items: flex-start; }
+    .ntn-field__control { height: auto; padding: 7px var(--ntn-space-3); align-items: flex-start; }
     textarea { resize: vertical; min-height: 62px; line-height: 18px; }
   }
   &:is([data-invalid], :has([aria-invalid="true"])) {
@@ -64,6 +64,13 @@ $tick-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
     .ntn-field__hint { color: var(--ntn-danger-400); }
   }
   &:has(input:disabled, textarea:disabled) .ntn-field__control { @include disabled; }
+}
+
+// A select's size step: the control's, with room on the right for the chevron (9px, and a 9px gap
+// before it), which sits one side padding in from the edge.
+@mixin select-size($size: md) {
+  @include control-size($size);
+  padding-right: calc(#{control-step($size, pad)} + 18px);
 }
 
 .ntn-select {
@@ -74,17 +81,17 @@ $tick-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
     position: relative; display: flex; align-items: center;
 
     &::after {
-      content: ""; position: absolute; top: 50%; right: 10px; width: 9px; height: 5px; margin-top: -2px; pointer-events: none;
+      content: ""; position: absolute; top: 50%; right: control-step(md, pad); width: 9px; height: 5px; margin-top: -2px; pointer-events: none;
       background: var(--ntn-face-muted);
       -webkit-mask: $chevron-mask no-repeat center / 9px 5px;
       mask: $chevron-mask no-repeat center / 9px 5px;
     }
     select {
       appearance: none; -webkit-appearance: none; width: 100%;
-      @include face-height; padding: 0 28px 0 10px;
       color: var(--ntn-face-text);
       @include control-surface;
-      font-family: var(--ntn-font-sans); font-size: var(--ntn-font-size-sm); font-weight: var(--ntn-weight-book); cursor: pointer;
+      @include select-size;
+      font-family: var(--ntn-font-sans); font-weight: var(--ntn-weight-book); cursor: pointer;
       @include transition(background-color, border-color, box-shadow);
 
       @include hover { @include face-hover; }
@@ -116,10 +123,10 @@ $tick-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
   /* ── Enhanced select: the trigger, and its listbox panel ── */
   &__trigger {
     display: flex; align-items: center; width: 100%; min-width: 32px; margin: 0;
-    @include face-height; padding: 0 28px 0 10px;
     @include control-surface;
+    @include select-size;
     color: var(--ntn-face-text);
-    font-family: var(--ntn-font-sans); font-size: var(--ntn-font-size-sm); font-weight: var(--ntn-weight-medium); text-align: left; cursor: pointer;
+    font-family: var(--ntn-font-sans); font-weight: var(--ntn-weight-medium); text-align: left; cursor: pointer;
     @include transition(background-color, border-color, box-shadow);
 
     @include hover { @include face-hover; }
@@ -150,7 +157,7 @@ $tick-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
     &[popover]:not(:popover-open) { display: none; }
   }
   &__search {
-    display: block; width: 100%; height: calc(var(--ntn-control-md) + 2px); margin: 0; padding: 0 12px 0 14px;
+    display: block; width: 100%; height: max(var(--ntn-target-min), calc(var(--ntn-control-md) - 2px)); margin: 0; padding: 0 12px 0 14px;
     border: 0; border-bottom: 1px solid var(--ntn-picker-divider); border-radius: 0; outline: 0;
     background: transparent; color: var(--ntn-picker-text); caret-color: var(--ntn-accent-500);
     font-family: var(--ntn-font-sans); font-size: var(--ntn-font-size-sm);
@@ -165,7 +172,7 @@ $tick-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
   }
   &__option {
     position: relative; display: flex; align-items: center;
-    min-height: max(var(--ntn-target-min), calc(var(--ntn-control-md) - 2px)); padding: 0 35px 0 12px;
+    min-height: max(var(--ntn-target-min), calc(var(--ntn-control-md) - 6px)); padding: 0 35px 0 12px;
     color: var(--ntn-picker-option); cursor: pointer; user-select: none;
 
     // The highlight is inset 4px from the panel's sides, on its own layer under the text.
@@ -195,8 +202,10 @@ $tick-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
     .ntn-select__control select, .ntn-select__trigger { @include invalid; }
     .ntn-select__hint { color: var(--ntn-danger-400); }
   }
-  &--sm &__control select, &--sm &__trigger { @include face-height(sm); font-size: var(--ntn-font-size-xs); padding: 0 28px 0 10px; }
-  &--lg &__control select, &--lg &__trigger { @include face-height(lg); font-size: var(--ntn-font-size-md); padding: 0 34px 0 14px; }
+  @each $size in $control-sizes {
+    &--#{$size} &__control select, &--#{$size} &__trigger { @include select-size($size); }
+    &--#{$size} &__control::after { right: control-step($size, pad); }
+  }
   &--inline {
     /* Label beside the control — for toolbars and pagination rows. */
     flex-direction: row; align-items: center; gap: var(--ntn-space-2); width: auto;
@@ -244,15 +253,16 @@ $tick-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
 }
 
 .ntn-search {
-  display: flex; align-items: center; gap: 9px; width: 100%; @include face-height; padding: 0 10px;
+  display: flex; align-items: center; gap: 9px; width: 100%;
   @include control-surface;
+  @include control-size;
   @include transition(background-color, border-color, box-shadow);
 
-  i { font-size: 14px; color: var(--ntn-face-muted); flex: 0 0 auto; }
+  i { font-size: control-step(md, icon); color: var(--ntn-face-muted); flex: 0 0 auto; }
   input {
     flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; box-shadow: none;
     color: var(--ntn-face-text); caret-color: var(--ntn-accent-500);
-    font-family: var(--ntn-font-sans); font-size: var(--ntn-font-size-sm); font-weight: var(--ntn-weight-book);
+    font-family: var(--ntn-font-sans); font-size: inherit; font-weight: var(--ntn-weight-book);
 
     &::placeholder { color: var(--ntn-face-placeholder); opacity: 1; }
   }
@@ -262,10 +272,16 @@ $tick-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
   &[data-loading] > i:first-child {
     /* Loading: data-loading on the block turns the leading icon into a spinner while results are on
        their way (set aria-busy="true" on the input too). Drawn in CSS, so any icon set works. */
-    width: 14px; height: 14px; border-radius: 50%;
+    width: control-step(md, icon); height: control-step(md, icon); border-radius: 50%;
     border: 2px solid var(--ntn-border-default); border-top-color: var(--ntn-accent-500);
     color: transparent; font-size: 0; animation: ntn-spin 700ms linear infinite;
   }
-  &--sm { @include face-height(sm); }
-  &--lg { @include face-height(lg); }
+  @each $size in $control-sizes {
+    &--#{$size} {
+      @include control-size($size);
+
+      i { font-size: control-step($size, icon); }
+      &[data-loading] > i:first-child { width: control-step($size, icon); height: control-step($size, icon); }
+    }
+  }
 }

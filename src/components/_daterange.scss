@@ -11,13 +11,14 @@
 
   &__trigger {
     display: inline-flex; align-items: center; gap: var(--ntn-space-2);
-    @include face-height; padding: 0 10px; min-width: 232px;
+    min-width: 232px;
     @include control-surface;
+    @include control-size;
     cursor: pointer;
-    color: var(--ntn-face-text); font-family: var(--ntn-font-sans); font-size: var(--ntn-font-size-sm); text-align: left;
+    color: var(--ntn-face-text); font-family: var(--ntn-font-sans); text-align: left;
     @include transition(background-color, border-color, box-shadow);
 
-    i { font-size: 15px; color: var(--ntn-face-muted); flex: 0 0 auto; }
+    i { font-size: control-step(md, icon); color: var(--ntn-face-muted); flex: 0 0 auto; }
     @include hover { @include face-hover; }
     &[aria-expanded="true"] { @include face-hover; }
     &:focus-visible { @include face-focus-visible; }
@@ -28,9 +29,16 @@
     &[data-empty] { color: var(--ntn-face-placeholder); }
   }
   &__caret { margin-left: auto; }
-  // Two classes, so the caret's size beats the trigger's own icon size (&__trigger i).
-  &__trigger &__caret { font-size: 12px; }
-  &--sm &__trigger { @include face-height(sm); font-size: var(--ntn-font-size-xs); min-width: 200px; }
+  // The trigger is as wide as its longest value at the size's type.
+  @each $size, $min-width in (xs: 200px, sm: 200px, lg: 252px) {
+    &--#{$size} &__trigger {
+      @include control-size($size); min-width: $min-width;
+
+      i { font-size: control-step($size, icon); }
+    }
+  }
+  // Three classes, so the caret's size beats the trigger's own icon size at every size.
+  & &__trigger &__caret { font-size: 12px; }
   &--block, &--block &__trigger { display: flex; width: 100%; }
 
   &__panel {

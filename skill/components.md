@@ -59,7 +59,7 @@ Two axes, named for **meaning** — combine one of each:
   weight than default · `--subtle` a low-key action
 - Tone: accent unless one of `--success` `--warning` `--danger` `--info`
 
-Size: `--sm` `--lg` · `--block`
+Size: `--xs` `--sm` `--lg` ([control sizes](#control-sizes)) · `--block`
 Glow: `--glow`, with `--primary` only. Adds a halo in the button's colour.
 States: `disabled`, `data-loading` (the leading icon becomes a spinner ring in the button's ink).
 
@@ -83,7 +83,7 @@ element, including a default button, and leaves the fill alone.
 
 ## Icon button — `ntn-icon-btn`
 
-Modifiers: `--secondary` `--primary` · `--sm` `--lg`. Toggle state: `aria-pressed="true"`.
+Modifiers: `--secondary` `--primary` · `--xs` `--sm` `--lg`. Toggle state: `aria-pressed="true"`.
 Always give it `aria-label`.
 
 ```html
@@ -104,7 +104,7 @@ Modifier: `--extended` (adds a label). Fixed bottom-right.
 ## Text field — `ntn-field`
 
 Elements, in order: `__label`, then `__control` holding [a leading `<i>` or `__prefix`] the input
-[`__suffix` or `__action`], then `__hint` and `__error`. Modifiers: `--sm` `--lg` `--textarea`.
+[`__suffix` or `__action`], then `__hint` and `__error`. Modifiers: `--xs` `--sm` `--lg` `--textarea`.
 
 - **Error:** `aria-invalid="true"` on the input, `aria-describedby` pointing at `__error`
   (`data-invalid` on the block also works). The control turns red.
@@ -159,7 +159,7 @@ no button.
 
 ## Select — `ntn-select`
 
-Native `<select>`, styled. Elements: `__label` `__control` `__hint` `__error`. Modifiers: `--sm` `--lg`
+Native `<select>`, styled. Elements: `__label` `__control` `__hint` `__error`. Modifiers: `--xs` `--sm` `--lg`
 `--inline`. Error: `aria-invalid="true"` on the `<select>` (or `data-invalid` on the block). Smallest footprint, and it gets the platform picker on mobile — use it whenever the
 options are plain strings. Reach for `ntn-combo` when they need descriptions, icons or chips.
 
@@ -205,7 +205,7 @@ It loses the platform picker on mobile, so opt in per select.
 A listbox on the `ntn-menu` surface — the select replacement. Elements: `__label` `__trigger`
 `__value` `__caret` `__chip` `__chip-x` `__more` `__panel` `__search` `__list` `__option`
 `__text` `__option-title` `__option-desc` `__tick` `__box` `__empty` `__foot` `__hint`.
-Modifiers: `--sm` `--lg` `--inline`. Invalid: `aria-invalid="true"` on the trigger (or
+Modifiers: `--xs` `--sm` `--lg` `--inline`. Invalid: `aria-invalid="true"` on the trigger (or
 `data-invalid` on the root).
 
 `nocturne.js` owns open/close, filtering, keyboard (`↑↓` `↵` `esc` `home/end`) and chip
@@ -349,7 +349,7 @@ Elements: `__head` `__label` `__value`. The fill and the readout are driven by
 
 ## Search — `ntn-search`
 
-Elements: `__shortcut`. Modifiers: `--sm` `--lg`. Loading: `data-loading` on the block turns the
+Elements: `__shortcut`. Modifiers: `--xs` `--sm` `--lg`. Loading: `data-loading` on the block turns the
 leading icon into a spinner (put `aria-busy="true"` on the input).
 
 ```html
@@ -365,7 +365,8 @@ leading icon into a spinner (put `aria-busy="true"` on the input).
 ## Checkbox — `ntn-check` · Radio — `ntn-radio` · Switch — `ntn-switch`
 
 Elements: `__label` `__desc`. Group radios in `ntn-radio-group` (`--row` for horizontal,
-`--segmented` for a pick-one switch of two to four short options, drawn like a toggle group).
+`--segmented` for a pick-one switch of two to four short options, drawn like a toggle group; it
+takes the toggle group's sizes as `ntn-radio-group--xs` `--sm` `--lg`).
 State comes from the native input: `checked`, `indeterminate` (set in JS), `disabled`.
 
 Checkbox and radio share one language: 16px control, accent fill when on, white mark.
@@ -1088,7 +1089,7 @@ With Dropzone, use this row as `previewTemplate`:
 ## Date & range picker — `ntn-daterange`
 
 Elements: `__trigger` `__value` `__caret` `__panel` `__row` `__presets` `__preset` `__cals`
-`__cal` `__foot` `__summary` `__actions`. Modifiers: `--sm` `--block`.
+`__cal` `__foot` `__summary` `__actions`. Modifiers: `--xs` `--sm` `--lg` `--block`.
 `__row` must wrap `__presets` + `__cals` — the panel is a column, and that row is what
 sets its width. Ship the panel `hidden` (the no-JS state). `nocturne.js` makes it a
 `popover="manual"`, so it opens in the **top layer**: no `overflow` ancestor clips it, and inside
@@ -1192,7 +1193,7 @@ value).
 
 Segmented control for picking a value: the left-hand filter in a table toolbar, a range switch
 above a chart, a list/grid view switch. If each option shows different content, use tabs.
-Element: `__btn`. Modifiers: `--sm` `--lg` `--pill`. State lives on `aria-pressed`; the group is
+Element: `__btn`. Modifiers: `--xs` `--sm` `--lg` `--pill`. State lives on `aria-pressed`; the group is
 exclusive unless it carries `data-multi`. `nocturne.js` moves the pressed state and fires
 `ntn:toggle`.
 
@@ -1200,7 +1201,8 @@ exclusive unless it carries `data-multi`. `nocturne.js` moves the pressed state 
 `ntn-tabs--pill`, and `nocturne.js` slides one pill between choices (it sets `--ntn-toggle-x/-w`
 and flags the group `data-ntn-ink`; without the script the pressed button is the pill). Single
 choice only: on a `data-multi` group each pressed button keeps its own pill and nothing slides.
-It combines with `--sm` and `--lg`, and stays that size's control height.
+It combines with the sizes and stays that size's control height, down to 32px (a 24px button
+inside the track).
 
 ```html
 <div class="ntn-toggle-group">
@@ -1477,6 +1479,29 @@ Tokens that carry theme meaning, when you need them directly:
 | `--ntn-card-band` | The faint fill behind a card's head, or a tab strip heading a card |
 | `--ntn-accent-line`, `--ntn-success-line`, `--ntn-warning-line`, `--ntn-danger-line`, `--ntn-info-line` | Hairlines for tinted surfaces |
 
+## Control sizes
+
+Every control comes in four sizes, and one size is one height on all of them: a small button, a
+small field and a small select line up in a row.
+
+| Size | Modifier | Height | Side padding | Type | Icon |
+| --- | --- | --- | --- | --- | --- |
+| Tiny | `--xs` | 24px | 6px | 12px | 12px |
+| Small | `--sm` | 31px | 8px | 12px | 14px |
+| Default | none | 38px | 12px | 13px | 16px |
+| Large | `--lg` | 48px | 16px | 14px | 18px |
+
+Small, default and large are Bootstrap 5.3's control heights, borders included. Tiny is the
+24px target minimum, so it is for dense desktop chrome, not for touch.
+
+Offered by `ntn-btn`, `ntn-icon-btn`, `ntn-field`, `ntn-select`, `ntn-combo`, `ntn-search`,
+`ntn-daterange`, `ntn-toggle-group` and the segmented `ntn-radio-group`. Tiny and small controls
+take the smaller `--ntn-radius-sm` corner. A tiny toggle group or segmented radio is 26px: each
+segment stays a 24px target inside the group's border. Checkboxes, radios, switches and sliders
+have one size (`ntn-switch` also has `--sm`).
+
+A custom control follows the scale by reading `--ntn-control-xs/sm/md/lg` for its height.
+
 ## Density
 
 `data-density` on `<html>`: `"comfortable"` (the default, same as no attribute) or `"compact"`.
@@ -1486,7 +1511,8 @@ the same class names with different token values.
 
 Compact tightens control heights, the vertical padding of rows, items and callouts, the surface
 gutter, and the field and layout gaps. Type, radii, borders, icons and widths never change.
-`--sm`/`--lg` stay relative: a compact `--sm` button is 24px. On a touch screen
+Each size moves one step down: a compact default control is 31px, a large one 38px, and small
+joins tiny at 24px. On a touch screen
 (`pointer: coarse`) controls keep their comfortable heights; rows and surfaces still tighten.
 
 A menu or popover follows the region it opens from (it stays a child of its trigger's block).
@@ -1496,7 +1522,7 @@ The tokens density sets, when a custom block needs to follow it:
 
 | Token | Comfortable | Compact | Role |
 | --- | --- | --- | --- |
-| `--ntn-control-sm/md/lg` | 28/34/40px | 24/28/34px | Control heights |
+| `--ntn-control-xs/sm/md/lg` | 24/31/38/48px | 24/24/31/38px | Control heights: tiny, small, default, large |
 | `--ntn-control-pad-y` | 5px | 2px | Vertical padding of a trigger that wraps (combobox) |
 | `--ntn-row-pad-y` | 12px | 8px | Table cell padding (header cell: 2px less) |
 | `--ntn-row-min-h` | 30px | 24px | Tree row height |

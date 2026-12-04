@@ -92,8 +92,8 @@ the border, a dark ring outside it and a short drop (`--ntn-shadow-bevel`; a pla
 `--ntn-shadow-xs` in light mode). Form control faces (field, select, search, combobox and date
 triggers, toggle group, segmented radio) are raised: a translucent fill one small step above
 whatever surface it sits on (`--ntn-face-bg`), a transparent border, and a translucent 1px ring
-with a tight drop (`--ntn-shadow-face`). Field-style faces are 4px shorter than a button of the
-same size (30px beside a 34px button). Under the pointer the fill lifts and the ring brightens
+with a tight drop (`--ntn-shadow-face`). A face is the same height as a button of the
+same size (38px by default, as in Bootstrap 5.3). Under the pointer the fill lifts and the ring brightens
 (`--ntn-face-bg-hover`, `--ntn-shadow-face-hover`). Text in a face is `--ntn-face-text` at weight
 450 (`--ntn-weight-book`), placeholders `--ntn-face-placeholder`, icons and chevrons
 `--ntn-face-muted`. The light values are estimates, kept in one block at the end of

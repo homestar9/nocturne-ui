@@ -143,9 +143,9 @@ Comfortable is the default. For a denser app, set `data-density` on `<html>`:
 <html data-theme="dark" data-density="compact">   <!-- or "comfortable", the default -->
 ```
 
-Compact tightens control heights (34px buttons become 28px), the vertical padding of table rows,
+Compact tightens control heights (38px controls become 31px), the vertical padding of table rows,
 menu items, tabs and callouts, the card gutter, and the field and layout gaps. Type, radii and
-widths stay the same, and `--sm`/`--lg` stay relative to the new base. It is CSS only: no script,
+widths stay the same, and each control size (`--xs`, `--sm`, default, `--lg`) moves one step down. It is CSS only: no script,
 no storage key. If your users choose, store their choice yourself and print the attribute on the
 server, as with `data-theme`.
 

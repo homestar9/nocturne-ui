@@ -51,7 +51,10 @@ page-level recipes.
   persists the choice, and drives any `[data-ntn-theme-toggle]` button.
 - Density: `data-density="compact"` on `<html>` (or a subtree) tightens heights and padding;
   `"comfortable"` is the default. Never write a `[data-density]` selector in product code.
-- Sizes exist as modifiers (`--sm`, `--lg`); if a size is not offered, the design wants the default.
+- Sizes exist as modifiers. Every control (button, icon button, field, select, combobox, search,
+  date picker, toggle group, segmented radio) offers tiny `--xs`, small `--sm` and large `--lg`
+  around the default, and one size is one height on all of them (24 / 31 / 38 / 48px). Elsewhere,
+  if a size is not offered, the design wants the default.
 
 ## When asked to build a screen
 

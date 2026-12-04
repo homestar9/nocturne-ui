@@ -401,17 +401,47 @@ try {
   check(densityStale.length === 0, 'no :root-only token reads a density token' + (densityStale.length ? ': ' + densityStale.join(' ') : ''));
   const px = (v) => parseFloat(v);
   const targetMin = px(rootOnly.find(([n]) => n === '--ntn-target-min')?.[1] ?? 'NaN');
-  check(targetMin === 24 && ['sm', 'md', 'lg'].every((s) => px(compact.get(`--ntn-control-${s}`)) >= targetMin),
+  const SIZES = ['xs', 'sm', 'md', 'lg'];
+  check(targetMin === 24 && SIZES.every((s) => px(compact.get(`--ntn-control-${s}`)) >= targetMin),
     `compact control heights stay at or above --ntn-target-min (${targetMin}px, WCAG 2.2 SC 2.5.8)`);
   const touch = coarse ? new Map([...coarse[1].matchAll(/(--ntn-[a-z0-9-]+)\s*:([^;]*);/g)].map((d) => [d[1], d[2].trim()])) : new Map();
-  check(['sm', 'md', 'lg'].every((s) => touch.get(`--ntn-control-${s}`) === comfortable.get(`--ntn-control-${s}`)),
+  check(SIZES.every((s) => touch.get(`--ntn-control-${s}`) === comfortable.get(`--ntn-control-${s}`)),
     'on a coarse pointer compact keeps the comfortable control heights');
   // A size derived from a control height (a segment, an inline action) floors at the target minimum.
   // Sass drops the calc() inside max(), so match the subtraction itself, with or without calc().
-  const derivedSizes = [...css.matchAll(/([a-z-]+):\s*([^;{}]*var\(--ntn-control-(?:sm|md|lg)\)\s*-\s*[^;{}]*)/g)];
+  const derivedSizes = [...css.matchAll(/([a-z-]+):\s*([^;{}]*var\(--ntn-control-(?:xs|sm|md|lg)\)\s*-\s*[^;{}]*)/g)];
   const unfloored = derivedSizes.filter((m) => !/^max\(var\(--ntn-target-min\),/.test(m[2].trim())).map((m) => `${m[1]}: ${m[2].trim()}`);
   check(derivedSizes.length >= 4 && unfloored.length === 0,
     `each of the ${derivedSizes.length} sizes derived from --ntn-control-* is floored with max(var(--ntn-target-min), …)` + (unfloored.length ? ': ' + unfloored.join(' | ') : ''));
+  console.log('Control sizes (NTN-59)');
+  // One height scale for every control. Small, default and large are Bootstrap 5.3's (borders
+  // included); tiny is the target minimum. Compact moves each size one step down.
+  const heights = (map) => SIZES.map((s) => map.get(`--ntn-control-${s}`)).join(' ');
+  check(heights(comfortable) === '24px 31px 38px 48px', `comfortable control heights are 24 / 31 / 38 / 48 (${heights(comfortable)})`);
+  check(heights(compact) === '24px 24px 31px 38px', `compact control heights are one step down: 24 / 24 / 31 / 38 (${heights(compact)})`);
+  // Each control reads the height token itself: a button and an input of one size are one height.
+  const SIZED = {
+    'ntn-btn': (m) => `.ntn-btn${m}`, 'ntn-icon-btn': (m) => `.ntn-icon-btn${m}`,
+    'ntn-field': (m) => (m ? `.ntn-field${m} .ntn-field__control` : '.ntn-field__control'),
+    'ntn-select': (m) => (m ? `.ntn-select${m} .ntn-select__control select, .ntn-select${m} .ntn-select__trigger` : '.ntn-select__control select'),
+    'ntn-combo': (m) => (m ? `.ntn-combo${m} .ntn-combo__trigger` : '.ntn-combo__trigger'),
+    'ntn-search': (m) => `.ntn-search${m}`,
+    'ntn-daterange': (m) => (m ? `.ntn-daterange${m} .ntn-daterange__trigger` : '.ntn-daterange__trigger'),
+  };
+  const sizeMisses = [];
+  for (const [block, selector] of Object.entries(SIZED)) {
+    for (const size of SIZES) {
+      const sel = selector(size === 'md' ? '' : `--${size}`);
+      const prop = block === 'ntn-combo' ? 'min-height' : 'height';
+      if (!rules.some((r) => r.sel === sel && new RegExp(`(?:^|[;\\s])${prop}:\\s*var\\(--ntn-control-${size}\\)\\s*;`).test(r.body))) sizeMisses.push(sel);
+    }
+  }
+  check(sizeMisses.length === 0, `each of ${Object.keys(SIZED).length} controls is --ntn-control-<size> high at tiny, small, default and large` + (sizeMisses.length ? ': ' + sizeMisses.join(' | ') : ''));
+  // A segment is the control height less its group's border, so both segmented groups offer the sizes too.
+  const segMisses = ['xs', 'sm', 'lg'].flatMap((s) => [`.ntn-toggle-group--${s} .ntn-toggle-group__btn`, `.ntn-radio-group--segmented.ntn-radio-group--${s} .ntn-radio`])
+    .filter((sel) => !rules.some((r) => r.sel === sel && r.body.includes(`var(--ntn-control-${sel.match(/--(xs|sm|lg) /)[1]}) - 2px`)));
+  check(segMisses.length === 0, 'toggle groups and segmented radios offer tiny, small and large segments' + (segMisses.length ? ': ' + segMisses.join(' | ') : ''));
+
   // NTN-33: "compact" names the density, so no block keeps a --compact modifier of its own.
   const compactMods = [...new Set([...css.matchAll(/\.ntn-[a-z-]+--compact\b/g)].map((m) => m[0]))];
   check(compactMods.length === 0, 'no block has a --compact modifier (density is data-density)' + (compactMods.length ? ': ' + compactMods.join(' ') : ''));
