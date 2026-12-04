@@ -1,4 +1,4 @@
-/*! Nocturne tokens.css v1.18.1 — dark-first SaaS design system.
+/*! Nocturne tokens.css v1.19.0 — dark-first SaaS design system.
  *  Compiled from src/*.scss. Edit files in src/, never in dist/. */
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:wght@400..700&display=swap");
@@ -546,12 +546,17 @@
    in their own rule (the header cell is calc(var(--ntn-row-pad-y) - 2px)), never here: a token
    computed on :root would resolve once, at the root, and ignore a subtree.
 
+   Control heights are one scale for every control, a button and an input alike: tiny (xs), small
+   (sm), default (md), large (lg). Small, default and large are Bootstrap 5.3's 31, 38 and 48px,
+   borders included; tiny sits on the 24px target minimum. Compact moves each size one step down.
+
    What changes: control heights, the vertical padding of rows, items and callouts, the surface
    gutter, and the field and layout gaps. What never does: type, radii, borders, icons, widths. */
 :root, [data-density=comfortable] {
-  --ntn-control-sm: 28px;
-  --ntn-control-md: 34px;
-  --ntn-control-lg: 40px;
+  --ntn-control-xs: 24px;
+  --ntn-control-sm: 31px;
+  --ntn-control-md: 38px;
+  --ntn-control-lg: 48px;
   /* Role sizes: the vertical rhythm of controls, rows and surfaces. Components read these instead
      of a literal; a rule that needs a near value keeps the offset (calc(var(--ntn-item-pad-y) + 2px)). */
   --ntn-control-pad-y: 5px; /* a trigger that wraps its content (combobox) */
@@ -566,9 +571,10 @@
 }
 
 [data-density=compact] {
+  --ntn-control-xs: 24px;
   --ntn-control-sm: 24px;
-  --ntn-control-md: 28px;
-  --ntn-control-lg: 34px;
+  --ntn-control-md: 31px;
+  --ntn-control-lg: 38px;
   --ntn-control-pad-y: 2px;
   --ntn-row-pad-y: 8px;
   --ntn-row-min-h: 24px;
@@ -584,8 +590,9 @@
    items and surfaces still tighten. */
 @media (pointer: coarse) {
   [data-density=compact] {
-    --ntn-control-sm: 28px;
-    --ntn-control-md: 34px;
-    --ntn-control-lg: 40px;
+    --ntn-control-xs: 24px;
+    --ntn-control-sm: 31px;
+    --ntn-control-md: 38px;
+    --ntn-control-lg: 48px;
   }
 }

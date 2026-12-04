@@ -6,6 +6,33 @@ renamed or removed class names and tokens.
 
 ## [Unreleased]
 
+## 1.19.0 — 2026-12-04
+
+### Changed
+- **One control size scale, matching Bootstrap 5.3.** Every control is now the same height at
+  the same size: 31px small, 38px default, 48px large, borders included. Before, a default button
+  was 34px and a default field, select, combobox, search or date trigger 30px. `--ntn-control-sm`,
+  `--ntn-control-md` and `--ntn-control-lg` carry the new heights, so anything that reads them
+  (pager pages, the modal close button) follows. In compact density each size moves one step
+  down (default 31px, large 38px, small 24px); on a touch screen compact keeps the comfortable
+  heights, as before.
+  (NTN-59)
+- **Sizes change the same things on every control.** Side padding (8 / 12 / 16px), type
+  (12 / 13 / 14px), icon (14 / 16 / 18px) and corner radius now step together. `ntn-search--sm`
+  and `--lg` used to change the height only, `ntn-select--sm` kept the default padding, and only
+  a small button took the smaller corner. Default buttons are 12px padded (was 14px).
+  (NTN-59)
+
+### Added
+- **Tiny controls (`--xs`).** A 24px size below small, on `ntn-btn`, `ntn-icon-btn`,
+  `ntn-field`, `ntn-select`, `ntn-combo`, `ntn-search`, `ntn-daterange` and
+  `ntn-toggle-group`, with the new `--ntn-control-xs` token. It sits on the 24px target
+  minimum; a tiny toggle group is 26px, since each segment stays a 24px target.
+  (NTN-59)
+- **`ntn-daterange--lg`**, and sizes for the segmented radio group: `ntn-radio-group--xs`,
+  `--sm` and `--lg` beside `--segmented`.
+  (NTN-59)
+
 ## 1.18.1 — 2026-11-30
 
 ### Fixed

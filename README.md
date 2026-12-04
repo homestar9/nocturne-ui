@@ -26,11 +26,11 @@ npm install @homestar9/nocturne-ui
 No bundler? Load it from a CDN, or vendor the one file — `dist/nocturne.css` is self-contained:
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.18.1/dist/nocturne.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.19.0/dist/nocturne.css">
 ```
 
 ```bash
-curl -O https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.18.1/dist/nocturne.css
+curl -O https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.19.0/dist/nocturne.css
 ```
 
 ## Use
@@ -143,9 +143,9 @@ Comfortable is the default. For a denser app, set `data-density` on `<html>`:
 <html data-theme="dark" data-density="compact">   <!-- or "comfortable", the default -->
 ```
 
-Compact tightens control heights (34px buttons become 28px), the vertical padding of table rows,
+Compact tightens control heights (38px controls become 31px), the vertical padding of table rows,
 menu items, tabs and callouts, the card gutter, and the field and layout gaps. Type, radii and
-widths stay the same, and `--sm`/`--lg` stay relative to the new base. It is CSS only: no script,
+widths stay the same, and each control size (`--xs`, `--sm`, default, `--lg`) moves one step down. It is CSS only: no script,
 no storage key. If your users choose, store their choice yourself and print the attribute on the
 server, as with `data-theme`.
 

@@ -6,14 +6,14 @@ $-emphases: modifiers(".ntn-btn", (primary, secondary, subtle));
 
 .ntn-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--ntn-space-2);
-  height: var(--ntn-control-md); padding: 0 14px; border-radius: var(--ntn-radius-md);
+  @include control-size;
   border: 1px solid var(--ntn-border-default); background: var(--ntn-surface-2); color: var(--ntn-text-primary);
   box-shadow: var(--ntn-shadow-bevel); cursor: pointer; white-space: nowrap; text-decoration: none;
-  font-family: var(--ntn-font-sans); font-size: var(--ntn-font-size-sm); font-weight: var(--ntn-weight-medium);
+  font-family: var(--ntn-font-sans); font-weight: var(--ntn-weight-medium);
   letter-spacing: var(--ntn-tracking-body); line-height: 1;
   transition: tr(background), tr(color), tr(border-color), tr(transform, instant);
 
-  i { font-size: 16px; line-height: 1; }
+  i { font-size: control-step(md, icon); line-height: 1; }
   @include hover { background: var(--ntn-surface-3); border-color: var(--ntn-border-strong); color: var(--ntn-text-primary); }
   @include press;
   &:disabled, &[aria-disabled="true"] { @include disabled; transform: none; }
@@ -97,12 +97,16 @@ $-emphases: modifiers(".ntn-btn", (primary, secondary, subtle));
     }
   }
 
-  &--sm {
-    height: var(--ntn-control-sm); padding: 0 10px; gap: 6px; font-size: var(--ntn-font-size-xs); border-radius: var(--ntn-radius-sm);
+  // The sizes every control shares (control-size): tiny, small and large around the default.
+  @each $size in $control-sizes {
+    &--#{$size} {
+      @include control-size($size);
 
-    i { font-size: 14px; }
+      i { font-size: control-step($size, icon); }
+    }
   }
-  &--lg { height: var(--ntn-control-lg); padding: 0 18px; font-size: var(--ntn-font-size-md); }
+  &--xs { gap: var(--ntn-space-1); }
+  &--sm { gap: 6px; }
   &--block { width: 100%; }
 
   &[data-loading] {
@@ -112,22 +116,26 @@ $-emphases: modifiers(".ntn-btn", (primary, secondary, subtle));
     pointer-events: none; opacity: 0.7;
 
     > i:first-child {
-      width: 16px; height: 16px; flex: none; border-radius: 50%; font-size: 0;
+      width: control-step(md, icon); height: control-step(md, icon); flex: none; border-radius: 50%; font-size: 0;
       border: 2px solid color-mix(in oklab, currentColor 30%, transparent); border-top-color: currentColor;
       animation: ntn-spin 700ms linear infinite;
     }
   }
-  &--sm[data-loading] > i:first-child { width: 14px; height: 14px; }
+  // After the ring above, which is the default size's.
+  @each $size in $control-sizes {
+    &--#{$size}[data-loading] > i:first-child { width: control-step($size, icon); height: control-step($size, icon); }
+  }
 }
 
 .ntn-icon-btn {
   display: inline-flex; align-items: center; justify-content: center;
-  width: var(--ntn-control-md); height: var(--ntn-control-md); flex: 0 0 auto;
-  border-radius: var(--ntn-radius-md); border: 1px solid transparent; background: transparent;
+  width: var(--ntn-control-md); flex: 0 0 auto;
+  @include control-size($pad: false);
+  border: 1px solid transparent; background: transparent;
   color: var(--ntn-text-muted); cursor: pointer;
   transition: tr(background), tr(color), tr(border-color), tr(transform, instant);
 
-  i { font-size: 16px; }
+  i { font-size: control-step(md, icon); }
   @include press;
   @include hover { background: var(--ntn-surface-hover); color: var(--ntn-text-primary); }
   &[aria-pressed="true"], &[data-active] { background: var(--ntn-surface-active); color: var(--ntn-text-primary); }
@@ -144,15 +152,13 @@ $-emphases: modifiers(".ntn-btn", (primary, secondary, subtle));
     @include hover { background: var(--ntn-accent-fill-hover); color: var(--ntn-accent-fg); }
     &:active { background: var(--ntn-accent-active); }
   }
-  &--sm {
-    width: var(--ntn-control-sm); height: var(--ntn-control-sm);
+  @each $size in $control-sizes {
+    &--#{$size} {
+      width: var(--ntn-control-#{$size});
+      @include control-size($size, $pad: false);
 
-    i { font-size: 14px; }
-  }
-  &--lg {
-    width: var(--ntn-control-lg); height: var(--ntn-control-lg);
-
-    i { font-size: 18px; }
+      i { font-size: control-step($size, icon); }
+    }
   }
 }
 
@@ -195,7 +201,7 @@ $-emphases: modifiers(".ntn-btn", (primary, secondary, subtle));
   &__btn {
     display: inline-flex; border: 0; border-radius: 0;
     background: transparent; cursor: pointer; white-space: nowrap;
-    font-family: var(--ntn-font-sans); font-size: var(--ntn-font-size-sm); font-weight: var(--ntn-weight-medium); line-height: 1;
+    font-family: var(--ntn-font-sans); font-weight: var(--ntn-weight-medium); line-height: 1;
     @include segment;
 
     @include hover { @include segment-hover; }
@@ -203,14 +209,16 @@ $-emphases: modifiers(".ntn-btn", (primary, secondary, subtle));
     &:disabled, &[aria-disabled="true"] { @include disabled; }
     .ntn-badge { margin-left: 2px; }
   }
-  &--sm &__btn { height: max(var(--ntn-target-min), calc(var(--ntn-control-sm) - 2px)); padding: 0 10px; font-size: var(--ntn-font-size-xs); }
-  &--lg &__btn { height: max(var(--ntn-target-min), calc(var(--ntn-control-lg) - 2px)); padding: 0 15px; }
+  @each $size in $control-sizes {
+    &--#{$size} &__btn { @include segment-size($size); }
+  }
 
   &--pill {
     /* The pressed button is a raised pill on a recessed track, the pill tabs' look, and with
        nocturne.js one pill slides between choices (--ntn-toggle-x/-w, flagged data-ntn-ink).
        Single choice only: with data-multi every pressed button keeps its own pill and nothing
-       slides. The buttons sit inside the 3px track, so the group stays its size's control height. */
+       slides. The buttons sit inside the 3px track, so the group stays its size's control height
+       (down to the 24px target minimum: a tiny pill group is 32px). */
     position: relative; box-shadow: none;
     @include pill-track;
 
@@ -220,8 +228,9 @@ $-emphases: modifiers(".ntn-btn", (primary, secondary, subtle));
 
       &[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--ntn-border-subtle); }
     }
-    &.ntn-toggle-group--sm .ntn-toggle-group__btn { height: max(var(--ntn-target-min), calc(var(--ntn-control-sm) - 8px)); }
-    &.ntn-toggle-group--lg .ntn-toggle-group__btn { height: max(var(--ntn-target-min), calc(var(--ntn-control-lg) - 8px)); }
+    @each $size in $control-sizes {
+      &.ntn-toggle-group--#{$size} .ntn-toggle-group__btn { height: max(var(--ntn-target-min), calc(var(--ntn-control-#{$size}) - 8px)); }
+    }
     &[data-ntn-ink] {
       &::after {
         content: ""; position: absolute; left: 0; pointer-events: none;

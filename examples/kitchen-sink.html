@@ -242,8 +242,8 @@
           </header>
           <div class="ntn-card"><div class="ntn-card__body ntn-stack">
             <textarea hidden data-sink-source="From a CDN" data-sink-lang="html" data-sink-inline>
-              <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.18.1/dist/nocturne.css">
-              <script type="module" src="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.18.1/js/nocturne.js"></script>
+              <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.19.0/dist/nocturne.css">
+              <script type="module" src="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.19.0/js/nocturne.js"></script>
             </textarea>
             <div class="ntn-row">
               <a class="ntn-btn ntn-btn--sm ntn-btn--primary" href="dashboard.html"><i class="fa-light fa-gauge-high"></i>Example: Dashboard</a>
@@ -262,8 +262,8 @@
               <title>My app</title>
               <!-- Paint the stored theme before first paint, so light users never see a dark flash. -->
               <script>try{var p=localStorage.getItem('ntn-theme')||'dark';document.documentElement.setAttribute('data-theme',p==='auto'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):p)}catch(e){}</script>
-              <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.18.1/dist/nocturne.css">
-              <script type="module" src="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.18.1/js/nocturne.js"></script>
+              <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.19.0/dist/nocturne.css">
+              <script type="module" src="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.19.0/js/nocturne.js"></script>
               <!-- Icons: Font Awesome. The free set has no Light weight, so the rule below draws Light
                    classes with the Solid faces. Swap both for your Pro kit if you have one. -->
               <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
@@ -321,7 +321,7 @@
             <html lang="en" data-theme="dark">
 
             <!-- Accent: load at most one theme after nocturne.css. Violet needs none. -->
-            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.18.1/themes/emerald.css">
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.19.0/themes/emerald.css">
 
             <!-- Density: compact tightens the whole app; it also works on any subtree. -->
             <html lang="en" data-theme="dark" data-density="compact">
@@ -372,8 +372,9 @@
             <hr class="ntn-divider">
             <span class="sink__label">Sizes and states</span>
             <div class="ntn-row" data-sink-example="Sizes and states">
+              <button class="ntn-btn ntn-btn--xs">Tiny</button>
               <button class="ntn-btn ntn-btn--sm">Small</button>
-              <button class="ntn-btn">Medium</button>
+              <button class="ntn-btn">Default</button>
               <button class="ntn-btn ntn-btn--lg">Large</button>
               <button class="ntn-btn" disabled>Disabled</button>
               <button class="ntn-btn ntn-btn--primary" data-loading><i class="fa-light fa-floppy-disk"></i>Saving</button>
@@ -404,6 +405,7 @@
               <button class="ntn-icon-btn ntn-icon-btn--primary" aria-label="Add"><i class="fa-light fa-plus"></i></button>
               <button class="ntn-icon-btn" aria-label="Pinned" aria-pressed="true"><i class="fa-light fa-thumbtack"></i></button>
               <span class="ntn-divider ntn-divider--vertical"></span>
+              <button class="ntn-icon-btn ntn-icon-btn--xs" aria-label="Close"><i class="fa-light fa-xmark"></i></button>
               <button class="ntn-icon-btn ntn-icon-btn--sm" aria-label="More"><i class="fa-light fa-ellipsis"></i></button>
               <button class="ntn-icon-btn ntn-icon-btn--lg" aria-label="Play"><i class="fa-light fa-play"></i></button>
             </div>
@@ -446,6 +448,14 @@
               <div class="ntn-stack" style="align-items:flex-start">
                 <span class="sink__label">Pill (--pill) · single choice only, the pill slides</span>
                 <div class="ntn-toggle-group ntn-toggle-group--pill" role="group" aria-label="Range" data-sink-example="Pill (--pill) · single choice only, the pill slides">
+                  <button class="ntn-toggle-group__btn" aria-pressed="true">Day</button>
+                  <button class="ntn-toggle-group__btn" aria-pressed="false">Week</button>
+                  <button class="ntn-toggle-group__btn" aria-pressed="false">Month</button>
+                </div>
+              </div>
+              <div class="ntn-stack" style="align-items:flex-start">
+                <span class="sink__label">Tiny (--xs)</span>
+                <div class="ntn-toggle-group ntn-toggle-group--xs" role="group" aria-label="Period" data-sink-example="Tiny (--xs)">
                   <button class="ntn-toggle-group__btn" aria-pressed="true">Day</button>
                   <button class="ntn-toggle-group__btn" aria-pressed="false">Week</button>
                   <button class="ntn-toggle-group__btn" aria-pressed="false">Month</button>
@@ -499,13 +509,17 @@
               </label>
             </div></div>
             <div class="ntn-card"><div class="ntn-card__body ntn-stack">
-              <label class="ntn-field ntn-field--sm" data-sink-example="Small and large">
-                <span class="ntn-field__label">Small</span>
-                <span class="ntn-field__control"><input type="text" placeholder="28px control"></span>
+              <label class="ntn-field ntn-field--xs" data-sink-example="Tiny, small and large">
+                <span class="ntn-field__label">Tiny</span>
+                <span class="ntn-field__control"><input type="text" placeholder="24px control"></span>
               </label>
-              <label class="ntn-field ntn-field--lg" data-sink-example="Small and large">
+              <label class="ntn-field ntn-field--sm" data-sink-example="Tiny, small and large">
+                <span class="ntn-field__label">Small</span>
+                <span class="ntn-field__control"><input type="text" placeholder="31px control"></span>
+              </label>
+              <label class="ntn-field ntn-field--lg" data-sink-example="Tiny, small and large">
                 <span class="ntn-field__label">Large</span>
-                <span class="ntn-field__control"><input type="text" placeholder="Large control"></span>
+                <span class="ntn-field__control"><input type="text" placeholder="48px control"></span>
               </label>
               <label class="ntn-field ntn-field--textarea" data-sink-example="Textarea">
                 <span class="ntn-field__label">Description</span>
@@ -540,6 +554,10 @@
               <span class="ntn-select__control"><select><option>us-east-1</option><option>eu-west-2</option><option>ap-south-1</option></select></span>
             </label>
             <div class="ntn-row">
+              <label class="ntn-select ntn-select--xs ntn-select--inline" data-sink-example="Inline label, tiny">
+                <span class="ntn-select__label">Density</span>
+                <span class="ntn-select__control"><select><option>Comfortable</option><option>Compact</option></select></span>
+              </label>
               <label class="ntn-select ntn-select--sm ntn-select--inline" data-sink-example="Inline label, small">
                 <span class="ntn-select__label">Rows per page</span>
                 <span class="ntn-select__control"><select><option>10</option><option>25</option><option>50</option></select></span>
@@ -796,6 +814,21 @@
                 </div>
               </div>
 
+              <div class="ntn-combo ntn-combo--xs ntn-combo--inline" data-ntn-combo data-sink-example="Inline label, tiny">
+                <span class="ntn-combo__label">Order</span>
+                <button type="button" class="ntn-combo__trigger" aria-haspopup="listbox" aria-expanded="false">
+                  <span class="ntn-combo__value" data-ntn-combo-value></span>
+                  <i class="fa-light fa-chevron-down ntn-combo__caret"></i>
+                </button>
+                <div class="ntn-combo__panel ntn-menu" hidden style="min-width:168px">
+                  <div class="ntn-combo__list" role="listbox">
+                    <button type="button" class="ntn-combo__option" role="option" aria-selected="true"><span class="ntn-combo__text"><span class="ntn-combo__option-title">Newest first</span></span><i class="fa-light fa-check ntn-combo__tick"></i></button>
+                    <button type="button" class="ntn-combo__option" role="option" aria-selected="false"><span class="ntn-combo__text"><span class="ntn-combo__option-title">Oldest first</span></span><i class="fa-light fa-check ntn-combo__tick"></i></button>
+                    <button type="button" class="ntn-combo__option" role="option" aria-selected="false"><span class="ntn-combo__text"><span class="ntn-combo__option-title">Most active</span></span><i class="fa-light fa-check ntn-combo__tick"></i></button>
+                  </div>
+                </div>
+              </div>
+
               <div class="ntn-combo ntn-combo--lg" style="max-width:280px" data-ntn-combo data-sink-example="Large">
                 <span class="ntn-combo__label">Large</span>
                 <button type="button" class="ntn-combo__trigger" aria-haspopup="listbox" aria-expanded="false">
@@ -819,9 +852,10 @@
           <header class="sink__head">
             <h2 class="sink__title">Search</h2>
             <code class="sink__code">.ntn-search</code>
-            <p class="sink__note">Three heights; the <code>__shortcut</code> chip is optional.</p>
+            <p class="sink__note">Four heights; the <code>__shortcut</code> chip is optional.</p>
           </header>
           <div class="ntn-card"><div class="ntn-card__body ntn-stack" style="max-width:420px">
+            <div class="ntn-search ntn-search--xs" data-sink-example="Tiny"><i class="fa-light fa-magnifying-glass"></i><input type="search" placeholder="Tiny"></div>
             <div class="ntn-search ntn-search--sm" data-sink-example="Small"><i class="fa-light fa-magnifying-glass"></i><input type="search" placeholder="Small"></div>
             <div class="ntn-search" data-sink-example="Default, with a shortcut"><i class="fa-light fa-magnifying-glass"></i><input type="search" placeholder="Search here ..."><span class="ntn-search__shortcut">⌘K</span></div>
             <div class="ntn-search ntn-search--lg" data-sink-example="Large"><i class="fa-light fa-magnifying-glass"></i><input type="search" placeholder="Large"></div>
@@ -956,8 +990,68 @@
             </div>
             <hr class="ntn-divider">
             <div class="ntn-row">
+              <span class="sink__label" style="min-width:64px">Tiny</span>
+              <div class="ntn-daterange ntn-daterange--xs" data-ntn-daterange data-sink-example="Tiny">
+                <button class="ntn-daterange__trigger" type="button" aria-expanded="false">
+                  <i class="fa-light fa-calendar-range"></i>
+                  <span class="ntn-daterange__value" data-ntn-daterange-label data-ntn-placeholder="All time"></span>
+                  <i class="fa-light fa-chevron-down ntn-daterange__caret"></i>
+                </button>
+                <div class="ntn-daterange__panel" hidden>
+                  <div class="ntn-daterange__row">
+                  <div class="ntn-daterange__presets">
+                    <button type="button" class="ntn-daterange__preset" data-ntn-range="7">Last 7 days</button>
+                    <button type="button" class="ntn-daterange__preset" data-ntn-range="30">Last 30 days</button>
+                    <button type="button" class="ntn-daterange__preset" data-ntn-range="ytd">Year to date</button>
+                  </div>
+                  <div class="ntn-daterange__cals">
+                    <div class="ntn-daterange__cal" data-ntn-cal="0"></div>
+                    <div class="ntn-daterange__cal" data-ntn-cal="1"></div>
+                  </div>
+                  </div>
+                  <footer class="ntn-daterange__foot">
+                    <span class="ntn-daterange__summary" data-ntn-daterange-summary></span>
+                    <div class="ntn-daterange__actions">
+                      <button class="ntn-btn ntn-btn--subtle ntn-btn--sm" type="button" data-ntn-daterange-cancel>Cancel</button>
+                      <button class="ntn-btn ntn-btn--primary ntn-btn--sm" type="button" data-ntn-daterange-apply>Apply</button>
+                    </div>
+                  </footer>
+                </div>
+              </div>
+            </div>
+            <div class="ntn-row">
               <span class="sink__label" style="min-width:64px">Small</span>
               <div class="ntn-daterange ntn-daterange--sm" data-ntn-daterange data-sink-example="Small, with a placeholder">
+                <button class="ntn-daterange__trigger" type="button" aria-expanded="false">
+                  <i class="fa-light fa-calendar-range"></i>
+                  <span class="ntn-daterange__value" data-ntn-daterange-label data-ntn-placeholder="All time"></span>
+                  <i class="fa-light fa-chevron-down ntn-daterange__caret"></i>
+                </button>
+                <div class="ntn-daterange__panel" hidden>
+                  <div class="ntn-daterange__row">
+                  <div class="ntn-daterange__presets">
+                    <button type="button" class="ntn-daterange__preset" data-ntn-range="7">Last 7 days</button>
+                    <button type="button" class="ntn-daterange__preset" data-ntn-range="30">Last 30 days</button>
+                    <button type="button" class="ntn-daterange__preset" data-ntn-range="ytd">Year to date</button>
+                  </div>
+                  <div class="ntn-daterange__cals">
+                    <div class="ntn-daterange__cal" data-ntn-cal="0"></div>
+                    <div class="ntn-daterange__cal" data-ntn-cal="1"></div>
+                  </div>
+                  </div>
+                  <footer class="ntn-daterange__foot">
+                    <span class="ntn-daterange__summary" data-ntn-daterange-summary></span>
+                    <div class="ntn-daterange__actions">
+                      <button class="ntn-btn ntn-btn--subtle ntn-btn--sm" type="button" data-ntn-daterange-cancel>Cancel</button>
+                      <button class="ntn-btn ntn-btn--primary ntn-btn--sm" type="button" data-ntn-daterange-apply>Apply</button>
+                    </div>
+                  </footer>
+                </div>
+              </div>
+            </div>
+            <div class="ntn-row">
+              <span class="sink__label" style="min-width:64px">Large</span>
+              <div class="ntn-daterange ntn-daterange--lg" data-ntn-daterange data-sink-example="Large">
                 <button class="ntn-daterange__trigger" type="button" aria-expanded="false">
                   <i class="fa-light fa-calendar-range"></i>
                   <span class="ntn-daterange__value" data-ntn-daterange-label data-ntn-placeholder="All time"></span>
@@ -1108,6 +1202,23 @@
                 <label class="ntn-radio"><input type="radio" name="mode" value="document" checked><span class="ntn-radio__label"><i class="fa-light fa-file-lines"></i>Document</span></label>
                 <label class="ntn-radio"><input type="radio" name="mode" value="sections"><span class="ntn-radio__label"><i class="fa-light fa-layer-group"></i>Sections</span></label>
               </fieldset>
+              <div class="ntn-row" data-sink-example="Segmented sizes">
+                <fieldset class="ntn-radio-group ntn-radio-group--segmented ntn-radio-group--xs">
+                  <legend>Tiny</legend>
+                  <label class="ntn-radio"><input type="radio" name="mode-xs" checked><span class="ntn-radio__label">Tiny</span></label>
+                  <label class="ntn-radio"><input type="radio" name="mode-xs"><span class="ntn-radio__label">--xs</span></label>
+                </fieldset>
+                <fieldset class="ntn-radio-group ntn-radio-group--segmented ntn-radio-group--sm">
+                  <legend>Small</legend>
+                  <label class="ntn-radio"><input type="radio" name="mode-sm" checked><span class="ntn-radio__label">Small</span></label>
+                  <label class="ntn-radio"><input type="radio" name="mode-sm"><span class="ntn-radio__label">--sm</span></label>
+                </fieldset>
+                <fieldset class="ntn-radio-group ntn-radio-group--segmented ntn-radio-group--lg">
+                  <legend>Large</legend>
+                  <label class="ntn-radio"><input type="radio" name="mode-lg" checked><span class="ntn-radio__label">Large</span></label>
+                  <label class="ntn-radio"><input type="radio" name="mode-lg"><span class="ntn-radio__label">--lg</span></label>
+                </fieldset>
+              </div>
               <hr class="ntn-divider">
               <fieldset class="ntn-rating" data-sink-example="Rating">
                 <legend class="ntn-rating__legend">Rating</legend>

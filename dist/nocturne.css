@@ -1,4 +1,4 @@
-/*! Nocturne nocturne.css v1.18.1 — dark-first SaaS design system.
+/*! Nocturne nocturne.css v1.19.0 — dark-first SaaS design system.
  *  Compiled from src/*.scss. Edit files in src/, never in dist/. */
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:wght@400..700&display=swap");
@@ -546,12 +546,17 @@
    in their own rule (the header cell is calc(var(--ntn-row-pad-y) - 2px)), never here: a token
    computed on :root would resolve once, at the root, and ignore a subtree.
 
+   Control heights are one scale for every control, a button and an input alike: tiny (xs), small
+   (sm), default (md), large (lg). Small, default and large are Bootstrap 5.3's 31, 38 and 48px,
+   borders included; tiny sits on the 24px target minimum. Compact moves each size one step down.
+
    What changes: control heights, the vertical padding of rows, items and callouts, the surface
    gutter, and the field and layout gaps. What never does: type, radii, borders, icons, widths. */
 :root, [data-density=comfortable] {
-  --ntn-control-sm: 28px;
-  --ntn-control-md: 34px;
-  --ntn-control-lg: 40px;
+  --ntn-control-xs: 24px;
+  --ntn-control-sm: 31px;
+  --ntn-control-md: 38px;
+  --ntn-control-lg: 48px;
   /* Role sizes: the vertical rhythm of controls, rows and surfaces. Components read these instead
      of a literal; a rule that needs a near value keeps the offset (calc(var(--ntn-item-pad-y) + 2px)). */
   --ntn-control-pad-y: 5px; /* a trigger that wraps its content (combobox) */
@@ -566,9 +571,10 @@
 }
 
 [data-density=compact] {
+  --ntn-control-xs: 24px;
   --ntn-control-sm: 24px;
-  --ntn-control-md: 28px;
-  --ntn-control-lg: 34px;
+  --ntn-control-md: 31px;
+  --ntn-control-lg: 38px;
   --ntn-control-pad-y: 2px;
   --ntn-row-pad-y: 8px;
   --ntn-row-min-h: 24px;
@@ -584,9 +590,10 @@
    items and surfaces still tighten. */
 @media (pointer: coarse) {
   [data-density=compact] {
-    --ntn-control-sm: 28px;
-    --ntn-control-md: 34px;
-    --ntn-control-lg: 40px;
+    --ntn-control-xs: 24px;
+    --ntn-control-sm: 31px;
+    --ntn-control-md: 38px;
+    --ntn-control-lg: 48px;
   }
 }
 /* Minimal global reset. Consumers link nocturne.css and get this for free. */
@@ -895,7 +902,8 @@ i:is([class*=fa-], [data-icon], :empty) {
   justify-content: center;
   gap: var(--ntn-space-2);
   height: var(--ntn-control-md);
-  padding: 0 14px;
+  padding: 0 var(--ntn-space-3);
+  font-size: var(--ntn-font-size-sm);
   border-radius: var(--ntn-radius-md);
   border: 1px solid var(--ntn-border-default);
   background: var(--ntn-surface-2);
@@ -905,7 +913,6 @@ i:is([class*=fa-], [data-icon], :empty) {
   white-space: nowrap;
   text-decoration: none;
   font-family: var(--ntn-font-sans);
-  font-size: var(--ntn-font-size-sm);
   font-weight: var(--ntn-weight-medium);
   letter-spacing: var(--ntn-tracking-body);
   line-height: 1;
@@ -1066,10 +1073,18 @@ i:is([class*=fa-], [data-icon], :empty) {
   background: var(--ntn-btn-soft);
   color: var(--ntn-btn-ink-hover);
 }
+.ntn-btn--xs {
+  height: var(--ntn-control-xs);
+  padding: 0 6px;
+  font-size: var(--ntn-font-size-xs);
+  border-radius: var(--ntn-radius-sm);
+}
+.ntn-btn--xs i {
+  font-size: 12px;
+}
 .ntn-btn--sm {
   height: var(--ntn-control-sm);
-  padding: 0 10px;
-  gap: 6px;
+  padding: 0 var(--ntn-space-2);
   font-size: var(--ntn-font-size-xs);
   border-radius: var(--ntn-radius-sm);
 }
@@ -1078,8 +1093,18 @@ i:is([class*=fa-], [data-icon], :empty) {
 }
 .ntn-btn--lg {
   height: var(--ntn-control-lg);
-  padding: 0 18px;
+  padding: 0 var(--ntn-space-4);
   font-size: var(--ntn-font-size-md);
+  border-radius: var(--ntn-radius-md);
+}
+.ntn-btn--lg i {
+  font-size: 18px;
+}
+.ntn-btn--xs {
+  gap: var(--ntn-space-1);
+}
+.ntn-btn--sm {
+  gap: 6px;
 }
 .ntn-btn--block {
   width: 100%;
@@ -1101,9 +1126,17 @@ i:is([class*=fa-], [data-icon], :empty) {
   border-top-color: currentColor;
   animation: ntn-spin 700ms linear infinite;
 }
+.ntn-btn--xs[data-loading] > i:first-child {
+  width: 12px;
+  height: 12px;
+}
 .ntn-btn--sm[data-loading] > i:first-child {
   width: 14px;
   height: 14px;
+}
+.ntn-btn--lg[data-loading] > i:first-child {
+  width: 18px;
+  height: 18px;
 }
 
 .ntn-icon-btn {
@@ -1111,8 +1144,9 @@ i:is([class*=fa-], [data-icon], :empty) {
   align-items: center;
   justify-content: center;
   width: var(--ntn-control-md);
-  height: var(--ntn-control-md);
   flex: 0 0 auto;
+  height: var(--ntn-control-md);
+  font-size: var(--ntn-font-size-sm);
   border-radius: var(--ntn-radius-md);
   border: 1px solid transparent;
   background: transparent;
@@ -1167,9 +1201,20 @@ i:is([class*=fa-], [data-icon], :empty) {
 .ntn-icon-btn--primary:active {
   background: var(--ntn-accent-active);
 }
+.ntn-icon-btn--xs {
+  width: var(--ntn-control-xs);
+  height: var(--ntn-control-xs);
+  font-size: var(--ntn-font-size-xs);
+  border-radius: var(--ntn-radius-sm);
+}
+.ntn-icon-btn--xs i {
+  font-size: 12px;
+}
 .ntn-icon-btn--sm {
   width: var(--ntn-control-sm);
   height: var(--ntn-control-sm);
+  font-size: var(--ntn-font-size-xs);
+  border-radius: var(--ntn-radius-sm);
 }
 .ntn-icon-btn--sm i {
   font-size: 14px;
@@ -1177,6 +1222,8 @@ i:is([class*=fa-], [data-icon], :empty) {
 .ntn-icon-btn--lg {
   width: var(--ntn-control-lg);
   height: var(--ntn-control-lg);
+  font-size: var(--ntn-font-size-md);
+  border-radius: var(--ntn-radius-md);
 }
 .ntn-icon-btn--lg i {
   font-size: 18px;
@@ -1270,19 +1317,19 @@ i:is([class*=fa-], [data-icon], :empty) {
   cursor: pointer;
   white-space: nowrap;
   font-family: var(--ntn-font-sans);
-  font-size: var(--ntn-font-size-sm);
   font-weight: var(--ntn-weight-medium);
   line-height: 1;
   align-items: center;
   gap: 6px;
-  height: max(var(--ntn-target-min), var(--ntn-control-md) - 2px);
-  padding: 0 var(--ntn-space-3);
   border-left: 1px solid var(--ntn-edge-line-strong);
   color: var(--ntn-text-muted);
   transition: background var(--ntn-dur-fast) var(--ntn-ease-standard), color var(--ntn-dur-fast) var(--ntn-ease-standard);
+  height: max(var(--ntn-target-min), var(--ntn-control-md) - 2px);
+  padding: 0 var(--ntn-space-3);
+  font-size: var(--ntn-font-size-sm);
 }
 .ntn-toggle-group__btn i {
-  font-size: 14px;
+  font-size: 16px;
 }
 .ntn-toggle-group__btn:first-child {
   border-left: 0;
@@ -1309,20 +1356,36 @@ i:is([class*=fa-], [data-icon], :empty) {
 .ntn-toggle-group__btn .ntn-badge {
   margin-left: 2px;
 }
+.ntn-toggle-group--xs .ntn-toggle-group__btn {
+  height: max(var(--ntn-target-min), var(--ntn-control-xs) - 2px);
+  padding: 0 6px;
+  font-size: var(--ntn-font-size-xs);
+}
+.ntn-toggle-group--xs .ntn-toggle-group__btn i {
+  font-size: 12px;
+}
 .ntn-toggle-group--sm .ntn-toggle-group__btn {
   height: max(var(--ntn-target-min), var(--ntn-control-sm) - 2px);
-  padding: 0 10px;
+  padding: 0 var(--ntn-space-2);
   font-size: var(--ntn-font-size-xs);
+}
+.ntn-toggle-group--sm .ntn-toggle-group__btn i {
+  font-size: 14px;
 }
 .ntn-toggle-group--lg .ntn-toggle-group__btn {
   height: max(var(--ntn-target-min), var(--ntn-control-lg) - 2px);
-  padding: 0 15px;
+  padding: 0 var(--ntn-space-4);
+  font-size: var(--ntn-font-size-md);
+}
+.ntn-toggle-group--lg .ntn-toggle-group__btn i {
+  font-size: 18px;
 }
 .ntn-toggle-group--pill {
   /* The pressed button is a raised pill on a recessed track, the pill tabs' look, and with
      nocturne.js one pill slides between choices (--ntn-toggle-x/-w, flagged data-ntn-ink).
      Single choice only: with data-multi every pressed button keeps its own pill and nothing
-     slides. The buttons sit inside the 3px track, so the group stays its size's control height. */
+     slides. The buttons sit inside the 3px track, so the group stays its size's control height
+     (down to the 24px target minimum: a tiny pill group is 32px). */
   position: relative;
   box-shadow: none;
   gap: 3px;
@@ -1340,6 +1403,9 @@ i:is([class*=fa-], [data-icon], :empty) {
 }
 .ntn-toggle-group--pill .ntn-toggle-group__btn[aria-pressed=true] {
   box-shadow: inset 0 0 0 1px var(--ntn-border-subtle);
+}
+.ntn-toggle-group--pill.ntn-toggle-group--xs .ntn-toggle-group__btn {
+  height: max(var(--ntn-target-min), var(--ntn-control-xs) - 8px);
 }
 .ntn-toggle-group--pill.ntn-toggle-group--sm .ntn-toggle-group__btn {
   height: max(var(--ntn-target-min), var(--ntn-control-sm) - 8px);
@@ -1394,16 +1460,18 @@ i:is([class*=fa-], [data-icon], :empty) {
   display: flex;
   align-items: center;
   gap: var(--ntn-space-2);
-  height: max(var(--ntn-target-min), var(--ntn-control-md) - 4px);
-  padding: 0 10px;
   background: var(--ntn-face-bg);
   border: 1px solid transparent;
   border-radius: var(--ntn-radius-md);
   box-shadow: var(--ntn-shadow-face);
+  height: var(--ntn-control-md);
+  padding: 0 var(--ntn-space-3);
+  font-size: var(--ntn-font-size-sm);
+  border-radius: var(--ntn-radius-md);
   transition: background-color var(--ntn-dur-fast) var(--ntn-ease-standard), border-color var(--ntn-dur-fast) var(--ntn-ease-standard), box-shadow var(--ntn-dur-fast) var(--ntn-ease-standard);
 }
 .ntn-field__control i {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--ntn-face-muted);
   flex: 0 0 auto;
 }
@@ -1418,7 +1486,7 @@ i:is([class*=fa-], [data-icon], :empty) {
   color: var(--ntn-face-text);
   caret-color: var(--ntn-accent-500);
   font-family: var(--ntn-font-sans);
-  font-size: var(--ntn-font-size-sm);
+  font-size: inherit;
   font-weight: var(--ntn-weight-book);
   letter-spacing: var(--ntn-tracking-body);
 }
@@ -1476,23 +1544,40 @@ i:is([class*=fa-], [data-icon], :empty) {
   font-size: var(--ntn-font-size-xs);
   color: var(--ntn-danger-400);
 }
-.ntn-field--sm .ntn-field__control {
-  height: max(var(--ntn-target-min), var(--ntn-control-sm) - 4px);
-  padding: 0 var(--ntn-space-2);
-}
-.ntn-field--sm .ntn-field__control input {
+.ntn-field--xs .ntn-field__control {
+  height: var(--ntn-control-xs);
+  padding: 0 6px;
   font-size: var(--ntn-font-size-xs);
+  border-radius: var(--ntn-radius-sm);
+}
+.ntn-field--xs .ntn-field__control i {
+  font-size: 12px;
+}
+.ntn-field--sm .ntn-field__control {
+  height: var(--ntn-control-sm);
+  padding: 0 var(--ntn-space-2);
+  font-size: var(--ntn-font-size-xs);
+  border-radius: var(--ntn-radius-sm);
+}
+.ntn-field--sm .ntn-field__control i {
+  font-size: 14px;
 }
 .ntn-field--lg .ntn-field__control {
-  height: max(var(--ntn-target-min), var(--ntn-control-lg) - 4px);
-  padding: 0 var(--ntn-space-3);
-}
-.ntn-field--lg .ntn-field__control input {
+  height: var(--ntn-control-lg);
+  padding: 0 var(--ntn-space-4);
   font-size: var(--ntn-font-size-md);
+  border-radius: var(--ntn-radius-md);
+}
+.ntn-field--lg .ntn-field__control i {
+  font-size: 18px;
+}
+.ntn-field--xs .ntn-field__action {
+  width: var(--ntn-control-xs);
+  height: var(--ntn-control-xs);
 }
 .ntn-field--textarea .ntn-field__control {
   height: auto;
-  padding: 7px 10px;
+  padding: 7px var(--ntn-space-3);
   align-items: flex-start;
 }
 .ntn-field--textarea textarea {
@@ -1532,7 +1617,7 @@ i:is([class*=fa-], [data-icon], :empty) {
   content: "";
   position: absolute;
   top: 50%;
-  right: 10px;
+  right: var(--ntn-space-3);
   width: 9px;
   height: 5px;
   margin-top: -2px;
@@ -1545,15 +1630,17 @@ i:is([class*=fa-], [data-icon], :empty) {
   appearance: none;
   -webkit-appearance: none;
   width: 100%;
-  height: max(var(--ntn-target-min), var(--ntn-control-md) - 4px);
-  padding: 0 28px 0 10px;
   color: var(--ntn-face-text);
   background: var(--ntn-face-bg);
   border: 1px solid transparent;
   border-radius: var(--ntn-radius-md);
   box-shadow: var(--ntn-shadow-face);
-  font-family: var(--ntn-font-sans);
+  height: var(--ntn-control-md);
+  padding: 0 var(--ntn-space-3);
   font-size: var(--ntn-font-size-sm);
+  border-radius: var(--ntn-radius-md);
+  padding-right: calc(var(--ntn-space-3) + 18px);
+  font-family: var(--ntn-font-sans);
   font-weight: var(--ntn-weight-book);
   cursor: pointer;
   transition: background-color var(--ntn-dur-fast) var(--ntn-ease-standard), border-color var(--ntn-dur-fast) var(--ntn-ease-standard), box-shadow var(--ntn-dur-fast) var(--ntn-ease-standard);
@@ -1615,15 +1702,17 @@ i:is([class*=fa-], [data-icon], :empty) {
   width: 100%;
   min-width: 32px;
   margin: 0;
-  height: max(var(--ntn-target-min), var(--ntn-control-md) - 4px);
-  padding: 0 28px 0 10px;
   background: var(--ntn-face-bg);
   border: 1px solid transparent;
   border-radius: var(--ntn-radius-md);
   box-shadow: var(--ntn-shadow-face);
+  height: var(--ntn-control-md);
+  padding: 0 var(--ntn-space-3);
+  font-size: var(--ntn-font-size-sm);
+  border-radius: var(--ntn-radius-md);
+  padding-right: calc(var(--ntn-space-3) + 18px);
   color: var(--ntn-face-text);
   font-family: var(--ntn-font-sans);
-  font-size: var(--ntn-font-size-sm);
   font-weight: var(--ntn-weight-medium);
   text-align: left;
   cursor: pointer;
@@ -1693,7 +1782,7 @@ i:is([class*=fa-], [data-icon], :empty) {
 .ntn-select__search {
   display: block;
   width: 100%;
-  height: calc(var(--ntn-control-md) + 2px);
+  height: max(var(--ntn-target-min), var(--ntn-control-md) - 2px);
   margin: 0;
   padding: 0 12px 0 14px;
   border: 0;
@@ -1726,7 +1815,7 @@ i:is([class*=fa-], [data-icon], :empty) {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: max(var(--ntn-target-min), var(--ntn-control-md) - 2px);
+  min-height: max(var(--ntn-target-min), var(--ntn-control-md) - 6px);
   padding: 0 35px 0 12px;
   color: var(--ntn-picker-option);
   cursor: pointer;
@@ -1797,15 +1886,35 @@ i:is([class*=fa-], [data-icon], :empty) {
 .ntn-select:is([data-invalid], :has([aria-invalid=true])) .ntn-select__hint {
   color: var(--ntn-danger-400);
 }
-.ntn-select--sm .ntn-select__control select, .ntn-select--sm .ntn-select__trigger {
-  height: max(var(--ntn-target-min), var(--ntn-control-sm) - 4px);
+.ntn-select--xs .ntn-select__control select, .ntn-select--xs .ntn-select__trigger {
+  height: var(--ntn-control-xs);
+  padding: 0 6px;
   font-size: var(--ntn-font-size-xs);
-  padding: 0 28px 0 10px;
+  border-radius: var(--ntn-radius-sm);
+  padding-right: calc(6px + 18px);
+}
+.ntn-select--xs .ntn-select__control::after {
+  right: 6px;
+}
+.ntn-select--sm .ntn-select__control select, .ntn-select--sm .ntn-select__trigger {
+  height: var(--ntn-control-sm);
+  padding: 0 var(--ntn-space-2);
+  font-size: var(--ntn-font-size-xs);
+  border-radius: var(--ntn-radius-sm);
+  padding-right: calc(var(--ntn-space-2) + 18px);
+}
+.ntn-select--sm .ntn-select__control::after {
+  right: var(--ntn-space-2);
 }
 .ntn-select--lg .ntn-select__control select, .ntn-select--lg .ntn-select__trigger {
-  height: max(var(--ntn-target-min), var(--ntn-control-lg) - 4px);
+  height: var(--ntn-control-lg);
+  padding: 0 var(--ntn-space-4);
   font-size: var(--ntn-font-size-md);
-  padding: 0 34px 0 14px;
+  border-radius: var(--ntn-radius-md);
+  padding-right: calc(var(--ntn-space-4) + 18px);
+}
+.ntn-select--lg .ntn-select__control::after {
+  right: var(--ntn-space-4);
 }
 .ntn-select--inline {
   /* Label beside the control — for toolbars and pagination rows. */
@@ -1908,16 +2017,18 @@ i:is([class*=fa-], [data-icon], :empty) {
   align-items: center;
   gap: 9px;
   width: 100%;
-  height: max(var(--ntn-target-min), var(--ntn-control-md) - 4px);
-  padding: 0 10px;
   background: var(--ntn-face-bg);
   border: 1px solid transparent;
   border-radius: var(--ntn-radius-md);
   box-shadow: var(--ntn-shadow-face);
+  height: var(--ntn-control-md);
+  padding: 0 var(--ntn-space-3);
+  font-size: var(--ntn-font-size-sm);
+  border-radius: var(--ntn-radius-md);
   transition: background-color var(--ntn-dur-fast) var(--ntn-ease-standard), border-color var(--ntn-dur-fast) var(--ntn-ease-standard), box-shadow var(--ntn-dur-fast) var(--ntn-ease-standard);
 }
 .ntn-search i {
-  font-size: 14px;
+  font-size: 16px;
   color: var(--ntn-face-muted);
   flex: 0 0 auto;
 }
@@ -1931,7 +2042,7 @@ i:is([class*=fa-], [data-icon], :empty) {
   color: var(--ntn-face-text);
   caret-color: var(--ntn-accent-500);
   font-family: var(--ntn-font-sans);
-  font-size: var(--ntn-font-size-sm);
+  font-size: inherit;
   font-weight: var(--ntn-weight-book);
 }
 .ntn-search input::placeholder {
@@ -1964,8 +2075,8 @@ i:is([class*=fa-], [data-icon], :empty) {
 .ntn-search[data-loading] > i:first-child {
   /* Loading: data-loading on the block turns the leading icon into a spinner while results are on
      their way (set aria-busy="true" on the input too). Drawn in CSS, so any icon set works. */
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   border: 2px solid var(--ntn-border-default);
   border-top-color: var(--ntn-accent-500);
@@ -1973,11 +2084,44 @@ i:is([class*=fa-], [data-icon], :empty) {
   font-size: 0;
   animation: ntn-spin 700ms linear infinite;
 }
+.ntn-search--xs {
+  height: var(--ntn-control-xs);
+  padding: 0 6px;
+  font-size: var(--ntn-font-size-xs);
+  border-radius: var(--ntn-radius-sm);
+}
+.ntn-search--xs i {
+  font-size: 12px;
+}
+.ntn-search--xs[data-loading] > i:first-child {
+  width: 12px;
+  height: 12px;
+}
 .ntn-search--sm {
-  height: max(var(--ntn-target-min), var(--ntn-control-sm) - 4px);
+  height: var(--ntn-control-sm);
+  padding: 0 var(--ntn-space-2);
+  font-size: var(--ntn-font-size-xs);
+  border-radius: var(--ntn-radius-sm);
+}
+.ntn-search--sm i {
+  font-size: 14px;
+}
+.ntn-search--sm[data-loading] > i:first-child {
+  width: 14px;
+  height: 14px;
 }
 .ntn-search--lg {
-  height: max(var(--ntn-target-min), var(--ntn-control-lg) - 4px);
+  height: var(--ntn-control-lg);
+  padding: 0 var(--ntn-space-4);
+  font-size: var(--ntn-font-size-md);
+  border-radius: var(--ntn-radius-md);
+}
+.ntn-search--lg i {
+  font-size: 18px;
+}
+.ntn-search--lg[data-loading] > i:first-child {
+  width: 18px;
+  height: 18px;
 }
 
 /* ── Menu, submenu, combobox, dropdown, popover ─────────────────────────────
@@ -2170,15 +2314,16 @@ i:is([class*=fa-], [data-icon], :empty) {
   align-items: center;
   gap: var(--ntn-space-2);
   width: 100%;
-  min-height: max(var(--ntn-target-min), var(--ntn-control-md) - 4px);
-  padding: calc(var(--ntn-control-pad-y) - 2px) 10px calc(var(--ntn-control-pad-y) - 2px) 10px;
   background: var(--ntn-face-bg);
   border: 1px solid transparent;
   border-radius: var(--ntn-radius-md);
   box-shadow: var(--ntn-shadow-face);
+  min-height: var(--ntn-control-md);
+  font-size: var(--ntn-font-size-sm);
+  border-radius: var(--ntn-radius-md);
+  padding: calc(var(--ntn-control-pad-y) - 2px) var(--ntn-space-3);
   color: var(--ntn-face-text);
   font-family: var(--ntn-font-sans);
-  font-size: var(--ntn-font-size-sm);
   font-weight: var(--ntn-weight-medium);
   text-align: left;
   cursor: pointer;
@@ -2434,14 +2579,23 @@ i:is([class*=fa-], [data-icon], :empty) {
   font-size: var(--ntn-font-size-xs);
   color: var(--ntn-text-muted);
 }
-.ntn-combo--sm .ntn-combo__trigger {
-  min-height: max(var(--ntn-target-min), var(--ntn-control-sm) - 4px);
+.ntn-combo--xs .ntn-combo__trigger {
+  min-height: var(--ntn-control-xs);
   font-size: var(--ntn-font-size-xs);
-  padding: calc(var(--ntn-control-pad-y) - 1px) 8px calc(var(--ntn-control-pad-y) - 1px) 10px;
+  border-radius: var(--ntn-radius-sm);
+  padding: calc(var(--ntn-control-pad-y) - 2px) 6px;
+}
+.ntn-combo--sm .ntn-combo__trigger {
+  min-height: var(--ntn-control-sm);
+  font-size: var(--ntn-font-size-xs);
+  border-radius: var(--ntn-radius-sm);
+  padding: calc(var(--ntn-control-pad-y) - 2px) var(--ntn-space-2);
 }
 .ntn-combo--lg .ntn-combo__trigger {
-  min-height: max(var(--ntn-target-min), var(--ntn-control-lg) - 4px);
+  min-height: var(--ntn-control-lg);
   font-size: var(--ntn-font-size-md);
+  border-radius: var(--ntn-radius-md);
+  padding: calc(var(--ntn-control-pad-y) - 2px) var(--ntn-space-4);
 }
 .ntn-combo--inline {
   flex-direction: row;
@@ -2481,22 +2635,23 @@ i:is([class*=fa-], [data-icon], :empty) {
   display: inline-flex;
   align-items: center;
   gap: var(--ntn-space-2);
-  height: max(var(--ntn-target-min), var(--ntn-control-md) - 4px);
-  padding: 0 10px;
   min-width: 232px;
   background: var(--ntn-face-bg);
   border: 1px solid transparent;
   border-radius: var(--ntn-radius-md);
   box-shadow: var(--ntn-shadow-face);
+  height: var(--ntn-control-md);
+  padding: 0 var(--ntn-space-3);
+  font-size: var(--ntn-font-size-sm);
+  border-radius: var(--ntn-radius-md);
   cursor: pointer;
   color: var(--ntn-face-text);
   font-family: var(--ntn-font-sans);
-  font-size: var(--ntn-font-size-sm);
   text-align: left;
   transition: background-color var(--ntn-dur-fast) var(--ntn-ease-standard), border-color var(--ntn-dur-fast) var(--ntn-ease-standard), box-shadow var(--ntn-dur-fast) var(--ntn-ease-standard);
 }
 .ntn-daterange__trigger i {
-  font-size: 15px;
+  font-size: 16px;
   color: var(--ntn-face-muted);
   flex: 0 0 auto;
 }
@@ -2531,13 +2686,38 @@ i:is([class*=fa-], [data-icon], :empty) {
 .ntn-daterange__caret {
   margin-left: auto;
 }
-.ntn-daterange__trigger .ntn-daterange__caret {
+.ntn-daterange--xs .ntn-daterange__trigger {
+  height: var(--ntn-control-xs);
+  padding: 0 6px;
+  font-size: var(--ntn-font-size-xs);
+  border-radius: var(--ntn-radius-sm);
+  min-width: 200px;
+}
+.ntn-daterange--xs .ntn-daterange__trigger i {
   font-size: 12px;
 }
 .ntn-daterange--sm .ntn-daterange__trigger {
-  height: max(var(--ntn-target-min), var(--ntn-control-sm) - 4px);
+  height: var(--ntn-control-sm);
+  padding: 0 var(--ntn-space-2);
   font-size: var(--ntn-font-size-xs);
+  border-radius: var(--ntn-radius-sm);
   min-width: 200px;
+}
+.ntn-daterange--sm .ntn-daterange__trigger i {
+  font-size: 14px;
+}
+.ntn-daterange--lg .ntn-daterange__trigger {
+  height: var(--ntn-control-lg);
+  padding: 0 var(--ntn-space-4);
+  font-size: var(--ntn-font-size-md);
+  border-radius: var(--ntn-radius-md);
+  min-width: 252px;
+}
+.ntn-daterange--lg .ntn-daterange__trigger i {
+  font-size: 18px;
+}
+.ntn-daterange .ntn-daterange__trigger .ntn-daterange__caret {
+  font-size: 12px;
 }
 .ntn-daterange--block, .ntn-daterange--block .ntn-daterange__trigger {
   display: flex;
@@ -3154,14 +3334,15 @@ i:is([class*=fa-], [data-icon], :empty) {
   position: relative;
   align-items: center;
   gap: 6px;
-  height: max(var(--ntn-target-min), var(--ntn-control-md) - 2px);
-  padding: 0 var(--ntn-space-3);
   border-left: 1px solid var(--ntn-edge-line-strong);
   color: var(--ntn-text-muted);
   transition: background var(--ntn-dur-fast) var(--ntn-ease-standard), color var(--ntn-dur-fast) var(--ntn-ease-standard);
+  height: max(var(--ntn-target-min), var(--ntn-control-md) - 2px);
+  padding: 0 var(--ntn-space-3);
+  font-size: var(--ntn-font-size-sm);
 }
 .ntn-radio-group--segmented .ntn-radio i {
-  font-size: 14px;
+  font-size: 16px;
 }
 .ntn-radio-group--segmented .ntn-radio:first-of-type {
   border-left: 0;
@@ -3183,7 +3364,7 @@ i:is([class*=fa-], [data-icon], :empty) {
   flex-direction: row;
   align-items: center;
   gap: 6px;
-  font-size: var(--ntn-font-size-sm);
+  font-size: inherit;
   font-weight: var(--ntn-weight-medium);
   color: inherit;
 }
@@ -3202,6 +3383,30 @@ i:is([class*=fa-], [data-icon], :empty) {
   outline: var(--ntn-focus-outline);
   outline-offset: 0;
   z-index: 1;
+}
+.ntn-radio-group--segmented.ntn-radio-group--xs .ntn-radio {
+  height: max(var(--ntn-target-min), var(--ntn-control-xs) - 2px);
+  padding: 0 6px;
+  font-size: var(--ntn-font-size-xs);
+}
+.ntn-radio-group--segmented.ntn-radio-group--xs .ntn-radio i {
+  font-size: 12px;
+}
+.ntn-radio-group--segmented.ntn-radio-group--sm .ntn-radio {
+  height: max(var(--ntn-target-min), var(--ntn-control-sm) - 2px);
+  padding: 0 var(--ntn-space-2);
+  font-size: var(--ntn-font-size-xs);
+}
+.ntn-radio-group--segmented.ntn-radio-group--sm .ntn-radio i {
+  font-size: 14px;
+}
+.ntn-radio-group--segmented.ntn-radio-group--lg .ntn-radio {
+  height: max(var(--ntn-target-min), var(--ntn-control-lg) - 2px);
+  padding: 0 var(--ntn-space-4);
+  font-size: var(--ntn-font-size-md);
+}
+.ntn-radio-group--segmented.ntn-radio-group--lg .ntn-radio i {
+  font-size: 18px;
 }
 
 .ntn-switch {
