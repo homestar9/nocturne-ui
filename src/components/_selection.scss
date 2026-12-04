@@ -119,11 +119,16 @@ $-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBo
 
     input { @include cover-input; }
   }
-  .ntn-radio__label { flex-direction: row; align-items: center; gap: 6px; font-size: var(--ntn-font-size-sm); font-weight: var(--ntn-weight-medium); color: inherit; }
+  // The label takes the segment's type size, which follows the group's size.
+  .ntn-radio__label { flex-direction: row; align-items: center; gap: 6px; font-size: inherit; font-weight: var(--ntn-weight-medium); color: inherit; }
   .ntn-radio {
     &:hover:where(:not(:has(input:disabled))) { @include segment-hover; }
     &:has(input:checked) { @include segment-selected; }
     &:has(input:focus-visible) { @include focus-ring; z-index: 1; }
+  }
+  // The toggle group's sizes: ntn-radio-group--xs / --sm / --lg beside --segmented.
+  @each $size in $control-sizes {
+    &.ntn-radio-group--#{$size} .ntn-radio { @include segment-size($size); }
   }
 }
 

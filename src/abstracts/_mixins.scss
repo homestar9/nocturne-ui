@@ -1,6 +1,7 @@
 // Declaration groups that several components share. Mixins, never @extend: @extend would merge
 // unrelated blocks into one selector list, and every block keeps its own rule.
 @use "sass:list";
+@use "sass:map";
 
 /// One transition entry on the motion tokens: tr(color) → color var(--ntn-dur-fast) var(--ntn-ease-standard).
 @function tr($property, $duration: fast, $easing: standard) {
@@ -23,13 +24,21 @@
 @mixin segment($first: ":first-child", $last: ":last-child") {
   $inner-radius: calc(var(--ntn-radius-md) - 1px);
   align-items: center; gap: 6px;
-  height: max(var(--ntn-target-min), calc(var(--ntn-control-md) - 2px)); padding: 0 var(--ntn-space-3);
   border-left: 1px solid var(--ntn-edge-line-strong); color: var(--ntn-text-muted);
   @include transition(background, color);
+  @include segment-size;
 
-  i { font-size: 14px; }
   &#{$first} { border-left: 0; border-radius: $inner-radius 0 0 $inner-radius; }
   &#{$last} { border-radius: 0 $inner-radius $inner-radius 0; }
+}
+
+/// One size step of a segment: the control height less the group's 1px border on each side, so
+/// the group itself is the control height.
+@mixin segment-size($size: md) {
+  height: max(var(--ntn-target-min), calc(var(--ntn-control-#{$size}) - 2px));
+  padding: 0 control-step($size, pad); font-size: control-step($size, font);
+
+  i { font-size: control-step($size, icon); }
 }
 
 /// A segment under the pointer.
@@ -76,10 +85,34 @@
   box-shadow: var(--ntn-shadow-face-hover);
 }
 
-/// The height of a field-style control face: 4px under a button of the same size (30px beside a
-/// 34px button), floored at the target minimum.
-@mixin face-height($size: md) {
-  height: max(var(--ntn-target-min), calc(var(--ntn-control-#{$size}) - 4px));
+/// The size steps every control shares: tiny (xs), small (sm), default (md), large (lg). The height
+/// is the density token --ntn-control-<size>; these are the values that go with it. A button, a
+/// field, a select, a combobox, a search, a date trigger and a segment all read this one table.
+$-control-steps: (
+  xs: (pad: 6px,                font: var(--ntn-font-size-xs), icon: 12px, radius: var(--ntn-radius-sm)),
+  sm: (pad: var(--ntn-space-2), font: var(--ntn-font-size-xs), icon: 14px, radius: var(--ntn-radius-sm)),
+  md: (pad: var(--ntn-space-3), font: var(--ntn-font-size-sm), icon: 16px, radius: var(--ntn-radius-md)),
+  lg: (pad: var(--ntn-space-4), font: var(--ntn-font-size-md), icon: 18px, radius: var(--ntn-radius-md)),
+);
+
+/// The sizes a control offers as modifiers; the default (md) needs no class.
+$control-sizes: (xs, sm, lg);
+
+/// One value of a size step: control-step(sm, pad). Keys: pad, font, icon, radius.
+@function control-step($size, $key) {
+  @return map.get($-control-steps, $size, $key);
+}
+
+/// One size step of a control: its height (the same for a button and an input), side padding, type
+/// size and corner radius. $pad: false leaves the padding to the caller (an icon button has none, a
+/// combobox adds its own vertical padding); $min: true sets a min-height, for a face that wraps.
+/// Size the control's icon with control-step($size, icon). Include it after control-surface.
+@mixin control-size($size: md, $pad: true, $min: false) {
+  @if $min { min-height: var(--ntn-control-#{$size}); }
+  @else { height: var(--ntn-control-#{$size}); }
+  @if $pad { padding: 0 control-step($size, pad); }
+  font-size: control-step($size, font);
+  border-radius: control-step($size, radius);
 }
 
 /// A field-style face being typed in (field, search, native select): the fill settles back from
