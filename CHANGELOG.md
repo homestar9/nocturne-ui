@@ -6,6 +6,8 @@ renamed or removed class names and tokens.
 
 ## [Unreleased]
 
+## 1.20.0 — 2026-12-04
+
 ### Fixed
 - **Autofill fills the whole field.** Chrome, Edge and Firefox painted their autofill colour on
   the input inside `ntn-field__control` and `ntn-search`, a smaller box than the field, so an
