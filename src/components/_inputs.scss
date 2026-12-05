@@ -29,7 +29,10 @@ $tick-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
       font-family: var(--ntn-font-sans); font-size: inherit; font-weight: var(--ntn-weight-book); letter-spacing: var(--ntn-tracking-body);
 
       &::placeholder { color: var(--ntn-face-placeholder); opacity: 1; }
+      @include autofill-clear;
     }
+    // Autofilled: the whole face takes the cue. :where() adds no specificity, so hover and focus win.
+    &:where(:has(:is(input, textarea):is(:autofill, :-webkit-autofill))) { background: var(--ntn-autofill-bg); }
     &:hover:where(:not(:has(:disabled))) { @include face-hover; }
     &:focus-within { @include face-focus; }
   }
@@ -265,7 +268,9 @@ $tick-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' vi
     font-family: var(--ntn-font-sans); font-size: inherit; font-weight: var(--ntn-weight-book);
 
     &::placeholder { color: var(--ntn-face-placeholder); opacity: 1; }
+    @include autofill-clear;
   }
+  &:where(:has(input:is(:autofill, :-webkit-autofill))) { background: var(--ntn-autofill-bg); }
   &:hover:where(:not(:has(:disabled))) { @include face-hover; }
   &:focus-within { @include face-focus; }
   &__shortcut { @include keycap; flex: 0 0 auto; }

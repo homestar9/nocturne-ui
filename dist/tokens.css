@@ -162,6 +162,9 @@
   --ntn-accent-fill-hover: linear-gradient(180deg, color-mix(in oklab, var(--ntn-accent-500) 88%, white),
                                                     color-mix(in oklab, var(--ntn-accent-500) 75%, var(--ntn-accent-600)));
   --ntn-accent-halo: color-mix(in srgb, var(--ntn-accent-500) 55%, transparent);
+  /* A text field or search the browser has autofilled: the face, tinted with the accent. Here,
+     not with the face tokens, so it follows each mode's --ntn-face-bg. */
+  --ntn-autofill-bg: color-mix(in oklab, var(--ntn-accent-500) 10%, var(--ntn-face-bg));
   /* ntn-gradient (_gradient.scss): where the wash starts, where --strong starts, and the --line
      border. Its tone modifiers set all three. */
   --ntn-gradient-color: var(--ntn-accent-soft);

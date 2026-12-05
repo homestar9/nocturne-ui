@@ -162,6 +162,9 @@
   --ntn-accent-fill-hover: linear-gradient(180deg, color-mix(in oklab, var(--ntn-accent-500) 88%, white),
                                                     color-mix(in oklab, var(--ntn-accent-500) 75%, var(--ntn-accent-600)));
   --ntn-accent-halo: color-mix(in srgb, var(--ntn-accent-500) 55%, transparent);
+  /* A text field or search the browser has autofilled: the face, tinted with the accent. Here,
+     not with the face tokens, so it follows each mode's --ntn-face-bg. */
+  --ntn-autofill-bg: color-mix(in oklab, var(--ntn-accent-500) 10%, var(--ntn-face-bg));
   /* ntn-gradient (_gradient.scss): where the wash starts, where --strong starts, and the --line
      border. Its tone modifiers set all three. */
   --ntn-gradient-color: var(--ntn-accent-soft);
@@ -1494,6 +1497,14 @@ i:is([class*=fa-], [data-icon], :empty) {
   color: var(--ntn-face-placeholder);
   opacity: 1;
 }
+.ntn-field__control input:is(:autofill, :-webkit-autofill), .ntn-field__control textarea:is(:autofill, :-webkit-autofill) {
+  transition: background-color 0s 600000s, color 0s 600000s;
+  -webkit-text-fill-color: var(--ntn-face-text);
+  caret-color: var(--ntn-accent-500);
+}
+.ntn-field__control:where(:has(:is(input, textarea):is(:autofill, :-webkit-autofill))) {
+  background: var(--ntn-autofill-bg);
+}
 .ntn-field__control:hover:where(:not(:has(:disabled))) {
   background: var(--ntn-face-bg-hover);
   box-shadow: var(--ntn-shadow-face-hover);
@@ -2048,6 +2059,14 @@ i:is([class*=fa-], [data-icon], :empty) {
 .ntn-search input::placeholder {
   color: var(--ntn-face-placeholder);
   opacity: 1;
+}
+.ntn-search input:is(:autofill, :-webkit-autofill) {
+  transition: background-color 0s 600000s, color 0s 600000s;
+  -webkit-text-fill-color: var(--ntn-face-text);
+  caret-color: var(--ntn-accent-500);
+}
+.ntn-search:where(:has(input:is(:autofill, :-webkit-autofill))) {
+  background: var(--ntn-autofill-bg);
 }
 .ntn-search:hover:where(:not(:has(:disabled))) {
   background: var(--ntn-face-bg-hover);

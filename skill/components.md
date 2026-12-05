@@ -114,6 +114,9 @@ Elements, in order: `__label`, then `__control` holding [a leading `<i>` or `__p
 - **Disabled:** disable the input, not the block.
 - **`__action`** is a small icon button inside the control (a clear or title-case button, say),
   with `type="button"` and an `aria-label`.
+- **Autofill:** when the browser autofills the input, the whole control takes an accent tint
+  (`--ntn-autofill-bg`), and the input itself stays clear, in `--ntn-face-text`. Hover and focus
+  still show their own face. The rule uses `:has()`, so keep `:has` in a CSS purge safelist.
 
 ```html
 <div class="ntn-field">
@@ -350,7 +353,8 @@ Elements: `__head` `__label` `__value`. The fill and the readout are driven by
 ## Search — `ntn-search`
 
 Elements: `__shortcut`. Modifiers: `--xs` `--sm` `--lg`. Loading: `data-loading` on the block turns the
-leading icon into a spinner (put `aria-busy="true"` on the input).
+leading icon into a spinner (put `aria-busy="true"` on the input). An autofilled search tints the
+whole face, like a text field (`--ntn-autofill-bg`, through `:has()`).
 
 ```html
 <div class="ntn-search">
