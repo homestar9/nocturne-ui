@@ -6,6 +6,15 @@ renamed or removed class names and tokens.
 
 ## [Unreleased]
 
+### Fixed
+- **Autofill fills the whole field.** Chrome, Edge and Firefox painted their autofill colour on
+  the input inside `ntn-field__control` and `ntn-search`, a smaller box than the field, so an
+  autofilled field showed a rectangle inside it. The input now stays clear and keeps
+  `--ntn-face-text`, and the whole face takes a tint, the new `--ntn-autofill-bg` token (10%
+  accent over `--ntn-face-bg`). Hover and focus still win over it. The rules use `:has()`: a
+  build that purges CSS must keep `:has` in its safelist.
+  (NTN-60)
+
 ## 1.19.0 — 2026-12-04
 
 ### Changed
