@@ -96,6 +96,19 @@ try {
   check(ringless.length === 0, 'no :focus-visible rule removes the outline without drawing a ring'
     + (ringless.length ? ': ' + ringless.map((r) => r.sel).join(' | ') : ''));
 
+  console.log('Autofill (NTN-60)');
+  // The browser's autofill fill would cover only the inner input: it stays clear, and the face tints.
+  const AUTOFILL = { '.ntn-field__control': ['input', 'textarea'], '.ntn-search': ['input'] };
+  for (const [face, inputs] of Object.entries(AUTOFILL)) {
+    for (const input of inputs) {
+      const clear = rules.find((r) => r.sel.includes(`${face} ${input}:is(:autofill, :-webkit-autofill)`));
+      check(clear && /transition:\s*background-color 0s \d+s/.test(clear.body) && /-webkit-text-fill-color:\s*var\(--ntn-face-text\)/.test(clear.body),
+        `an autofilled ${face} ${input} holds the browser's fill back and keeps the face ink`);
+    }
+    const tint = rules.find((r) => r.sel.startsWith(`${face}:where(:has(`) && r.sel.includes(':autofill'));
+    check(tint && /background:\s*var\(--ntn-autofill-bg\)/.test(tint.body), `an autofilled ${face} tints the whole face`);
+  }
+
   console.log('Reduced motion');
   const calmRise = css.match(/@media \(prefers-reduced-motion: reduce\) \{\s*@keyframes ntn-rise \{((?:[^{}]*\{[^{}]*\})*)[^{}]*\}/);
   check(calmRise && !/transform/.test(calmRise[1]), 'under reduced motion, entrances (ntn-rise) fade without moving');

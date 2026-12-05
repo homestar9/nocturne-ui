@@ -96,7 +96,8 @@ with a tight drop (`--ntn-shadow-face`). A face is the same height as a button o
 same size (38px by default, as in Bootstrap 5.3). Under the pointer the fill lifts and the ring brightens
 (`--ntn-face-bg-hover`, `--ntn-shadow-face-hover`). Text in a face is `--ntn-face-text` at weight
 450 (`--ntn-weight-book`), placeholders `--ntn-face-placeholder`, icons and chevrons
-`--ntn-face-muted`. The light values are estimates, kept in one block at the end of
+`--ntn-face-muted`. An autofilled field or search tints its whole face with the accent
+(`--ntn-autofill-bg`, 10% accent over `--ntn-face-bg`). The light values are estimates, kept in one block at the end of
 `_theme-light.scss`. Focus-visible is a 3px violet ring drawn as an outline (`--ntn-focus-outline`), so a
 control's own shadow never hides it and it survives forced-colours mode. A control face being
 typed in (field, search, native select) swaps its ring for an accent hairline and a faint halo

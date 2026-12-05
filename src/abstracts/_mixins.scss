@@ -220,6 +220,19 @@ $enabled-hover: ':hover:where(:not(:disabled, [aria-disabled="true"]))';
   &#{$enabled-hover} { @content; }
 }
 
+/// A text input inside a control face, while the browser autofills it. Browsers paint their autofill
+/// fill on the input with !important, and on a kit field that box is smaller than the face. A
+/// transition holds the fill back (transitions win over !important), and text-fill restores the
+/// ink. The face shows the cue instead (--ntn-autofill-bg). :is() keeps the rule alive in an
+/// engine that knows only one of the two pseudo-classes.
+@mixin autofill-clear {
+  &:is(:autofill, :-webkit-autofill) {
+    transition: background-color 0s 600000s, color 0s 600000s;
+    -webkit-text-fill-color: var(--ntn-face-text);
+    caret-color: var(--ntn-accent-500);
+  }
+}
+
 /// A control whose value is invalid.
 @mixin invalid {
   border-color: var(--ntn-danger-500);
