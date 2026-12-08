@@ -162,6 +162,7 @@
         <a class="ntn-sidebar__item" href="#shell"><i class="fa-light fa-browser"></i><span>App shell</span></a>
         <a class="ntn-sidebar__item" href="#density"><i class="fa-light fa-compress"></i><span>Density</span></a>
         <a class="ntn-sidebar__item" href="#cards"><i class="fa-light fa-clone"></i><span>Cards</span></a>
+        <a class="ntn-sidebar__item" href="#sections"><i class="fa-light fa-layer-group"></i><span>Sections</span></a>
         <a class="ntn-sidebar__item" href="#frame"><i class="fa-light fa-window-maximize"></i><span>Frame</span></a>
         <a class="ntn-sidebar__item" href="#edges"><i class="fa-light fa-wand-magic-sparkles"></i><span>Border effects</span></a>
         <a class="ntn-sidebar__item" href="#glass"><i class="fa-light fa-droplet"></i><span>Glass</span></a>
@@ -242,8 +243,8 @@
           </header>
           <div class="ntn-card"><div class="ntn-card__body ntn-stack">
             <textarea hidden data-sink-source="From a CDN" data-sink-lang="html" data-sink-inline>
-              <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.20.0/dist/nocturne.css">
-              <script type="module" src="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.20.0/js/nocturne.js"></script>
+              <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.21.0/dist/nocturne.css">
+              <script type="module" src="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.21.0/js/nocturne.js"></script>
             </textarea>
             <div class="ntn-row">
               <a class="ntn-btn ntn-btn--sm ntn-btn--primary" href="dashboard.html"><i class="fa-light fa-gauge-high"></i>Example: Dashboard</a>
@@ -262,8 +263,8 @@
               <title>My app</title>
               <!-- Paint the stored theme before first paint, so light users never see a dark flash. -->
               <script>try{var p=localStorage.getItem('ntn-theme')||'dark';document.documentElement.setAttribute('data-theme',p==='auto'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):p)}catch(e){}</script>
-              <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.20.0/dist/nocturne.css">
-              <script type="module" src="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.20.0/js/nocturne.js"></script>
+              <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.21.0/dist/nocturne.css">
+              <script type="module" src="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.21.0/js/nocturne.js"></script>
               <!-- Icons: Font Awesome. The free set has no Light weight, so the rule below draws Light
                    classes with the Solid faces. Swap both for your Pro kit if you have one. -->
               <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
@@ -321,7 +322,7 @@
             <html lang="en" data-theme="dark">
 
             <!-- Accent: load at most one theme after nocturne.css. Violet needs none. -->
-            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.20.0/themes/emerald.css">
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.21.0/themes/emerald.css">
 
             <!-- Density: compact tightens the whole app; it also works on any subtree. -->
             <html lang="en" data-theme="dark" data-density="compact">
@@ -2406,6 +2407,994 @@
                 <section id="card-tab-history" role="tabpanel" aria-labelledby="card-tab-btn-history" hidden style="padding:var(--ntn-gutter)">Twelve revisions, the last one 2 hours ago.</section>
               </div>
             </section>
+          </div>
+        </section>
+
+        <!-- ── Sections ───────────────────────────────────────────────── -->
+        <section class="sink" id="sections" data-sink-ref="section--ntn-section">
+          <header class="sink__head">
+            <h2 class="sink__title">Sections</h2>
+            <code class="sink__code">.ntn-section</code>
+            <p class="sink__note">Several concerns inside one card or tab panel: a heading row, a short description, then the content, with a full-bleed hairline between sections and no box around each. A <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code> for form controls, a <code>&lt;section&gt;</code> with a heading for read-only content. Wrap them in <code>ntn-sections</code>, which pads itself in a flush card and can be the tab panel. Use sections for related settings that share one save; separate cards for independent concerns with their own save; tabs for peer views too long to stack, each holding sections.</p>
+          </header>
+          <div class="ntn-stack">
+            <span class="sink__label">In a card: password, two-factor login (off · on) and a <code>--danger</code> section, one save in the foot</span>
+            <div class="ntn-grid ntn-grid--2">
+              <form class="ntn-card" data-theme="dark" style="color:var(--ntn-text-primary)" data-sink-example="Sections in a card">
+                <header class="ntn-card__head">
+                  <div class="ntn-card__heading">
+                    <h3 class="ntn-card__title">Security</h3>
+                  </div>
+                </header>
+                <div class="ntn-card__body ntn-sections">
+                  <fieldset class="ntn-section" aria-describedby="sec-desc-3">
+                    <legend class="ntn-section__head"><span class="ntn-section__title">Password</span></legend>
+                    <p class="ntn-section__desc" id="sec-desc-3">Leave blank to keep the current password.</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-grid ntn-grid--2">
+                        <div class="ntn-field">
+                          <label class="ntn-field__label" for="sec-f-1">New password</label>
+                          <span class="ntn-field__control"><input id="sec-f-1" type="password" value="" placeholder=" " autocomplete="new-password"></span>
+                        </div>
+                        <div class="ntn-field">
+                          <label class="ntn-field__label" for="sec-f-2">Confirm password</label>
+                          <span class="ntn-field__control"><input id="sec-f-2" type="password" value="" placeholder=" " autocomplete="new-password"></span>
+                        </div>
+                      </div>
+                    </div>
+                  </fieldset>
+                  <fieldset class="ntn-section" aria-describedby="sec-desc-4">
+                    <legend class="ntn-section__head"><span class="ntn-section__title">Two-factor login</span><span class="ntn-badge ntn-badge--dot">Off</span></legend>
+                    <p class="ntn-section__desc" id="sec-desc-4">Add a second step to sign-in: a code from an authenticator app on your phone.</p>
+                    <div class="ntn-section__body">
+                      <div><button type="button" class="ntn-btn ntn-btn--primary ntn-btn--sm"><i class="fa-light fa-shield-check"></i>Set up an authenticator app</button></div>
+                    </div>
+                  </fieldset>
+                  <fieldset class="ntn-section ntn-section--danger" aria-describedby="sec-desc-6">
+                    <legend class="ntn-section__head"><span class="ntn-section__title">Danger zone</span></legend>
+                    <p class="ntn-section__desc" id="sec-desc-6">Deleting your account removes your profile and signs you out everywhere. This can’t be undone.</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-row" style="align-items:flex-end">
+                        <div style="flex:1 1 220px">
+                          <div class="ntn-field">
+                            <label class="ntn-field__label" for="sec-f-5">Confirm with your password</label>
+                            <span class="ntn-field__control"><input id="sec-f-5" type="password" value="" placeholder=" " autocomplete="current-password"></span>
+                          </div>
+                        </div>
+                        <button type="button" class="ntn-btn ntn-btn--primary ntn-btn--danger">Delete account</button>
+                      </div>
+                    </div>
+                  </fieldset>
+                </div>
+                <footer class="ntn-card__foot ntn-row ntn-row--end"><button type="button" class="ntn-btn ntn-btn--primary ntn-btn--sm">Save changes</button></footer>
+              </form>
+              <form class="ntn-card" data-theme="light" style="color:var(--ntn-text-primary)">
+                <header class="ntn-card__head">
+                  <div class="ntn-card__heading">
+                    <h3 class="ntn-card__title">Security</h3>
+                  </div>
+                </header>
+                <div class="ntn-card__body ntn-sections">
+                  <fieldset class="ntn-section" aria-describedby="sec-desc-9">
+                    <legend class="ntn-section__head"><span class="ntn-section__title">Password</span></legend>
+                    <p class="ntn-section__desc" id="sec-desc-9">Leave blank to keep the current password.</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-grid ntn-grid--2">
+                        <div class="ntn-field">
+                          <label class="ntn-field__label" for="sec-f-7">New password</label>
+                          <span class="ntn-field__control"><input id="sec-f-7" type="password" value="" placeholder=" " autocomplete="new-password"></span>
+                        </div>
+                        <div class="ntn-field">
+                          <label class="ntn-field__label" for="sec-f-8">Confirm password</label>
+                          <span class="ntn-field__control"><input id="sec-f-8" type="password" value="" placeholder=" " autocomplete="new-password"></span>
+                        </div>
+                      </div>
+                    </div>
+                  </fieldset>
+                  <fieldset class="ntn-section" aria-describedby="sec-desc-10">
+                    <legend class="ntn-section__head"><span class="ntn-section__title">Two-factor login</span><span class="ntn-badge ntn-badge--success ntn-badge--dot">On</span><span class="ntn-section__meta">8 recovery codes left</span></legend>
+                    <p class="ntn-section__desc" id="sec-desc-10">Sign-ins ask for a code from your authenticator app.</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-row">
+                        <button type="button" class="ntn-btn ntn-btn--secondary ntn-btn--sm">View recovery codes</button>
+                        <button type="button" class="ntn-btn ntn-btn--subtle ntn-btn--danger ntn-btn--sm">Turn off</button>
+                      </div>
+                    </div>
+                  </fieldset>
+                  <fieldset class="ntn-section ntn-section--danger" aria-describedby="sec-desc-12">
+                    <legend class="ntn-section__head"><span class="ntn-section__title">Danger zone</span></legend>
+                    <p class="ntn-section__desc" id="sec-desc-12">Deleting your account removes your profile and signs you out everywhere. This can’t be undone.</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-row" style="align-items:flex-end">
+                        <div style="flex:1 1 220px">
+                          <div class="ntn-field">
+                            <label class="ntn-field__label" for="sec-f-11">Confirm with your password</label>
+                            <span class="ntn-field__control"><input id="sec-f-11" type="password" value="" placeholder=" " autocomplete="current-password"></span>
+                          </div>
+                        </div>
+                        <button type="button" class="ntn-btn ntn-btn--primary ntn-btn--danger">Delete account</button>
+                      </div>
+                    </div>
+                  </fieldset>
+                </div>
+                <footer class="ntn-card__foot ntn-row ntn-row--end"><button type="button" class="ntn-btn ntn-btn--primary ntn-btn--sm">Save changes</button></footer>
+              </form>
+            </div>
+            <span class="sink__label">In a tabbed card: the strip is the head band, the panel is <code>ntn-sections</code></span>
+            <div class="ntn-grid ntn-grid--2">
+              <form class="ntn-card ntn-card--flush" data-theme="dark" style="color:var(--ntn-text-primary)" data-sink-example="Sections in a tab panel">
+                <div class="ntn-card__body">
+                  <div class="ntn-tabs" role="tablist" aria-label="Account" style="padding:var(--ntn-space-3) var(--ntn-gutter) 0">
+                    <button type="button" class="ntn-tabs__tab" id="sec-tab-19-btn" role="tab" aria-selected="false" data-ntn-panel="#sec-tab-19">Details</button>
+                    <button type="button" class="ntn-tabs__tab" id="sec-tab-20-btn" role="tab" aria-selected="true" data-ntn-panel="#sec-tab-20">Security</button>
+                  </div>
+                  <div class="ntn-tabs__panel ntn-sections" id="sec-tab-19" role="tabpanel" aria-labelledby="sec-tab-19-btn" hidden>
+                    <fieldset class="ntn-section" aria-describedby="sec-desc-23">
+                      <legend class="ntn-section__head"><span class="ntn-section__title">Profile</span></legend>
+                      <p class="ntn-section__desc" id="sec-desc-23">How you appear to everyone in this workspace.</p>
+                      <div class="ntn-section__body">
+                        <div class="ntn-grid ntn-grid--2">
+                          <div class="ntn-field">
+                            <label class="ntn-field__label" for="sec-f-21">Full name</label>
+                            <span class="ntn-field__control"><input id="sec-f-21" type="text" value="Ada Lovelace" placeholder=" " autocomplete="name"></span>
+                          </div>
+                          <div class="ntn-field">
+                            <label class="ntn-field__label" for="sec-f-22">Email</label>
+                            <span class="ntn-field__control"><input id="sec-f-22" type="email" value="ada@example.com" placeholder=" " autocomplete="email"></span>
+                          </div>
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+                  <div class="ntn-tabs__panel ntn-sections" id="sec-tab-20" role="tabpanel" aria-labelledby="sec-tab-20-btn">
+                    <fieldset class="ntn-section" aria-describedby="sec-desc-15">
+                      <legend class="ntn-section__head"><span class="ntn-section__title">Password</span></legend>
+                      <p class="ntn-section__desc" id="sec-desc-15">Leave blank to keep the current password.</p>
+                      <div class="ntn-section__body">
+                        <div class="ntn-grid ntn-grid--2">
+                          <div class="ntn-field">
+                            <label class="ntn-field__label" for="sec-f-13">New password</label>
+                            <span class="ntn-field__control"><input id="sec-f-13" type="password" value="" placeholder=" " autocomplete="new-password"></span>
+                          </div>
+                          <div class="ntn-field">
+                            <label class="ntn-field__label" for="sec-f-14">Confirm password</label>
+                            <span class="ntn-field__control"><input id="sec-f-14" type="password" value="" placeholder=" " autocomplete="new-password"></span>
+                          </div>
+                        </div>
+                      </div>
+                    </fieldset>
+                    <fieldset class="ntn-section" aria-describedby="sec-desc-16">
+                      <legend class="ntn-section__head"><span class="ntn-section__title">Two-factor login</span><span class="ntn-badge ntn-badge--dot">Off</span></legend>
+                      <p class="ntn-section__desc" id="sec-desc-16">Add a second step to sign-in: a code from an authenticator app on your phone.</p>
+                      <div class="ntn-section__body">
+                        <div><button type="button" class="ntn-btn ntn-btn--primary ntn-btn--sm"><i class="fa-light fa-shield-check"></i>Set up an authenticator app</button></div>
+                      </div>
+                    </fieldset>
+                    <fieldset class="ntn-section ntn-section--danger" aria-describedby="sec-desc-18">
+                      <legend class="ntn-section__head"><span class="ntn-section__title">Danger zone</span></legend>
+                      <p class="ntn-section__desc" id="sec-desc-18">Deleting your account removes your profile and signs you out everywhere. This can’t be undone.</p>
+                      <div class="ntn-section__body">
+                        <div class="ntn-row" style="align-items:flex-end">
+                          <div style="flex:1 1 220px">
+                            <div class="ntn-field">
+                              <label class="ntn-field__label" for="sec-f-17">Confirm with your password</label>
+                              <span class="ntn-field__control"><input id="sec-f-17" type="password" value="" placeholder=" " autocomplete="current-password"></span>
+                            </div>
+                          </div>
+                          <button type="button" class="ntn-btn ntn-btn--primary ntn-btn--danger">Delete account</button>
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+                </div>
+                <footer class="ntn-card__foot ntn-row ntn-row--end"><button type="button" class="ntn-btn ntn-btn--primary ntn-btn--sm">Save changes</button></footer>
+              </form>
+              <form class="ntn-card ntn-card--flush" data-theme="light" style="color:var(--ntn-text-primary)">
+                <div class="ntn-card__body">
+                  <div class="ntn-tabs" role="tablist" aria-label="Account" style="padding:var(--ntn-space-3) var(--ntn-gutter) 0">
+                    <button type="button" class="ntn-tabs__tab" id="sec-tab-30-btn" role="tab" aria-selected="false" data-ntn-panel="#sec-tab-30">Details</button>
+                    <button type="button" class="ntn-tabs__tab" id="sec-tab-31-btn" role="tab" aria-selected="true" data-ntn-panel="#sec-tab-31">Security</button>
+                  </div>
+                  <div class="ntn-tabs__panel ntn-sections" id="sec-tab-30" role="tabpanel" aria-labelledby="sec-tab-30-btn" hidden>
+                    <fieldset class="ntn-section" aria-describedby="sec-desc-34">
+                      <legend class="ntn-section__head"><span class="ntn-section__title">Profile</span></legend>
+                      <p class="ntn-section__desc" id="sec-desc-34">How you appear to everyone in this workspace.</p>
+                      <div class="ntn-section__body">
+                        <div class="ntn-grid ntn-grid--2">
+                          <div class="ntn-field">
+                            <label class="ntn-field__label" for="sec-f-32">Full name</label>
+                            <span class="ntn-field__control"><input id="sec-f-32" type="text" value="Ada Lovelace" placeholder=" " autocomplete="name"></span>
+                          </div>
+                          <div class="ntn-field">
+                            <label class="ntn-field__label" for="sec-f-33">Email</label>
+                            <span class="ntn-field__control"><input id="sec-f-33" type="email" value="ada@example.com" placeholder=" " autocomplete="email"></span>
+                          </div>
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+                  <div class="ntn-tabs__panel ntn-sections" id="sec-tab-31" role="tabpanel" aria-labelledby="sec-tab-31-btn">
+                    <fieldset class="ntn-section" aria-describedby="sec-desc-26">
+                      <legend class="ntn-section__head"><span class="ntn-section__title">Password</span></legend>
+                      <p class="ntn-section__desc" id="sec-desc-26">Leave blank to keep the current password.</p>
+                      <div class="ntn-section__body">
+                        <div class="ntn-grid ntn-grid--2">
+                          <div class="ntn-field">
+                            <label class="ntn-field__label" for="sec-f-24">New password</label>
+                            <span class="ntn-field__control"><input id="sec-f-24" type="password" value="" placeholder=" " autocomplete="new-password"></span>
+                          </div>
+                          <div class="ntn-field">
+                            <label class="ntn-field__label" for="sec-f-25">Confirm password</label>
+                            <span class="ntn-field__control"><input id="sec-f-25" type="password" value="" placeholder=" " autocomplete="new-password"></span>
+                          </div>
+                        </div>
+                      </div>
+                    </fieldset>
+                    <fieldset class="ntn-section" aria-describedby="sec-desc-27">
+                      <legend class="ntn-section__head"><span class="ntn-section__title">Two-factor login</span><span class="ntn-badge ntn-badge--success ntn-badge--dot">On</span><span class="ntn-section__meta">8 recovery codes left</span></legend>
+                      <p class="ntn-section__desc" id="sec-desc-27">Sign-ins ask for a code from your authenticator app.</p>
+                      <div class="ntn-section__body">
+                        <div class="ntn-row">
+                          <button type="button" class="ntn-btn ntn-btn--secondary ntn-btn--sm">View recovery codes</button>
+                          <button type="button" class="ntn-btn ntn-btn--subtle ntn-btn--danger ntn-btn--sm">Turn off</button>
+                        </div>
+                      </div>
+                    </fieldset>
+                    <fieldset class="ntn-section ntn-section--danger" aria-describedby="sec-desc-29">
+                      <legend class="ntn-section__head"><span class="ntn-section__title">Danger zone</span></legend>
+                      <p class="ntn-section__desc" id="sec-desc-29">Deleting your account removes your profile and signs you out everywhere. This can’t be undone.</p>
+                      <div class="ntn-section__body">
+                        <div class="ntn-row" style="align-items:flex-end">
+                          <div style="flex:1 1 220px">
+                            <div class="ntn-field">
+                              <label class="ntn-field__label" for="sec-f-28">Confirm with your password</label>
+                              <span class="ntn-field__control"><input id="sec-f-28" type="password" value="" placeholder=" " autocomplete="current-password"></span>
+                            </div>
+                          </div>
+                          <button type="button" class="ntn-btn ntn-btn--primary ntn-btn--danger">Delete account</button>
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+                </div>
+                <footer class="ntn-card__foot ntn-row ntn-row--end"><button type="button" class="ntn-btn ntn-btn--primary ntn-btn--sm">Save changes</button></footer>
+              </form>
+            </div>
+            <span class="sink__label">A table section: <code>__body--bleed</code> runs the table edge to edge with its text on the section's line (left); without it the table sits inside the content box (right). <code>__actions</code> holds “View all”</span>
+            <div class="ntn-stack">
+              <div class="ntn-grid ntn-grid--2">
+                <div class="ntn-card ntn-card--flush" data-theme="dark" style="color:var(--ntn-text-primary)" data-sink-example="Table section, full-bleed">
+                  <div class="ntn-card__body">
+                    <div class="ntn-tabs" role="tablist" aria-label="Account" style="padding:var(--ntn-space-3) var(--ntn-gutter) 0">
+                      <button type="button" class="ntn-tabs__tab" id="sec-tab-37-btn" role="tab" aria-selected="false" data-ntn-panel="#sec-tab-37">Details</button>
+                      <button type="button" class="ntn-tabs__tab" id="sec-tab-38-btn" role="tab" aria-selected="true" data-ntn-panel="#sec-tab-38">Activity</button>
+                    </div>
+                    <div class="ntn-tabs__panel ntn-sections" id="sec-tab-37" role="tabpanel" aria-labelledby="sec-tab-37-btn" hidden>
+                      <fieldset class="ntn-section" aria-describedby="sec-desc-41">
+                        <legend class="ntn-section__head"><span class="ntn-section__title">Profile</span></legend>
+                        <p class="ntn-section__desc" id="sec-desc-41">How you appear to everyone in this workspace.</p>
+                        <div class="ntn-section__body">
+                          <div class="ntn-grid ntn-grid--2">
+                            <div class="ntn-field">
+                              <label class="ntn-field__label" for="sec-f-39">Full name</label>
+                              <span class="ntn-field__control"><input id="sec-f-39" type="text" value="Ada Lovelace" placeholder=" " autocomplete="name"></span>
+                            </div>
+                            <div class="ntn-field">
+                              <label class="ntn-field__label" for="sec-f-40">Email</label>
+                              <span class="ntn-field__control"><input id="sec-f-40" type="email" value="ada@example.com" placeholder=" " autocomplete="email"></span>
+                            </div>
+                          </div>
+                        </div>
+                      </fieldset>
+                    </div>
+                    <div class="ntn-tabs__panel ntn-sections" id="sec-tab-38" role="tabpanel" aria-labelledby="sec-tab-38-btn">
+                      <fieldset class="ntn-section" aria-describedby="sec-desc-35">
+                        <legend class="ntn-section__head"><span class="ntn-section__title">Two-factor login</span><span class="ntn-badge ntn-badge--success ntn-badge--dot">On</span><span class="ntn-section__meta">8 recovery codes left</span></legend>
+                        <p class="ntn-section__desc" id="sec-desc-35">Sign-ins ask for a code from your authenticator app.</p>
+                        <div class="ntn-section__body">
+                          <div class="ntn-row">
+                            <button type="button" class="ntn-btn ntn-btn--secondary ntn-btn--sm">View recovery codes</button>
+                            <button type="button" class="ntn-btn ntn-btn--subtle ntn-btn--danger ntn-btn--sm">Turn off</button>
+                          </div>
+                        </div>
+                      </fieldset>
+                      <section class="ntn-section" aria-labelledby="sec-title-36">
+                        <header class="ntn-section__head">
+                          <h4 class="ntn-section__title" id="sec-title-36">Recent sign-ins</h4>
+                          <div class="ntn-section__actions"><a class="ntn-btn ntn-btn--subtle ntn-btn--sm" href="#sections">View all</a></div>
+                        </header>
+                        <p class="ntn-section__desc">The last three attempts on your account.</p>
+                        <div class="ntn-section__body ntn-section__body--bleed">
+                          <div class="ntn-table">
+                            <table>
+                              <thead><tr><th>Date</th><th>IP address</th><th>Browser</th><th>Result</th></tr></thead>
+                              <tbody>
+                                <tr><td class="ntn-table__primary">8 Dec, 09:14</td><td class="ntn-num">203.0.113.24</td><td>Edge on Windows</td><td><span class="ntn-badge ntn-badge--success">Success</span></td></tr>
+                                <tr><td class="ntn-table__primary">7 Dec, 22:41</td><td class="ntn-num">198.51.100.7</td><td>Safari on iPhone</td><td><span class="ntn-badge ntn-badge--danger">Failed</span></td></tr>
+                                <tr><td class="ntn-table__primary">7 Dec, 08:02</td><td class="ntn-num">203.0.113.24</td><td>Edge on Windows</td><td><span class="ntn-badge ntn-badge--success">Success</span></td></tr>
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      </section>
+                    </div>
+                  </div>
+                </div>
+                <div class="ntn-card ntn-card--flush" data-theme="dark" style="color:var(--ntn-text-primary)" data-sink-example="Table section, inset">
+                  <div class="ntn-card__body">
+                    <div class="ntn-tabs" role="tablist" aria-label="Account" style="padding:var(--ntn-space-3) var(--ntn-gutter) 0">
+                      <button type="button" class="ntn-tabs__tab" id="sec-tab-44-btn" role="tab" aria-selected="false" data-ntn-panel="#sec-tab-44">Details</button>
+                      <button type="button" class="ntn-tabs__tab" id="sec-tab-45-btn" role="tab" aria-selected="true" data-ntn-panel="#sec-tab-45">Activity</button>
+                    </div>
+                    <div class="ntn-tabs__panel ntn-sections" id="sec-tab-44" role="tabpanel" aria-labelledby="sec-tab-44-btn" hidden>
+                      <fieldset class="ntn-section" aria-describedby="sec-desc-48">
+                        <legend class="ntn-section__head"><span class="ntn-section__title">Profile</span></legend>
+                        <p class="ntn-section__desc" id="sec-desc-48">How you appear to everyone in this workspace.</p>
+                        <div class="ntn-section__body">
+                          <div class="ntn-grid ntn-grid--2">
+                            <div class="ntn-field">
+                              <label class="ntn-field__label" for="sec-f-46">Full name</label>
+                              <span class="ntn-field__control"><input id="sec-f-46" type="text" value="Ada Lovelace" placeholder=" " autocomplete="name"></span>
+                            </div>
+                            <div class="ntn-field">
+                              <label class="ntn-field__label" for="sec-f-47">Email</label>
+                              <span class="ntn-field__control"><input id="sec-f-47" type="email" value="ada@example.com" placeholder=" " autocomplete="email"></span>
+                            </div>
+                          </div>
+                        </div>
+                      </fieldset>
+                    </div>
+                    <div class="ntn-tabs__panel ntn-sections" id="sec-tab-45" role="tabpanel" aria-labelledby="sec-tab-45-btn">
+                      <fieldset class="ntn-section" aria-describedby="sec-desc-42">
+                        <legend class="ntn-section__head"><span class="ntn-section__title">Two-factor login</span><span class="ntn-badge ntn-badge--success ntn-badge--dot">On</span><span class="ntn-section__meta">8 recovery codes left</span></legend>
+                        <p class="ntn-section__desc" id="sec-desc-42">Sign-ins ask for a code from your authenticator app.</p>
+                        <div class="ntn-section__body">
+                          <div class="ntn-row">
+                            <button type="button" class="ntn-btn ntn-btn--secondary ntn-btn--sm">View recovery codes</button>
+                            <button type="button" class="ntn-btn ntn-btn--subtle ntn-btn--danger ntn-btn--sm">Turn off</button>
+                          </div>
+                        </div>
+                      </fieldset>
+                      <section class="ntn-section" aria-labelledby="sec-title-43">
+                        <header class="ntn-section__head">
+                          <h4 class="ntn-section__title" id="sec-title-43">Recent sign-ins</h4>
+                          <div class="ntn-section__actions"><a class="ntn-btn ntn-btn--subtle ntn-btn--sm" href="#sections">View all</a></div>
+                        </header>
+                        <p class="ntn-section__desc">The last three attempts on your account.</p>
+                        <div class="ntn-section__body">
+                          <div class="ntn-table">
+                            <table>
+                              <thead><tr><th>Date</th><th>IP address</th><th>Browser</th><th>Result</th></tr></thead>
+                              <tbody>
+                                <tr><td class="ntn-table__primary">8 Dec, 09:14</td><td class="ntn-num">203.0.113.24</td><td>Edge on Windows</td><td><span class="ntn-badge ntn-badge--success">Success</span></td></tr>
+                                <tr><td class="ntn-table__primary">7 Dec, 22:41</td><td class="ntn-num">198.51.100.7</td><td>Safari on iPhone</td><td><span class="ntn-badge ntn-badge--danger">Failed</span></td></tr>
+                                <tr><td class="ntn-table__primary">7 Dec, 08:02</td><td class="ntn-num">203.0.113.24</td><td>Edge on Windows</td><td><span class="ntn-badge ntn-badge--success">Success</span></td></tr>
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      </section>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="ntn-grid ntn-grid--2">
+                <div class="ntn-card ntn-card--flush" data-theme="light" style="color:var(--ntn-text-primary)">
+                  <div class="ntn-card__body">
+                    <div class="ntn-tabs" role="tablist" aria-label="Account" style="padding:var(--ntn-space-3) var(--ntn-gutter) 0">
+                      <button type="button" class="ntn-tabs__tab" id="sec-tab-51-btn" role="tab" aria-selected="false" data-ntn-panel="#sec-tab-51">Details</button>
+                      <button type="button" class="ntn-tabs__tab" id="sec-tab-52-btn" role="tab" aria-selected="true" data-ntn-panel="#sec-tab-52">Activity</button>
+                    </div>
+                    <div class="ntn-tabs__panel ntn-sections" id="sec-tab-51" role="tabpanel" aria-labelledby="sec-tab-51-btn" hidden>
+                      <fieldset class="ntn-section" aria-describedby="sec-desc-55">
+                        <legend class="ntn-section__head"><span class="ntn-section__title">Profile</span></legend>
+                        <p class="ntn-section__desc" id="sec-desc-55">How you appear to everyone in this workspace.</p>
+                        <div class="ntn-section__body">
+                          <div class="ntn-grid ntn-grid--2">
+                            <div class="ntn-field">
+                              <label class="ntn-field__label" for="sec-f-53">Full name</label>
+                              <span class="ntn-field__control"><input id="sec-f-53" type="text" value="Ada Lovelace" placeholder=" " autocomplete="name"></span>
+                            </div>
+                            <div class="ntn-field">
+                              <label class="ntn-field__label" for="sec-f-54">Email</label>
+                              <span class="ntn-field__control"><input id="sec-f-54" type="email" value="ada@example.com" placeholder=" " autocomplete="email"></span>
+                            </div>
+                          </div>
+                        </div>
+                      </fieldset>
+                    </div>
+                    <div class="ntn-tabs__panel ntn-sections" id="sec-tab-52" role="tabpanel" aria-labelledby="sec-tab-52-btn">
+                      <fieldset class="ntn-section" aria-describedby="sec-desc-49">
+                        <legend class="ntn-section__head"><span class="ntn-section__title">Two-factor login</span><span class="ntn-badge ntn-badge--success ntn-badge--dot">On</span><span class="ntn-section__meta">8 recovery codes left</span></legend>
+                        <p class="ntn-section__desc" id="sec-desc-49">Sign-ins ask for a code from your authenticator app.</p>
+                        <div class="ntn-section__body">
+                          <div class="ntn-row">
+                            <button type="button" class="ntn-btn ntn-btn--secondary ntn-btn--sm">View recovery codes</button>
+                            <button type="button" class="ntn-btn ntn-btn--subtle ntn-btn--danger ntn-btn--sm">Turn off</button>
+                          </div>
+                        </div>
+                      </fieldset>
+                      <section class="ntn-section" aria-labelledby="sec-title-50">
+                        <header class="ntn-section__head">
+                          <h4 class="ntn-section__title" id="sec-title-50">Recent sign-ins</h4>
+                          <div class="ntn-section__actions"><a class="ntn-btn ntn-btn--subtle ntn-btn--sm" href="#sections">View all</a></div>
+                        </header>
+                        <p class="ntn-section__desc">The last three attempts on your account.</p>
+                        <div class="ntn-section__body ntn-section__body--bleed">
+                          <div class="ntn-table">
+                            <table>
+                              <thead><tr><th>Date</th><th>IP address</th><th>Browser</th><th>Result</th></tr></thead>
+                              <tbody>
+                                <tr><td class="ntn-table__primary">8 Dec, 09:14</td><td class="ntn-num">203.0.113.24</td><td>Edge on Windows</td><td><span class="ntn-badge ntn-badge--success">Success</span></td></tr>
+                                <tr><td class="ntn-table__primary">7 Dec, 22:41</td><td class="ntn-num">198.51.100.7</td><td>Safari on iPhone</td><td><span class="ntn-badge ntn-badge--danger">Failed</span></td></tr>
+                                <tr><td class="ntn-table__primary">7 Dec, 08:02</td><td class="ntn-num">203.0.113.24</td><td>Edge on Windows</td><td><span class="ntn-badge ntn-badge--success">Success</span></td></tr>
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      </section>
+                    </div>
+                  </div>
+                </div>
+                <div class="ntn-card ntn-card--flush" data-theme="light" style="color:var(--ntn-text-primary)">
+                  <div class="ntn-card__body">
+                    <div class="ntn-tabs" role="tablist" aria-label="Account" style="padding:var(--ntn-space-3) var(--ntn-gutter) 0">
+                      <button type="button" class="ntn-tabs__tab" id="sec-tab-58-btn" role="tab" aria-selected="false" data-ntn-panel="#sec-tab-58">Details</button>
+                      <button type="button" class="ntn-tabs__tab" id="sec-tab-59-btn" role="tab" aria-selected="true" data-ntn-panel="#sec-tab-59">Activity</button>
+                    </div>
+                    <div class="ntn-tabs__panel ntn-sections" id="sec-tab-58" role="tabpanel" aria-labelledby="sec-tab-58-btn" hidden>
+                      <fieldset class="ntn-section" aria-describedby="sec-desc-62">
+                        <legend class="ntn-section__head"><span class="ntn-section__title">Profile</span></legend>
+                        <p class="ntn-section__desc" id="sec-desc-62">How you appear to everyone in this workspace.</p>
+                        <div class="ntn-section__body">
+                          <div class="ntn-grid ntn-grid--2">
+                            <div class="ntn-field">
+                              <label class="ntn-field__label" for="sec-f-60">Full name</label>
+                              <span class="ntn-field__control"><input id="sec-f-60" type="text" value="Ada Lovelace" placeholder=" " autocomplete="name"></span>
+                            </div>
+                            <div class="ntn-field">
+                              <label class="ntn-field__label" for="sec-f-61">Email</label>
+                              <span class="ntn-field__control"><input id="sec-f-61" type="email" value="ada@example.com" placeholder=" " autocomplete="email"></span>
+                            </div>
+                          </div>
+                        </div>
+                      </fieldset>
+                    </div>
+                    <div class="ntn-tabs__panel ntn-sections" id="sec-tab-59" role="tabpanel" aria-labelledby="sec-tab-59-btn">
+                      <fieldset class="ntn-section" aria-describedby="sec-desc-56">
+                        <legend class="ntn-section__head"><span class="ntn-section__title">Two-factor login</span><span class="ntn-badge ntn-badge--success ntn-badge--dot">On</span><span class="ntn-section__meta">8 recovery codes left</span></legend>
+                        <p class="ntn-section__desc" id="sec-desc-56">Sign-ins ask for a code from your authenticator app.</p>
+                        <div class="ntn-section__body">
+                          <div class="ntn-row">
+                            <button type="button" class="ntn-btn ntn-btn--secondary ntn-btn--sm">View recovery codes</button>
+                            <button type="button" class="ntn-btn ntn-btn--subtle ntn-btn--danger ntn-btn--sm">Turn off</button>
+                          </div>
+                        </div>
+                      </fieldset>
+                      <section class="ntn-section" aria-labelledby="sec-title-57">
+                        <header class="ntn-section__head">
+                          <h4 class="ntn-section__title" id="sec-title-57">Recent sign-ins</h4>
+                          <div class="ntn-section__actions"><a class="ntn-btn ntn-btn--subtle ntn-btn--sm" href="#sections">View all</a></div>
+                        </header>
+                        <p class="ntn-section__desc">The last three attempts on your account.</p>
+                        <div class="ntn-section__body">
+                          <div class="ntn-table">
+                            <table>
+                              <thead><tr><th>Date</th><th>IP address</th><th>Browser</th><th>Result</th></tr></thead>
+                              <tbody>
+                                <tr><td class="ntn-table__primary">8 Dec, 09:14</td><td class="ntn-num">203.0.113.24</td><td>Edge on Windows</td><td><span class="ntn-badge ntn-badge--success">Success</span></td></tr>
+                                <tr><td class="ntn-table__primary">7 Dec, 22:41</td><td class="ntn-num">198.51.100.7</td><td>Safari on iPhone</td><td><span class="ntn-badge ntn-badge--danger">Failed</span></td></tr>
+                                <tr><td class="ntn-table__primary">7 Dec, 08:02</td><td class="ntn-num">203.0.113.24</td><td>Edge on Windows</td><td><span class="ntn-badge ntn-badge--success">Success</span></td></tr>
+                              </tbody>
+                            </table>
+                          </div>
+                        </div>
+                      </section>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <span class="sink__label">An inset table can take a frame in the card’s border colour: <code>ntn-table--framed</code> (all four sides, rounded), <code>--framed-x</code> (the sides) or <code>--framed-top</code> (a rule over the head band)</span>
+            <div class="ntn-grid ntn-grid--3">
+              <div class="ntn-card" data-theme="dark" style="color:var(--ntn-text-primary)" data-sink-example="Inset table: --framed">
+                <div class="ntn-card__body ntn-sections">
+                  <section class="ntn-section" aria-labelledby="sec-framed-1">
+                    <header class="ntn-section__head">
+                      <h4 class="ntn-section__title" id="sec-framed-1">Recent sign-ins</h4>
+                      <div class="ntn-section__actions"><a class="ntn-btn ntn-btn--subtle ntn-btn--sm" href="#sections">View all</a></div>
+                    </header>
+                    <p class="ntn-section__desc">ntn-table--framed</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-table ntn-table--framed">
+                        <table>
+                          <thead><tr><th>Date</th><th>IP address</th><th>Result</th></tr></thead>
+                          <tbody>
+                            <tr><td class="ntn-table__primary">8 Dec, 09:14</td><td class="ntn-num">203.0.113.24</td><td><span class="ntn-badge ntn-badge--success">Success</span></td></tr>
+                            <tr><td class="ntn-table__primary">7 Dec, 22:41</td><td class="ntn-num">198.51.100.7</td><td><span class="ntn-badge ntn-badge--danger">Failed</span></td></tr>
+                            <tr><td class="ntn-table__primary">7 Dec, 08:02</td><td class="ntn-num">203.0.113.24</td><td><span class="ntn-badge ntn-badge--success">Success</span></td></tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+              <div class="ntn-card" data-theme="dark" style="color:var(--ntn-text-primary)" data-sink-example="Inset table: --framed-x">
+                <div class="ntn-card__body ntn-sections">
+                  <section class="ntn-section" aria-labelledby="sec-framed-2">
+                    <header class="ntn-section__head">
+                      <h4 class="ntn-section__title" id="sec-framed-2">Recent sign-ins</h4>
+                      <div class="ntn-section__actions"><a class="ntn-btn ntn-btn--subtle ntn-btn--sm" href="#sections">View all</a></div>
+                    </header>
+                    <p class="ntn-section__desc">ntn-table--framed-x</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-table ntn-table--framed-x">
+                        <table>
+                          <thead><tr><th>Date</th><th>IP address</th><th>Result</th></tr></thead>
+                          <tbody>
+                            <tr><td class="ntn-table__primary">8 Dec, 09:14</td><td class="ntn-num">203.0.113.24</td><td><span class="ntn-badge ntn-badge--success">Success</span></td></tr>
+                            <tr><td class="ntn-table__primary">7 Dec, 22:41</td><td class="ntn-num">198.51.100.7</td><td><span class="ntn-badge ntn-badge--danger">Failed</span></td></tr>
+                            <tr><td class="ntn-table__primary">7 Dec, 08:02</td><td class="ntn-num">203.0.113.24</td><td><span class="ntn-badge ntn-badge--success">Success</span></td></tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+              <div class="ntn-card" data-theme="dark" style="color:var(--ntn-text-primary)" data-sink-example="Inset table: --framed-top">
+                <div class="ntn-card__body ntn-sections">
+                  <section class="ntn-section" aria-labelledby="sec-framed-3">
+                    <header class="ntn-section__head">
+                      <h4 class="ntn-section__title" id="sec-framed-3">Recent sign-ins</h4>
+                      <div class="ntn-section__actions"><a class="ntn-btn ntn-btn--subtle ntn-btn--sm" href="#sections">View all</a></div>
+                    </header>
+                    <p class="ntn-section__desc">ntn-table--framed-top</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-table ntn-table--framed-top">
+                        <table>
+                          <thead><tr><th>Date</th><th>IP address</th><th>Result</th></tr></thead>
+                          <tbody>
+                            <tr><td class="ntn-table__primary">8 Dec, 09:14</td><td class="ntn-num">203.0.113.24</td><td><span class="ntn-badge ntn-badge--success">Success</span></td></tr>
+                            <tr><td class="ntn-table__primary">7 Dec, 22:41</td><td class="ntn-num">198.51.100.7</td><td><span class="ntn-badge ntn-badge--danger">Failed</span></td></tr>
+                            <tr><td class="ntn-table__primary">7 Dec, 08:02</td><td class="ntn-num">203.0.113.24</td><td><span class="ntn-badge ntn-badge--success">Success</span></td></tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+            <div class="ntn-grid ntn-grid--3">
+              <div class="ntn-card" data-theme="light" style="color:var(--ntn-text-primary)">
+                <div class="ntn-card__body ntn-sections">
+                  <section class="ntn-section" aria-labelledby="sec-framed-4">
+                    <header class="ntn-section__head">
+                      <h4 class="ntn-section__title" id="sec-framed-4">Recent sign-ins</h4>
+                      <div class="ntn-section__actions"><a class="ntn-btn ntn-btn--subtle ntn-btn--sm" href="#sections">View all</a></div>
+                    </header>
+                    <p class="ntn-section__desc">ntn-table--framed</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-table ntn-table--framed">
+                        <table>
+                          <thead><tr><th>Date</th><th>IP address</th><th>Result</th></tr></thead>
+                          <tbody>
+                            <tr><td class="ntn-table__primary">8 Dec, 09:14</td><td class="ntn-num">203.0.113.24</td><td><span class="ntn-badge ntn-badge--success">Success</span></td></tr>
+                            <tr><td class="ntn-table__primary">7 Dec, 22:41</td><td class="ntn-num">198.51.100.7</td><td><span class="ntn-badge ntn-badge--danger">Failed</span></td></tr>
+                            <tr><td class="ntn-table__primary">7 Dec, 08:02</td><td class="ntn-num">203.0.113.24</td><td><span class="ntn-badge ntn-badge--success">Success</span></td></tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+              <div class="ntn-card" data-theme="light" style="color:var(--ntn-text-primary)">
+                <div class="ntn-card__body ntn-sections">
+                  <section class="ntn-section" aria-labelledby="sec-framed-5">
+                    <header class="ntn-section__head">
+                      <h4 class="ntn-section__title" id="sec-framed-5">Recent sign-ins</h4>
+                      <div class="ntn-section__actions"><a class="ntn-btn ntn-btn--subtle ntn-btn--sm" href="#sections">View all</a></div>
+                    </header>
+                    <p class="ntn-section__desc">ntn-table--framed-x</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-table ntn-table--framed-x">
+                        <table>
+                          <thead><tr><th>Date</th><th>IP address</th><th>Result</th></tr></thead>
+                          <tbody>
+                            <tr><td class="ntn-table__primary">8 Dec, 09:14</td><td class="ntn-num">203.0.113.24</td><td><span class="ntn-badge ntn-badge--success">Success</span></td></tr>
+                            <tr><td class="ntn-table__primary">7 Dec, 22:41</td><td class="ntn-num">198.51.100.7</td><td><span class="ntn-badge ntn-badge--danger">Failed</span></td></tr>
+                            <tr><td class="ntn-table__primary">7 Dec, 08:02</td><td class="ntn-num">203.0.113.24</td><td><span class="ntn-badge ntn-badge--success">Success</span></td></tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+              <div class="ntn-card" data-theme="light" style="color:var(--ntn-text-primary)">
+                <div class="ntn-card__body ntn-sections">
+                  <section class="ntn-section" aria-labelledby="sec-framed-6">
+                    <header class="ntn-section__head">
+                      <h4 class="ntn-section__title" id="sec-framed-6">Recent sign-ins</h4>
+                      <div class="ntn-section__actions"><a class="ntn-btn ntn-btn--subtle ntn-btn--sm" href="#sections">View all</a></div>
+                    </header>
+                    <p class="ntn-section__desc">ntn-table--framed-top</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-table ntn-table--framed-top">
+                        <table>
+                          <thead><tr><th>Date</th><th>IP address</th><th>Result</th></tr></thead>
+                          <tbody>
+                            <tr><td class="ntn-table__primary">8 Dec, 09:14</td><td class="ntn-num">203.0.113.24</td><td><span class="ntn-badge ntn-badge--success">Success</span></td></tr>
+                            <tr><td class="ntn-table__primary">7 Dec, 22:41</td><td class="ntn-num">198.51.100.7</td><td><span class="ntn-badge ntn-badge--danger">Failed</span></td></tr>
+                            <tr><td class="ntn-table__primary">7 Dec, 08:02</td><td class="ntn-num">203.0.113.24</td><td><span class="ntn-badge ntn-badge--success">Success</span></td></tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+            </div>
+            <span class="sink__label"><code>ntn-sections--split</code>: title and description on the left once the wrapper is wider than 600px (a container query, not the viewport); narrower, it stacks</span>
+            <div class="ntn-stack">
+              <form class="ntn-card" data-theme="dark" style="color:var(--ntn-text-primary)" data-sink-example="Split">
+                <header class="ntn-card__head">
+                  <div class="ntn-card__heading">
+                    <h3 class="ntn-card__title">Security</h3>
+                  </div>
+                </header>
+                <div class="ntn-card__body ntn-sections ntn-sections--split">
+                  <fieldset class="ntn-section" aria-describedby="sec-desc-65">
+                    <legend class="ntn-section__head"><span class="ntn-section__title">Password</span></legend>
+                    <p class="ntn-section__desc" id="sec-desc-65">Leave blank to keep the current password.</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-grid ntn-grid--2">
+                        <div class="ntn-field">
+                          <label class="ntn-field__label" for="sec-f-63">New password</label>
+                          <span class="ntn-field__control"><input id="sec-f-63" type="password" value="" placeholder=" " autocomplete="new-password"></span>
+                        </div>
+                        <div class="ntn-field">
+                          <label class="ntn-field__label" for="sec-f-64">Confirm password</label>
+                          <span class="ntn-field__control"><input id="sec-f-64" type="password" value="" placeholder=" " autocomplete="new-password"></span>
+                        </div>
+                      </div>
+                    </div>
+                  </fieldset>
+                  <fieldset class="ntn-section" aria-describedby="sec-desc-66">
+                    <legend class="ntn-section__head"><span class="ntn-section__title">Two-factor login</span><span class="ntn-badge ntn-badge--dot">Off</span></legend>
+                    <p class="ntn-section__desc" id="sec-desc-66">Add a second step to sign-in: a code from an authenticator app on your phone.</p>
+                    <div class="ntn-section__body">
+                      <div><button type="button" class="ntn-btn ntn-btn--primary ntn-btn--sm"><i class="fa-light fa-shield-check"></i>Set up an authenticator app</button></div>
+                    </div>
+                  </fieldset>
+                  <fieldset class="ntn-section ntn-section--danger" aria-describedby="sec-desc-68">
+                    <legend class="ntn-section__head"><span class="ntn-section__title">Danger zone</span></legend>
+                    <p class="ntn-section__desc" id="sec-desc-68">Deleting your account removes your profile and signs you out everywhere. This can’t be undone.</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-row" style="align-items:flex-end">
+                        <div style="flex:1 1 220px">
+                          <div class="ntn-field">
+                            <label class="ntn-field__label" for="sec-f-67">Confirm with your password</label>
+                            <span class="ntn-field__control"><input id="sec-f-67" type="password" value="" placeholder=" " autocomplete="current-password"></span>
+                          </div>
+                        </div>
+                        <button type="button" class="ntn-btn ntn-btn--primary ntn-btn--danger">Delete account</button>
+                      </div>
+                    </div>
+                  </fieldset>
+                </div>
+                <footer class="ntn-card__foot ntn-row ntn-row--end"><button type="button" class="ntn-btn ntn-btn--primary ntn-btn--sm">Save changes</button></footer>
+              </form>
+              <form class="ntn-card" data-theme="light" style="color:var(--ntn-text-primary)">
+                <header class="ntn-card__head">
+                  <div class="ntn-card__heading">
+                    <h3 class="ntn-card__title">Security</h3>
+                  </div>
+                </header>
+                <div class="ntn-card__body ntn-sections ntn-sections--split">
+                  <fieldset class="ntn-section" aria-describedby="sec-desc-71">
+                    <legend class="ntn-section__head"><span class="ntn-section__title">Password</span></legend>
+                    <p class="ntn-section__desc" id="sec-desc-71">Leave blank to keep the current password.</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-grid ntn-grid--2">
+                        <div class="ntn-field">
+                          <label class="ntn-field__label" for="sec-f-69">New password</label>
+                          <span class="ntn-field__control"><input id="sec-f-69" type="password" value="" placeholder=" " autocomplete="new-password"></span>
+                        </div>
+                        <div class="ntn-field">
+                          <label class="ntn-field__label" for="sec-f-70">Confirm password</label>
+                          <span class="ntn-field__control"><input id="sec-f-70" type="password" value="" placeholder=" " autocomplete="new-password"></span>
+                        </div>
+                      </div>
+                    </div>
+                  </fieldset>
+                  <fieldset class="ntn-section" aria-describedby="sec-desc-72">
+                    <legend class="ntn-section__head"><span class="ntn-section__title">Two-factor login</span><span class="ntn-badge ntn-badge--success ntn-badge--dot">On</span><span class="ntn-section__meta">8 recovery codes left</span></legend>
+                    <p class="ntn-section__desc" id="sec-desc-72">Sign-ins ask for a code from your authenticator app.</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-row">
+                        <button type="button" class="ntn-btn ntn-btn--secondary ntn-btn--sm">View recovery codes</button>
+                        <button type="button" class="ntn-btn ntn-btn--subtle ntn-btn--danger ntn-btn--sm">Turn off</button>
+                      </div>
+                    </div>
+                  </fieldset>
+                  <fieldset class="ntn-section ntn-section--danger" aria-describedby="sec-desc-74">
+                    <legend class="ntn-section__head"><span class="ntn-section__title">Danger zone</span></legend>
+                    <p class="ntn-section__desc" id="sec-desc-74">Deleting your account removes your profile and signs you out everywhere. This can’t be undone.</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-row" style="align-items:flex-end">
+                        <div style="flex:1 1 220px">
+                          <div class="ntn-field">
+                            <label class="ntn-field__label" for="sec-f-73">Confirm with your password</label>
+                            <span class="ntn-field__control"><input id="sec-f-73" type="password" value="" placeholder=" " autocomplete="current-password"></span>
+                          </div>
+                        </div>
+                        <button type="button" class="ntn-btn ntn-btn--primary ntn-btn--danger">Delete account</button>
+                      </div>
+                    </div>
+                  </fieldset>
+                </div>
+                <footer class="ntn-card__foot ntn-row ntn-row--end"><button type="button" class="ntn-btn ntn-btn--primary ntn-btn--sm">Save changes</button></footer>
+              </form>
+            </div>
+            <span class="sink__label">States: a field error, an inline alert, and <code>data-density="compact"</code></span>
+            <div class="ntn-grid ntn-grid--2">
+              <form class="ntn-card" data-theme="dark" style="color:var(--ntn-text-primary)" data-sink-example="Validation error">
+                <header class="ntn-card__head">
+                  <div class="ntn-card__heading">
+                    <h3 class="ntn-card__title">Security</h3>
+                  </div>
+                </header>
+                <div class="ntn-card__body ntn-sections">
+                  <fieldset class="ntn-section" aria-describedby="sec-desc-77">
+                    <legend class="ntn-section__head"><span class="ntn-section__title">Password</span></legend>
+                    <p class="ntn-section__desc" id="sec-desc-77">Leave blank to keep the current password.</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-grid ntn-grid--2">
+                        <div class="ntn-field">
+                          <label class="ntn-field__label" for="sec-f-75">New password</label>
+                          <span class="ntn-field__control"><input id="sec-f-75" type="password" value="hunter2" placeholder=" " autocomplete="new-password"></span>
+                        </div>
+                        <div class="ntn-field">
+                          <label class="ntn-field__label" for="sec-f-76">Confirm password</label>
+                          <span class="ntn-field__control"><input id="sec-f-76" type="password" value="hunter3" placeholder=" " autocomplete="new-password" aria-invalid="true" aria-describedby="sec-f-76-error"></span>
+                          <span class="ntn-field__error" id="sec-f-76-error">The passwords don’t match.</span>
+                        </div>
+                      </div>
+                    </div>
+                  </fieldset>
+                  <fieldset class="ntn-section" aria-describedby="sec-desc-78">
+                    <legend class="ntn-section__head"><span class="ntn-section__title">Two-factor login</span><span class="ntn-badge ntn-badge--dot">Off</span></legend>
+                    <p class="ntn-section__desc" id="sec-desc-78">Add a second step to sign-in: a code from an authenticator app on your phone.</p>
+                    <div class="ntn-section__body">
+                      <div><button type="button" class="ntn-btn ntn-btn--primary ntn-btn--sm"><i class="fa-light fa-shield-check"></i>Set up an authenticator app</button></div>
+                    </div>
+                  </fieldset>
+                </div>
+                <footer class="ntn-card__foot ntn-row ntn-row--end"><button type="button" class="ntn-btn ntn-btn--primary ntn-btn--sm">Save changes</button></footer>
+              </form>
+              <form class="ntn-card" data-theme="light" style="color:var(--ntn-text-primary)">
+                <header class="ntn-card__head">
+                  <div class="ntn-card__heading">
+                    <h3 class="ntn-card__title">Security</h3>
+                  </div>
+                </header>
+                <div class="ntn-card__body ntn-sections">
+                  <fieldset class="ntn-section" aria-describedby="sec-desc-81">
+                    <legend class="ntn-section__head"><span class="ntn-section__title">Password</span></legend>
+                    <p class="ntn-section__desc" id="sec-desc-81">Leave blank to keep the current password.</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-grid ntn-grid--2">
+                        <div class="ntn-field">
+                          <label class="ntn-field__label" for="sec-f-79">New password</label>
+                          <span class="ntn-field__control"><input id="sec-f-79" type="password" value="hunter2" placeholder=" " autocomplete="new-password"></span>
+                        </div>
+                        <div class="ntn-field">
+                          <label class="ntn-field__label" for="sec-f-80">Confirm password</label>
+                          <span class="ntn-field__control"><input id="sec-f-80" type="password" value="hunter3" placeholder=" " autocomplete="new-password" aria-invalid="true" aria-describedby="sec-f-80-error"></span>
+                          <span class="ntn-field__error" id="sec-f-80-error">The passwords don’t match.</span>
+                        </div>
+                      </div>
+                    </div>
+                  </fieldset>
+                  <fieldset class="ntn-section" aria-describedby="sec-desc-82">
+                    <legend class="ntn-section__head"><span class="ntn-section__title">Two-factor login</span><span class="ntn-badge ntn-badge--dot">Off</span></legend>
+                    <p class="ntn-section__desc" id="sec-desc-82">Add a second step to sign-in: a code from an authenticator app on your phone.</p>
+                    <div class="ntn-section__body">
+                      <div><button type="button" class="ntn-btn ntn-btn--primary ntn-btn--sm"><i class="fa-light fa-shield-check"></i>Set up an authenticator app</button></div>
+                    </div>
+                  </fieldset>
+                </div>
+                <footer class="ntn-card__foot ntn-row ntn-row--end"><button type="button" class="ntn-btn ntn-btn--primary ntn-btn--sm">Save changes</button></footer>
+              </form>
+            </div>
+            <div class="ntn-grid ntn-grid--2">
+              <form class="ntn-card" data-theme="dark" style="color:var(--ntn-text-primary)" data-sink-example="Inline alert">
+                <header class="ntn-card__head">
+                  <div class="ntn-card__heading">
+                    <h3 class="ntn-card__title">Security</h3>
+                  </div>
+                </header>
+                <div class="ntn-card__body ntn-sections">
+                  <fieldset class="ntn-section" aria-describedby="sec-desc-83">
+                    <legend class="ntn-section__head"><span class="ntn-section__title">Two-factor login</span><span class="ntn-badge ntn-badge--warning ntn-badge--dot">Required</span></legend>
+                    <p class="ntn-section__desc" id="sec-desc-83">Add a second step to sign-in: a code from an authenticator app on your phone.</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-stack">
+                        <div class="ntn-alert ntn-alert--warning" role="status">
+                          <i class="fa-light fa-triangle-exclamation"></i>
+                          <div class="ntn-alert__body"><div class="ntn-alert__text">Your account must use two-factor login.</div></div>
+                        </div>
+                        <div><button type="button" class="ntn-btn ntn-btn--primary ntn-btn--sm"><i class="fa-light fa-shield-check"></i>Set up an authenticator app</button></div>
+                      </div>
+                    </div>
+                  </fieldset>
+                  <fieldset class="ntn-section ntn-section--danger" aria-describedby="sec-desc-85">
+                    <legend class="ntn-section__head"><span class="ntn-section__title">Danger zone</span></legend>
+                    <p class="ntn-section__desc" id="sec-desc-85">Deleting your account removes your profile and signs you out everywhere. This can’t be undone.</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-row" style="align-items:flex-end">
+                        <div style="flex:1 1 220px">
+                          <div class="ntn-field">
+                            <label class="ntn-field__label" for="sec-f-84">Confirm with your password</label>
+                            <span class="ntn-field__control"><input id="sec-f-84" type="password" value="" placeholder=" " autocomplete="current-password"></span>
+                          </div>
+                        </div>
+                        <button type="button" class="ntn-btn ntn-btn--primary ntn-btn--danger">Delete account</button>
+                      </div>
+                    </div>
+                  </fieldset>
+                </div>
+                <footer class="ntn-card__foot ntn-row ntn-row--end"><button type="button" class="ntn-btn ntn-btn--primary ntn-btn--sm">Save changes</button></footer>
+              </form>
+              <form class="ntn-card" data-theme="light" style="color:var(--ntn-text-primary)">
+                <header class="ntn-card__head">
+                  <div class="ntn-card__heading">
+                    <h3 class="ntn-card__title">Security</h3>
+                  </div>
+                </header>
+                <div class="ntn-card__body ntn-sections">
+                  <fieldset class="ntn-section" aria-describedby="sec-desc-86">
+                    <legend class="ntn-section__head"><span class="ntn-section__title">Two-factor login</span><span class="ntn-badge ntn-badge--warning ntn-badge--dot">Required</span></legend>
+                    <p class="ntn-section__desc" id="sec-desc-86">Add a second step to sign-in: a code from an authenticator app on your phone.</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-stack">
+                        <div class="ntn-alert ntn-alert--warning" role="status">
+                          <i class="fa-light fa-triangle-exclamation"></i>
+                          <div class="ntn-alert__body"><div class="ntn-alert__text">Your account must use two-factor login.</div></div>
+                        </div>
+                        <div><button type="button" class="ntn-btn ntn-btn--primary ntn-btn--sm"><i class="fa-light fa-shield-check"></i>Set up an authenticator app</button></div>
+                      </div>
+                    </div>
+                  </fieldset>
+                  <fieldset class="ntn-section ntn-section--danger" aria-describedby="sec-desc-88">
+                    <legend class="ntn-section__head"><span class="ntn-section__title">Danger zone</span></legend>
+                    <p class="ntn-section__desc" id="sec-desc-88">Deleting your account removes your profile and signs you out everywhere. This can’t be undone.</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-row" style="align-items:flex-end">
+                        <div style="flex:1 1 220px">
+                          <div class="ntn-field">
+                            <label class="ntn-field__label" for="sec-f-87">Confirm with your password</label>
+                            <span class="ntn-field__control"><input id="sec-f-87" type="password" value="" placeholder=" " autocomplete="current-password"></span>
+                          </div>
+                        </div>
+                        <button type="button" class="ntn-btn ntn-btn--primary ntn-btn--danger">Delete account</button>
+                      </div>
+                    </div>
+                  </fieldset>
+                </div>
+                <footer class="ntn-card__foot ntn-row ntn-row--end"><button type="button" class="ntn-btn ntn-btn--primary ntn-btn--sm">Save changes</button></footer>
+              </form>
+            </div>
+            <div class="ntn-grid ntn-grid--2">
+              <form class="ntn-card" data-density="compact" data-theme="dark" style="color:var(--ntn-text-primary)" data-sink-example="Compact density">
+                <header class="ntn-card__head">
+                  <div class="ntn-card__heading">
+                    <h3 class="ntn-card__title">Security</h3>
+                    <p class="ntn-card__sub">data-density="compact"</p>
+                  </div>
+                </header>
+                <div class="ntn-card__body ntn-sections">
+                  <fieldset class="ntn-section" aria-describedby="sec-desc-91">
+                    <legend class="ntn-section__head"><span class="ntn-section__title">Password</span></legend>
+                    <p class="ntn-section__desc" id="sec-desc-91">Leave blank to keep the current password.</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-grid ntn-grid--2">
+                        <div class="ntn-field">
+                          <label class="ntn-field__label" for="sec-f-89">New password</label>
+                          <span class="ntn-field__control"><input id="sec-f-89" type="password" value="" placeholder=" " autocomplete="new-password"></span>
+                        </div>
+                        <div class="ntn-field">
+                          <label class="ntn-field__label" for="sec-f-90">Confirm password</label>
+                          <span class="ntn-field__control"><input id="sec-f-90" type="password" value="" placeholder=" " autocomplete="new-password"></span>
+                        </div>
+                      </div>
+                    </div>
+                  </fieldset>
+                  <fieldset class="ntn-section" aria-describedby="sec-desc-92">
+                    <legend class="ntn-section__head"><span class="ntn-section__title">Two-factor login</span><span class="ntn-badge ntn-badge--success ntn-badge--dot">On</span><span class="ntn-section__meta">8 recovery codes left</span></legend>
+                    <p class="ntn-section__desc" id="sec-desc-92">Sign-ins ask for a code from your authenticator app.</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-row">
+                        <button type="button" class="ntn-btn ntn-btn--secondary ntn-btn--sm">View recovery codes</button>
+                        <button type="button" class="ntn-btn ntn-btn--subtle ntn-btn--danger ntn-btn--sm">Turn off</button>
+                      </div>
+                    </div>
+                  </fieldset>
+                  <fieldset class="ntn-section ntn-section--danger" aria-describedby="sec-desc-94">
+                    <legend class="ntn-section__head"><span class="ntn-section__title">Danger zone</span></legend>
+                    <p class="ntn-section__desc" id="sec-desc-94">Deleting your account removes your profile and signs you out everywhere. This can’t be undone.</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-row" style="align-items:flex-end">
+                        <div style="flex:1 1 220px">
+                          <div class="ntn-field">
+                            <label class="ntn-field__label" for="sec-f-93">Confirm with your password</label>
+                            <span class="ntn-field__control"><input id="sec-f-93" type="password" value="" placeholder=" " autocomplete="current-password"></span>
+                          </div>
+                        </div>
+                        <button type="button" class="ntn-btn ntn-btn--primary ntn-btn--danger">Delete account</button>
+                      </div>
+                    </div>
+                  </fieldset>
+                </div>
+                <footer class="ntn-card__foot ntn-row ntn-row--end"><button type="button" class="ntn-btn ntn-btn--primary ntn-btn--sm">Save changes</button></footer>
+              </form>
+              <form class="ntn-card" data-density="compact" data-theme="light" style="color:var(--ntn-text-primary)">
+                <header class="ntn-card__head">
+                  <div class="ntn-card__heading">
+                    <h3 class="ntn-card__title">Security</h3>
+                    <p class="ntn-card__sub">data-density="compact"</p>
+                  </div>
+                </header>
+                <div class="ntn-card__body ntn-sections">
+                  <fieldset class="ntn-section" aria-describedby="sec-desc-97">
+                    <legend class="ntn-section__head"><span class="ntn-section__title">Password</span></legend>
+                    <p class="ntn-section__desc" id="sec-desc-97">Leave blank to keep the current password.</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-grid ntn-grid--2">
+                        <div class="ntn-field">
+                          <label class="ntn-field__label" for="sec-f-95">New password</label>
+                          <span class="ntn-field__control"><input id="sec-f-95" type="password" value="" placeholder=" " autocomplete="new-password"></span>
+                        </div>
+                        <div class="ntn-field">
+                          <label class="ntn-field__label" for="sec-f-96">Confirm password</label>
+                          <span class="ntn-field__control"><input id="sec-f-96" type="password" value="" placeholder=" " autocomplete="new-password"></span>
+                        </div>
+                      </div>
+                    </div>
+                  </fieldset>
+                  <fieldset class="ntn-section" aria-describedby="sec-desc-98">
+                    <legend class="ntn-section__head"><span class="ntn-section__title">Two-factor login</span><span class="ntn-badge ntn-badge--success ntn-badge--dot">On</span><span class="ntn-section__meta">8 recovery codes left</span></legend>
+                    <p class="ntn-section__desc" id="sec-desc-98">Sign-ins ask for a code from your authenticator app.</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-row">
+                        <button type="button" class="ntn-btn ntn-btn--secondary ntn-btn--sm">View recovery codes</button>
+                        <button type="button" class="ntn-btn ntn-btn--subtle ntn-btn--danger ntn-btn--sm">Turn off</button>
+                      </div>
+                    </div>
+                  </fieldset>
+                  <fieldset class="ntn-section ntn-section--danger" aria-describedby="sec-desc-100">
+                    <legend class="ntn-section__head"><span class="ntn-section__title">Danger zone</span></legend>
+                    <p class="ntn-section__desc" id="sec-desc-100">Deleting your account removes your profile and signs you out everywhere. This can’t be undone.</p>
+                    <div class="ntn-section__body">
+                      <div class="ntn-row" style="align-items:flex-end">
+                        <div style="flex:1 1 220px">
+                          <div class="ntn-field">
+                            <label class="ntn-field__label" for="sec-f-99">Confirm with your password</label>
+                            <span class="ntn-field__control"><input id="sec-f-99" type="password" value="" placeholder=" " autocomplete="current-password"></span>
+                          </div>
+                        </div>
+                        <button type="button" class="ntn-btn ntn-btn--primary ntn-btn--danger">Delete account</button>
+                      </div>
+                    </div>
+                  </fieldset>
+                </div>
+                <footer class="ntn-card__foot ntn-row ntn-row--end"><button type="button" class="ntn-btn ntn-btn--primary ntn-btn--sm">Save changes</button></footer>
+              </form>
+            </div>
           </div>
         </section>
 

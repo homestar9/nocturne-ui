@@ -1,4 +1,4 @@
-/*! Nocturne nocturne.nofonts.css v1.20.0 — dark-first SaaS design system.
+/*! Nocturne nocturne.nofonts.css v1.21.0 — dark-first SaaS design system.
  *  Compiled from src/*.scss. Edit files in src/, never in dist/. */
 
 /* Nocturne — full stylesheet: tokens + reset + components. */
@@ -552,7 +552,7 @@
    borders included; tiny sits on the 24px target minimum. Compact moves each size one step down.
 
    What changes: control heights, the vertical padding of rows, items and callouts, the surface
-   gutter, and the field and layout gaps. What never does: type, radii, borders, icons, widths. */
+   gutter, and the field, layout and section gaps. What never does: type, radii, borders, icons, widths. */
 :root, [data-density=comfortable] {
   --ntn-control-xs: 24px;
   --ntn-control-sm: 31px;
@@ -568,6 +568,7 @@
   --ntn-box-pad-y: 14px; /* alert, toast, accordion summary, modal foot */
   --ntn-field-gap: 6px; /* a form control's label to its control */
   --ntn-layout-gap: 14px; /* page and grid gaps; the page's own padding is 10px more */
+  --ntn-section-gap: 24px; /* above and below the rule between two sections in a card */
   --ntn-topbar-h: 56px;
 }
 
@@ -584,6 +585,7 @@
   --ntn-box-pad-y: 10px;
   --ntn-field-gap: 4px;
   --ntn-layout-gap: 10px;
+  --ntn-section-gap: 16px;
   --ntn-topbar-h: 48px;
 }
 
@@ -4848,6 +4850,140 @@ i:is([class*=fa-], [data-icon], :empty) {
   background: var(--ntn-border-default);
 }
 
+/* ── Sections — flat sub-sections inside a card, modal or tab panel ───────── */
+/* One surface, several concerns: each section is a heading row, a short description and its
+   content, with no box of its own. A hairline between sections runs edge to edge, like the card's
+   head and foot rules, so the card stays the only frame. The first section has no rule above it
+   and the last leaves no gap below, so the card body's own padding is the only space at either end.
+
+   A section that groups form controls is a <fieldset> whose <legend> is the heading row; one that
+   shows read-only content (a table) is a <section> with a real heading. A rendered legend never
+   joins flex or grid layout, so the legend floats: that makes it an ordinary child (the float
+   itself is ignored by the grid). Badges may sit in a legend, where their text joins the group's
+   name ("Two-factor login, Off"); buttons never do, so a fieldset's actions go in its body.
+
+   Rules and bled tables reach the card edge by --ntn-gutter, so put sections straight in a card
+   body, a modal body or a flush card's tab panel. */
+.ntn-sections {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.ntn-card--flush .ntn-sections {
+  padding: var(--ntn-gutter);
+}
+
+.ntn-section {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+.ntn-section + .ntn-section {
+  margin-top: var(--ntn-section-gap);
+  padding-top: var(--ntn-section-gap);
+}
+.ntn-section + .ntn-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  border-top: var(--ntn-hairline) solid var(--ntn-border-subtle);
+}
+.ntn-section__head {
+  float: left;
+  width: 100%;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ntn-space-1) var(--ntn-space-2);
+  min-height: var(--ntn-control-xs);
+}
+.ntn-section__title {
+  margin: 0;
+  font-size: var(--ntn-font-size-md);
+  font-weight: var(--ntn-weight-semibold);
+  letter-spacing: var(--ntn-tracking-heading);
+  color: var(--ntn-text-primary);
+}
+.ntn-section__meta {
+  font-size: var(--ntn-font-size-xs);
+  color: var(--ntn-text-muted);
+}
+.ntn-section__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--ntn-space-2);
+  margin-left: auto;
+  margin-block: calc(-1 * var(--ntn-space-1));
+}
+.ntn-section__desc {
+  margin: 2px 0 0;
+  max-width: 60ch;
+  font-size: var(--ntn-font-size-sm);
+  line-height: var(--ntn-leading-normal);
+  color: var(--ntn-text-muted);
+}
+.ntn-section__body {
+  margin-top: var(--ntn-space-4);
+  min-width: 0;
+}
+.ntn-section__body--bleed {
+  margin-inline: calc(-1 * var(--ntn-gutter));
+}
+.ntn-section__body--bleed .ntn-table th:first-child, .ntn-section__body--bleed .ntn-table td:first-child {
+  padding-left: var(--ntn-gutter);
+}
+.ntn-section__body--bleed .ntn-table th:last-child, .ntn-section__body--bleed .ntn-table td:last-child {
+  padding-right: var(--ntn-gutter);
+}
+.ntn-section:last-child > .ntn-section__body--bleed:last-child {
+  margin-bottom: calc(-1 * var(--ntn-gutter));
+}
+.ntn-section:last-child > .ntn-section__body--bleed:last-child .ntn-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.ntn-section--danger .ntn-section__title {
+  color: var(--ntn-danger-400);
+}
+
+.ntn-section + .ntn-section--danger::before {
+  border-top-color: var(--ntn-danger-line);
+}
+
+/* In a card or modal, the rule between sections spans the whole surface. */
+:is(.ntn-card, .ntn-modal) .ntn-section + .ntn-section::before {
+  inset-inline: calc(-1 * var(--ntn-gutter));
+}
+
+/* Split: title and description in a narrow left column, the content on the right. The wrapper's
+   own width decides, so a split card in a narrow column stacks too. A container is a stacking
+   context and the containing block of absolute children, but every popup in Nocturne (menus,
+   selects, combos, the date panel) opens in the top layer, so nothing inside is trapped. */
+.ntn-sections--split {
+  container: ntn-sections/inline-size;
+}
+
+@container ntn-sections (width > 600px) {
+  .ntn-sections--split > .ntn-section {
+    grid-template-columns: minmax(12rem, 1fr) minmax(0, 2fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--ntn-space-8);
+  }
+  .ntn-sections--split > .ntn-section > * {
+    grid-column: 1;
+  }
+  .ntn-sections--split > .ntn-section > .ntn-section__body {
+    grid-column: 2;
+    grid-row: 1/span 3;
+    margin-top: 0;
+  }
+}
 /* ── Glass and ambient ───────────────────────────────────────────────────────
    Nocturne surfaces are opaque. These two opt-in classes are the exception, for a page that
    sits over artwork or a gradient.
@@ -5413,6 +5549,19 @@ i:is([class*=fa-], [data-icon], :empty) {
 }
 .ntn-table--striped tbody tr:last-child td {
   border-bottom: 1px solid var(--ntn-border-subtle);
+}
+.ntn-table--framed {
+  border: var(--ntn-hairline) solid var(--ntn-card-border);
+  border-radius: var(--ntn-radius-lg);
+}
+.ntn-table--framed tbody tr:last-child td {
+  border-bottom: 0;
+}
+.ntn-table--framed-x {
+  border-inline: var(--ntn-hairline) solid var(--ntn-card-border);
+}
+.ntn-table--framed-top {
+  border-top: var(--ntn-hairline) solid var(--ntn-card-border);
 }
 
 .ntn-table + .ntn-card__foot {
