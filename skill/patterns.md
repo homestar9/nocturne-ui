@@ -107,6 +107,10 @@ A complete, working page of this pattern ships with the package: `examples/setti
 Each card is its own `<form>`, a combo with `data-ntn-name` posts with it, and Discard is a
 plain `type="reset"`.
 
+When one card holds several related concerns that share its save (password, two-factor login,
+account removal), split it into sections (`ntn-section`, see components.md). Don't nest cards.
+In a card whose tabs head it, make each `role="tabpanel"` an `ntn-sections` wrapper.
+
 ```html
 <main class="ntn-page">
   <div class="ntn-page__head">…</div>

@@ -347,6 +347,7 @@ try {
     '.ntn-card__head': 'gutter', '.ntn-card__body': 'gutter', '.ntn-card__foot': 'gutter', '.ntn-stat': 'gutter',
     '.ntn-modal__head': 'gutter', '.ntn-modal__body': 'gutter', '.ntn-modal__foot': 'gutter', '.ntn-popover': 'gutter',
     '.ntn-toolbar': 'gutter', '.ntn-filters': 'gutter',
+    '.ntn-card--flush .ntn-sections': 'gutter', '.ntn-section + .ntn-section': 'section-gap',
     '.ntn-card--flush .ntn-table th:first-child, .ntn-card--flush .ntn-table td:first-child': 'gutter',
     '.ntn-card--flush .ntn-table th:last-child, .ntn-card--flush .ntn-table td:last-child': 'gutter',
     '.ntn-alert': 'box-pad-y', '.ntn-toast': 'box-pad-y', '.ntn-accordion__item > summary': 'box-pad-y',
