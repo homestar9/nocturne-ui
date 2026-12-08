@@ -6,6 +6,8 @@ renamed or removed class names and tokens.
 
 ## [Unreleased]
 
+## 1.21.0 — 2026-12-08
+
 ### Added
 - **Sections inside a card: `ntn-section`.** Several concerns in one card, modal or tab panel,
   each a heading row, a short description and its content, without a nested card. A hairline
