@@ -20,6 +20,13 @@ renamed or removed class names and tokens.
     than 600px, using a container query.
   - New density token `--ntn-section-gap` (24px, or 16px compact).
   (NTN-61)
+- **Framed tables.** A table set inside padded content can take a frame in the card's border
+  colour.
+  - `ntn-table--framed` draws all four sides with rounded corners, and the last row's rule gives
+    way to the frame.
+  - `--framed-x` draws only the sides.
+  - `--framed-top` draws a rule over the head band.
+  (NTN-62)
 
 ## 1.20.0 — 2026-12-04
 

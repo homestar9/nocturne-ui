@@ -55,6 +55,19 @@
     td { border-bottom: 1px solid var(--ntn-table-row-rule); }
     tr:last-child td { border-bottom: 1px solid var(--ntn-border-subtle); }
   }
+  // Framed: a table set inside padded content (a section body without --bleed, a padded card or
+  // modal body) closed by the card's own frame colour. --framed draws all four sides and rounds
+  // the corners (the wrapper already clips, so the head band rounds with it), and the last row
+  // drops its rule for the frame's. --framed-x draws only the sides: the head band and the last
+  // row's rule close it. --framed-top is a rule over the head band. A flush or bled table needs
+  // none: the card is its frame.
+  &--framed {
+    border: var(--ntn-hairline) solid var(--ntn-card-border); border-radius: var(--ntn-radius-lg);
+
+    tbody tr:last-child td { border-bottom: 0; }
+  }
+  &--framed-x { border-inline: var(--ntn-hairline) solid var(--ntn-card-border); }
+  &--framed-top { border-top: var(--ntn-hairline) solid var(--ntn-card-border); }
 }
 .ntn-table + .ntn-card__foot { border-top-color: var(--ntn-table-rule); }
 .ntn-table--bevel + .ntn-card__foot { border-top-color: var(--ntn-table-head-rule); }

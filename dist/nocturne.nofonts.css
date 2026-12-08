@@ -5550,6 +5550,19 @@ i:is([class*=fa-], [data-icon], :empty) {
 .ntn-table--striped tbody tr:last-child td {
   border-bottom: 1px solid var(--ntn-border-subtle);
 }
+.ntn-table--framed {
+  border: var(--ntn-hairline) solid var(--ntn-card-border);
+  border-radius: var(--ntn-radius-lg);
+}
+.ntn-table--framed tbody tr:last-child td {
+  border-bottom: 0;
+}
+.ntn-table--framed-x {
+  border-inline: var(--ntn-hairline) solid var(--ntn-card-border);
+}
+.ntn-table--framed-top {
+  border-top: var(--ntn-hairline) solid var(--ntn-card-border);
+}
 
 .ntn-table + .ntn-card__foot {
   border-top-color: var(--ntn-table-rule);

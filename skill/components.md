@@ -522,7 +522,8 @@ Heading row:
 `__body--bleed` makes a table bleed to the card's edges. Its band and rules span the card, and
 its outer cells line up with the section's text. In the last section it sits on the card's
 bottom edge: use a `--flush` card, or a foot, whose rule replaces the last row's. Without the
-modifier the table stays inside the content box.
+modifier the table stays inside the content box. Close an inset table with `ntn-table--framed`
+(or `--framed-x` / `--framed-top`; see Table).
 
 `--danger` turns the title and the rule above it to the danger tone. Pair it with
 `ntn-btn--primary ntn-btn--danger`. There is no red box.
@@ -987,7 +988,12 @@ the `?` means nothing to a screen reader:
 A wrapper block; `table`, `th`, `td` are styled by tag. Cell classes: `__num` (right-aligned
 mono), `__primary` (emphasised first column), `__actions` (right-aligned button cell),
 `__empty` (empty-state cell). Modifiers: `--bevel`, `--striped`; they combine
-(`ntn-table ntn-table--bevel ntn-table--striped`). For a denser table, put
+(`ntn-table ntn-table--bevel ntn-table--striped`). A table set inside padded content (a section
+without `__body--bleed`, a padded card or modal body) can take a frame in the card's border
+colour (`--ntn-card-border`). `--framed` draws all four sides with rounded corners, and the
+last row drops its rule. `--framed-x` draws only the sides, so the head band and the last row's
+rule close it. `--framed-top` draws a rule over the head band. Prefer `--framed`. A flush or
+bled table needs no frame, because the card is its frame. For a denser table, put
 `data-density="compact"` on the `.ntn-table` (see Density).
 The header row is a filled band (`--ntn-table-head-fill`, a wash darker than the surface: 10% black
 in light mode, 20% in dark) with a stronger rule under it (`--ntn-table-rule`, `#9494949c` in light mode), so it separates
