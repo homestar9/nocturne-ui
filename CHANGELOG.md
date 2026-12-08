@@ -6,6 +6,21 @@ renamed or removed class names and tokens.
 
 ## [Unreleased]
 
+### Added
+- **Sections inside a card: `ntn-section`.** Several concerns in one card, modal or tab panel,
+  each a heading row, a short description and its content, without a nested card. A hairline
+  between sections runs edge to edge. There is no rule above the first section and no gap after
+  the last. A section is a `<fieldset>` with a `<legend>` for form controls, or a `<section>`
+  with a heading for read-only content.
+  - Parts: `__head`, `__title`, `__meta`, `__actions` (a trailing slot), `__desc` and `__body`.
+  - `__body--bleed` runs a table to the card's edges.
+  - `--danger` tints the title and its rule.
+  - The `ntn-sections` wrapper pads itself in a flush card, so it can be the tab panel.
+    `ntn-sections--split` puts title and description in a left column once the wrapper is wider
+    than 600px, using a container query.
+  - New density token `--ntn-section-gap` (24px, or 16px compact).
+  (NTN-61)
+
 ## 1.20.0 — 2026-12-04
 
 ### Fixed

@@ -554,7 +554,7 @@
    borders included; tiny sits on the 24px target minimum. Compact moves each size one step down.
 
    What changes: control heights, the vertical padding of rows, items and callouts, the surface
-   gutter, and the field and layout gaps. What never does: type, radii, borders, icons, widths. */
+   gutter, and the field, layout and section gaps. What never does: type, radii, borders, icons, widths. */
 :root, [data-density=comfortable] {
   --ntn-control-xs: 24px;
   --ntn-control-sm: 31px;
@@ -570,6 +570,7 @@
   --ntn-box-pad-y: 14px; /* alert, toast, accordion summary, modal foot */
   --ntn-field-gap: 6px; /* a form control's label to its control */
   --ntn-layout-gap: 14px; /* page and grid gaps; the page's own padding is 10px more */
+  --ntn-section-gap: 24px; /* above and below the rule between two sections in a card */
   --ntn-topbar-h: 56px;
 }
 
@@ -586,6 +587,7 @@
   --ntn-box-pad-y: 10px;
   --ntn-field-gap: 4px;
   --ntn-layout-gap: 10px;
+  --ntn-section-gap: 16px;
   --ntn-topbar-h: 48px;
 }
 

@@ -1,0 +1,97 @@
+/* ── Sections — flat sub-sections inside a card, modal or tab panel ───────── */
+@use "../abstracts" as *;
+
+/* One surface, several concerns: each section is a heading row, a short description and its
+   content, with no box of its own. A hairline between sections runs edge to edge, like the card's
+   head and foot rules, so the card stays the only frame. The first section has no rule above it
+   and the last leaves no gap below, so the card body's own padding is the only space at either end.
+
+   A section that groups form controls is a <fieldset> whose <legend> is the heading row; one that
+   shows read-only content (a table) is a <section> with a real heading. A rendered legend never
+   joins flex or grid layout, so the legend floats: that makes it an ordinary child (the float
+   itself is ignored by the grid). Badges may sit in a legend, where their text joins the group's
+   name ("Two-factor login, Off"); buttons never do, so a fieldset's actions go in its body.
+
+   Rules and bled tables reach the card edge by --ntn-gutter, so put sections straight in a card
+   body, a modal body or a flush card's tab panel. */
+.ntn-sections {
+  display: flex; flex-direction: column; min-width: 0;
+
+  // In a flush card (a tab strip above) the wrapper, often the tab panel itself, brings the gutter.
+  .ntn-card--flush & { padding: var(--ntn-gutter); }
+}
+
+.ntn-section {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start;
+  margin: 0; padding: 0; border: 0; min-inline-size: 0;
+
+  & + & {
+    margin-top: var(--ntn-section-gap); padding-top: var(--ntn-section-gap);
+
+    &::before {
+      content: ""; position: absolute; top: 0; inset-inline: 0;
+      border-top: var(--ntn-hairline) solid var(--ntn-border-subtle);
+    }
+  }
+
+  &__head {
+    float: left; width: 100%; padding: 0;
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--ntn-space-1) var(--ntn-space-2);
+    min-height: var(--ntn-control-xs);
+  }
+  &__title {
+    margin: 0; font-size: var(--ntn-font-size-md); font-weight: var(--ntn-weight-semibold);
+    letter-spacing: var(--ntn-tracking-heading); color: var(--ntn-text-primary);
+  }
+  // Quiet text after the badge in the heading row ("8 recovery codes left").
+  &__meta { font-size: var(--ntn-font-size-xs); color: var(--ntn-text-muted); }
+  // Trailing actions: a small button (31px) fits the 24px row without making it taller.
+  &__actions {
+    display: flex; align-items: center; gap: var(--ntn-space-2); margin-left: auto;
+    margin-block: calc(-1 * var(--ntn-space-1));
+  }
+  &__desc {
+    margin: 2px 0 0; max-width: 60ch;
+    font-size: var(--ntn-font-size-sm); line-height: var(--ntn-leading-normal); color: var(--ntn-text-muted);
+  }
+  &__body { margin-top: var(--ntn-space-4); min-width: 0; }
+
+  // A table that bleeds to the card edges: its band and rules span the card, while its outer cells
+  // line up with the section's own text. Ending the last section, it sits on the card's bottom edge
+  // (in a --flush card, or above a foot, whose rule replaces the last row's).
+  &__body--bleed {
+    margin-inline: calc(-1 * var(--ntn-gutter));
+
+    .ntn-table {
+      th:first-child, td:first-child { padding-left: var(--ntn-gutter); }
+      th:last-child, td:last-child { padding-right: var(--ntn-gutter); }
+    }
+  }
+  &:last-child > &__body--bleed:last-child {
+    margin-bottom: calc(-1 * var(--ntn-gutter));
+
+    .ntn-table tbody tr:last-child td { border-bottom: 0; }
+  }
+
+  // Destructive actions: the title and the rule above it take the danger tone.
+  &--danger .ntn-section__title { color: var(--ntn-danger-400); }
+}
+.ntn-section + .ntn-section--danger::before { border-top-color: var(--ntn-danger-line); }
+
+/* In a card or modal, the rule between sections spans the whole surface. */
+:is(.ntn-card, .ntn-modal) .ntn-section + .ntn-section::before { inset-inline: calc(-1 * var(--ntn-gutter)); }
+
+/* Split: title and description in a narrow left column, the content on the right. The wrapper's
+   own width decides, so a split card in a narrow column stacks too. A container is a stacking
+   context and the containing block of absolute children, but every popup in Nocturne (menus,
+   selects, combos, the date panel) opens in the top layer, so nothing inside is trapped. */
+.ntn-sections--split { container: ntn-sections / inline-size; }
+@container ntn-sections (width > 600px) {
+  .ntn-sections--split > .ntn-section {
+    grid-template-columns: minmax(12rem, 1fr) minmax(0, 2fr); grid-template-rows: auto auto 1fr;
+    column-gap: var(--ntn-space-8);
+
+    & > * { grid-column: 1; }
+    & > .ntn-section__body { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
+  }
+}

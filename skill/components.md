@@ -478,6 +478,93 @@ still paints), not `overflow: hidden`.
 
 A table always sits in a `ntn-card ntn-card--flush` with its pagination in `__foot`.
 
+## Section — `ntn-section`
+
+Wrapper: `ntn-sections`, with modifier `--split`.
+Elements: `__head` `__title` `__meta` `__actions` `__desc` `__body`, plus `__body--bleed`.
+Modifiers: `--danger`.
+
+Use sections for several related concerns inside one card, modal or tab panel. Each section is a
+heading row, a short description and its content, with no box of its own. Never nest an
+`ntn-card` in a tab panel to get this: card, tab and card read as three layers and lose padding.
+
+- **Sections:** related settings that share one surface and one save in the card foot.
+- **Separate cards:** independent concerns with their own save or lifecycle, or a page grid.
+- **Tabs:** peer views too long to stack. Each panel holds sections, and none repeats the tab's name.
+
+Rhythm: sections are spaced `--ntn-section-gap` (24px, or 16px compact) either side of a
+hairline. Inside a card or modal the hairline runs edge to edge, like the head and foot rules.
+The first section has no rule above it and the last leaves no gap, so the body's padding is the
+only space at either end. Compact density is `data-density="compact"` on the card or any
+ancestor; there is no `--compact`.
+
+`ntn-sections` is the wrapper. In a padded card it is the `ntn-card__body` itself. In a flush card
+it pads itself with `--ntn-gutter`, so it can be the `role="tabpanel"` element under a tab strip.
+Rules and bled tables reach the edge by `--ntn-gutter`, so put the wrapper straight in a card
+body, a modal body or a flush card's panel.
+
+Semantics:
+- For a section that groups form controls, use `<fieldset class="ntn-section">` with
+  `<legend class="ntn-section__head">`, and put `aria-describedby` on the fieldset pointing at
+  `__desc`.
+- The legend floats so it can take part in the grid. Badges and `__meta` may sit inside it, where
+  they join the group's name.
+- Buttons never go inside a legend. A fieldset's actions go in `__body`.
+- For read-only content such as a table, use `<section class="ntn-section" aria-labelledby>` with
+  a real heading as `__title`, one level below the card title. Its `__head` is a `<header>`, so
+  `__actions` can hold a "View all" link.
+
+Heading row:
+- `__title` is 14px semibold. `__desc` is 13px muted, at most 60ch.
+- A badge follows the title, then optional `__meta` text ("8 recovery codes left").
+- `__actions` sits at the trailing end. A small button there doesn't make the row taller.
+
+`__body--bleed` makes a table bleed to the card's edges. Its band and rules span the card, and
+its outer cells line up with the section's text. In the last section it sits on the card's
+bottom edge: use a `--flush` card, or a foot, whose rule replaces the last row's. Without the
+modifier the table stays inside the content box.
+
+`--danger` turns the title and the rule above it to the danger tone. Pair it with
+`ntn-btn--primary ntn-btn--danger`. There is no red box.
+
+`ntn-sections--split` moves title and description to a left column (`minmax(12rem, 1fr)` against
+`2fr`) when the wrapper is wider than 600px. That is a container query on the wrapper, so a split
+card in a narrow column stacks too. Every popup opens in the top layer, so the container traps
+none of them.
+
+```html
+<form class="ntn-card ntn-card--flush">
+  <div class="ntn-card__body">
+    <div class="ntn-tabs" role="tablist" aria-label="Account" style="padding:var(--ntn-space-3) var(--ntn-gutter) 0">…</div>
+    <div class="ntn-tabs__panel ntn-sections" id="security" role="tabpanel" aria-labelledby="security-tab">
+      <fieldset class="ntn-section" aria-describedby="pw-desc">
+        <legend class="ntn-section__head"><span class="ntn-section__title">Password</span></legend>
+        <p class="ntn-section__desc" id="pw-desc">Leave blank to keep the current password.</p>
+        <div class="ntn-section__body"><div class="ntn-grid ntn-grid--2">…two ntn-field…</div></div>
+      </fieldset>
+      <fieldset class="ntn-section" aria-describedby="tfa-desc">
+        <legend class="ntn-section__head">
+          <span class="ntn-section__title">Two-factor login</span>
+          <span class="ntn-badge ntn-badge--success ntn-badge--dot">On</span>
+          <span class="ntn-section__meta">8 recovery codes left</span>
+        </legend>
+        <p class="ntn-section__desc" id="tfa-desc">Sign-ins ask for a code from your authenticator app.</p>
+        <div class="ntn-section__body">…</div>
+      </fieldset>
+      <section class="ntn-section" aria-labelledby="signins">
+        <header class="ntn-section__head">
+          <h4 class="ntn-section__title" id="signins">Recent sign-ins</h4>
+          <div class="ntn-section__actions"><a class="ntn-btn ntn-btn--subtle ntn-btn--sm" href="…">View all</a></div>
+        </header>
+        <p class="ntn-section__desc">The last three attempts on your account.</p>
+        <div class="ntn-section__body ntn-section__body--bleed"><div class="ntn-table">…</div></div>
+      </section>
+    </div>
+  </div>
+  <footer class="ntn-card__foot ntn-row ntn-row--end"><button class="ntn-btn ntn-btn--primary ntn-btn--sm">Save changes</button></footer>
+</form>
+```
+
 ## Stat — `ntn-stat`
 
 Elements: `__head` `__label` `__figure` `__value` `__delta` `__caption`.
@@ -1535,6 +1622,7 @@ The tokens density sets, when a custom block needs to follow it:
 | `--ntn-box-pad-y` | 14px | 10px | Alert, toast, accordion summary, modal foot |
 | `--ntn-field-gap` | 6px | 4px | Label to control |
 | `--ntn-layout-gap` | 14px | 10px | Page and grid gaps |
+| `--ntn-section-gap` | 24px | 16px | Either side of the rule between two `ntn-section`s |
 | `--ntn-topbar-h` | 56px | 48px | Navbar height |
 
 `--ntn-target-min` (24px) is the floor for any size derived from a control height, in both
