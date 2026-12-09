@@ -168,6 +168,18 @@
     &[open] > summary::after { transform: translateY(2px) rotate(225deg); }
   }
   &__panel { padding: var(--ntn-space-3) var(--ntn-space-4) var(--ntn-space-4); font-size: var(--ntn-font-size-sm); color: var(--ntn-text-secondary); line-height: var(--ntn-leading-normal); animation: ntn-rise var(--ntn-dur-base) var(--ntn-ease-out); }
+
+  // Flush: the collapsible twin of ntn-sections, for a flush card's body or tab panel. No box of
+  // its own (no frame, sheen, ring, clip, lit rim or glass), so the card stays the only surface.
+  // Item rules are the section rule and run edge to edge; text lines up with the card's gutter.
+  // The card's edge or foot closes the list.
+  &--flush {
+    background: transparent; border: 0; border-radius: 0; box-shadow: none; overflow: visible;
+
+    .ntn-accordion__item { border-top-color: var(--ntn-border-subtle); }
+    .ntn-accordion__item > summary { padding-inline: var(--ntn-gutter); }
+    .ntn-accordion__panel { padding-inline: var(--ntn-gutter); }
+  }
 }
 
 .ntn-divider {

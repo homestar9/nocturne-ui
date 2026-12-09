@@ -27,8 +27,8 @@
 @use "sass:list";
 @use "../abstracts" as *;
 
-// The surfaces glass applies to.
-$-surfaces: ".ntn-card, .ntn-stat, .ntn-accordion";
+// The surfaces glass applies to. A flush accordion is not one: it shows its card's glass.
+$-surfaces: ".ntn-card, .ntn-stat, .ntn-accordion:not(.ntn-accordion--flush)";
 $-glass-surface: ":where(.ntn-glass):is(#{$-surfaces}), :where(.ntn-glass) :is(#{$-surfaces})";
 $-glass-sidebar: ".ntn-glass.ntn-sidebar, .ntn-glass .ntn-sidebar";
 

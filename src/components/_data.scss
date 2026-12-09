@@ -79,8 +79,9 @@
 .ntn-table + .ntn-card__foot { border-top-color: var(--ntn-table-rule); }
 .ntn-table--bevel + .ntn-card__foot { border-top-color: var(--ntn-table-head-rule); }
 
-/* Inside a card the outer cells line up with the card's own gutter. */
-.ntn-card--flush .ntn-table {
+/* Inside a card the outer cells line up with the card's own gutter. A framed table is inset (in a
+   section body, an accordion panel), so its cells keep their own padding inside the frame. */
+.ntn-card--flush .ntn-table:not(.ntn-table--framed, .ntn-table--framed-x, .ntn-table--framed-top) {
   th:first-child, td:first-child { padding-left: var(--ntn-gutter); }
   th:last-child, td:last-child { padding-right: var(--ntn-gutter); }
 }
