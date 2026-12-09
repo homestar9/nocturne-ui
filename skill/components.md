@@ -987,7 +987,9 @@ the `?` means nothing to a screen reader:
 
 A wrapper block; `table`, `th`, `td` are styled by tag. Cell classes: `__num` (right-aligned
 mono), `__primary` (emphasised first column), `__actions` (right-aligned button cell),
-`__empty` (empty-state cell). Modifiers: `--bevel`, `--striped`; they combine
+`__empty` (empty-state cell). A row header (`<th scope="row">` in `<tbody>`, the cell that names
+its row) is drawn as a body cell with the `__primary` emphasis, so it needs no class.
+Modifiers: `--bevel`, `--striped`; they combine
 (`ntn-table ntn-table--bevel ntn-table--striped`). A table set inside padded content (a section
 without `__body--bleed`, a padded card or modal body) can take a frame in the card's border
 colour (`--ntn-card-border`). `--framed` draws all four sides with rounded corners, and the

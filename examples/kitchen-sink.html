@@ -1561,6 +1561,33 @@
               </table>
             </div>
           </section>
+
+          <p class="sink__label">Row headers · <code>&lt;th scope="row"&gt;</code> in <code>&lt;tbody&gt;</code> is a body cell with the <code>__primary</code> emphasis</p>
+          <section class="ntn-card ntn-card--flush" data-sink-example="Row headers">
+            <header class="ntn-card__head">
+              <div class="ntn-card__heading">
+                <h3 class="ntn-card__title">Issues by page</h3>
+                <p class="ntn-card__sub">The first column names each row.</p>
+              </div>
+            </header>
+            <div class="ntn-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Page</th>
+                    <th scope="col" class="ntn-table__num">Missing alt text</th>
+                    <th scope="col" class="ntn-table__num">Broken links</th>
+                    <th scope="col" class="ntn-table__num">Skipped headings</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">/pricing</th><td class="ntn-table__num">4</td><td class="ntn-table__num">1</td><td class="ntn-table__num">0</td></tr>
+                  <tr><th scope="row">/blog/a-long-article-title-that-wraps-onto-a-second-line-in-a-narrow-column</th><td class="ntn-table__num">12</td><td class="ntn-table__num">0</td><td class="ntn-table__num">2</td></tr>
+                  <tr><th scope="row">/about/team</th><td class="ntn-table__num">7</td><td class="ntn-table__num">3</td><td class="ntn-table__num">1</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
         </section>
 
         <!-- ── Tree view ─────────────────────────────────────────────── -->

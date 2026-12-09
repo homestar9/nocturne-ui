@@ -70,7 +70,7 @@
   &:last-child > &__body--bleed:last-child {
     margin-bottom: calc(-1 * var(--ntn-gutter));
 
-    .ntn-table tbody tr:last-child td { border-bottom: 0; }
+    .ntn-table tbody tr:last-child :is(td, th) { border-bottom: 0; }
   }
 
   // Destructive actions: the title and the rule above it take the danger tone.

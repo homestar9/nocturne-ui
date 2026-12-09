@@ -22,9 +22,16 @@
   tfoot :is(td, th) { border-top: 1px solid var(--ntn-table-rule); border-bottom: 0; }
   // A footer row or a card foot under the table opens on the head's rule; the last body row drops
   // its own so the two never stack (a collapsed border from the row above would win the colour).
-  &:has(tfoot) tbody tr:last-child td { border-bottom-color: var(--ntn-table-rule); }
-  &:has(+ .ntn-card__foot) tbody tr:last-child td { border-bottom: 0; }
+  &:has(tfoot) tbody tr:last-child :is(td, th) { border-bottom-color: var(--ntn-table-rule); }
+  &:has(+ .ntn-card__foot) tbody tr:last-child :is(td, th) { border-bottom: 0; }
   td { padding: var(--ntn-row-pad-y) var(--ntn-space-4); border-bottom: 1px solid var(--ntn-border-subtle); color: var(--ntn-text-secondary); vertical-align: middle; }
+  // A row header (<th scope="row">) is a body cell that names its row: a td's metrics, wrapping and
+  // rule, with the __primary emphasis. th's left alignment stays.
+  tbody th {
+    padding: var(--ntn-row-pad-y) var(--ntn-space-4); border-bottom-color: var(--ntn-border-subtle);
+    font-size: inherit; font-weight: var(--ntn-weight-medium); color: var(--ntn-text-primary);
+    white-space: normal; user-select: auto; vertical-align: middle;
+  }
   tbody tr {
     transition: tr(background);
 
@@ -52,8 +59,8 @@
     tr:nth-child(even) { background: var(--ntn-table-stripe); }
     tr:hover { background: var(--ntn-table-row-hover); }
     tr[aria-selected="true"] { background: var(--ntn-accent-softer); }
-    td { border-bottom: 1px solid var(--ntn-table-row-rule); }
-    tr:last-child td { border-bottom: 1px solid var(--ntn-border-subtle); }
+    :is(td, th) { border-bottom: 1px solid var(--ntn-table-row-rule); }
+    tr:last-child :is(td, th) { border-bottom: 1px solid var(--ntn-border-subtle); }
   }
   // Framed: a table set inside padded content (a section body without --bleed, a padded card or
   // modal body) closed by the card's own frame colour. --framed draws all four sides and rounds
@@ -64,7 +71,7 @@
   &--framed {
     border: var(--ntn-hairline) solid var(--ntn-card-border); border-radius: var(--ntn-radius-lg);
 
-    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:last-child :is(td, th) { border-bottom: 0; }
   }
   &--framed-x { border-inline: var(--ntn-hairline) solid var(--ntn-card-border); }
   &--framed-top { border-top: var(--ntn-hairline) solid var(--ntn-card-border); }

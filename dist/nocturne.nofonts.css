@@ -4945,7 +4945,7 @@ i:is([class*=fa-], [data-icon], :empty) {
 .ntn-section:last-child > .ntn-section__body--bleed:last-child {
   margin-bottom: calc(-1 * var(--ntn-gutter));
 }
-.ntn-section:last-child > .ntn-section__body--bleed:last-child .ntn-table tbody tr:last-child td {
+.ntn-section:last-child > .ntn-section__body--bleed:last-child .ntn-table tbody tr:last-child :is(td, th) {
   border-bottom: 0;
 }
 .ntn-section--danger .ntn-section__title {
@@ -5477,16 +5477,26 @@ i:is([class*=fa-], [data-icon], :empty) {
   border-top: 1px solid var(--ntn-table-rule);
   border-bottom: 0;
 }
-.ntn-table:has(tfoot) tbody tr:last-child td {
+.ntn-table:has(tfoot) tbody tr:last-child :is(td, th) {
   border-bottom-color: var(--ntn-table-rule);
 }
-.ntn-table:has(+ .ntn-card__foot) tbody tr:last-child td {
+.ntn-table:has(+ .ntn-card__foot) tbody tr:last-child :is(td, th) {
   border-bottom: 0;
 }
 .ntn-table td {
   padding: var(--ntn-row-pad-y) var(--ntn-space-4);
   border-bottom: 1px solid var(--ntn-border-subtle);
   color: var(--ntn-text-secondary);
+  vertical-align: middle;
+}
+.ntn-table tbody th {
+  padding: var(--ntn-row-pad-y) var(--ntn-space-4);
+  border-bottom-color: var(--ntn-border-subtle);
+  font-size: inherit;
+  font-weight: var(--ntn-weight-medium);
+  color: var(--ntn-text-primary);
+  white-space: normal;
+  user-select: auto;
   vertical-align: middle;
 }
 .ntn-table tbody tr {
@@ -5544,17 +5554,17 @@ i:is([class*=fa-], [data-icon], :empty) {
 .ntn-table--striped tbody tr[aria-selected=true] {
   background: var(--ntn-accent-softer);
 }
-.ntn-table--striped tbody td {
+.ntn-table--striped tbody :is(td, th) {
   border-bottom: 1px solid var(--ntn-table-row-rule);
 }
-.ntn-table--striped tbody tr:last-child td {
+.ntn-table--striped tbody tr:last-child :is(td, th) {
   border-bottom: 1px solid var(--ntn-border-subtle);
 }
 .ntn-table--framed {
   border: var(--ntn-hairline) solid var(--ntn-card-border);
   border-radius: var(--ntn-radius-lg);
 }
-.ntn-table--framed tbody tr:last-child td {
+.ntn-table--framed tbody tr:last-child :is(td, th) {
   border-bottom: 0;
 }
 .ntn-table--framed-x {

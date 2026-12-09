@@ -6,6 +6,12 @@ renamed or removed class names and tokens.
 
 ## [Unreleased]
 
+### Fixed
+- **Row header cells.** A `<th scope="row">` in `<tbody>` was drawn as a head cell: tighter
+  padding, small muted text, no wrapping, not selectable, and the head's rule under it. It is now
+  a body cell with the `__primary` emphasis. The last-row rules of `--framed`, `--striped`, a bled
+  section table, a table over a card foot and a `<tfoot>` table match it too. (NTN-63)
+
 ## 1.21.0 — 2026-12-08
 
 ### Added
