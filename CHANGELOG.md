@@ -6,6 +6,8 @@ renamed or removed class names and tokens.
 
 ## [Unreleased]
 
+## 1.22.0 — 2026-12-08
+
 ### Added
 - **Flush accordion: `ntn-accordion--flush`.** The collapsible counterpart of `ntn-sections`, for
   a flush card's body or the tab panel under its tab strip. It has no box of its own: no frame,
