@@ -54,7 +54,12 @@
     margin: 2px 0 0; max-width: 60ch;
     font-size: var(--ntn-font-size-sm); line-height: var(--ntn-leading-normal); color: var(--ntn-text-muted);
   }
-  &__body { margin-top: var(--ntn-space-4); min-width: 0; }
+  &__body {
+    margin-top: var(--ntn-space-4); min-width: 0;
+
+    // Headless: nothing above the body (one untitled group in a tab panel), so no gap either.
+    &:first-child { margin-top: 0; }
+  }
 
   // A table that bleeds to the card edges: its band and rules span the card, while its outer cells
   // line up with the section's own text. Ending the last section, it sits on the card's bottom edge
@@ -70,7 +75,7 @@
   &:last-child > &__body--bleed:last-child {
     margin-bottom: calc(-1 * var(--ntn-gutter));
 
-    .ntn-table tbody tr:last-child td { border-bottom: 0; }
+    .ntn-table tbody tr:last-child :is(td, th) { border-bottom: 0; }
   }
 
   // Destructive actions: the title and the rule above it take the danger tone.

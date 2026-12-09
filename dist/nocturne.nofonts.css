@@ -1,4 +1,4 @@
-/*! Nocturne nocturne.nofonts.css v1.21.0 — dark-first SaaS design system.
+/*! Nocturne nocturne.nofonts.css v1.22.0 — dark-first SaaS design system.
  *  Compiled from src/*.scss. Edit files in src/, never in dist/. */
 
 /* Nocturne — full stylesheet: tokens + reset + components. */
@@ -4814,6 +4814,22 @@ i:is([class*=fa-], [data-icon], :empty) {
   line-height: var(--ntn-leading-normal);
   animation: ntn-rise var(--ntn-dur-base) var(--ntn-ease-out);
 }
+.ntn-accordion--flush {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+.ntn-accordion--flush .ntn-accordion__item {
+  border-top-color: var(--ntn-border-subtle);
+}
+.ntn-accordion--flush .ntn-accordion__item > summary {
+  padding-inline: var(--ntn-gutter);
+}
+.ntn-accordion--flush .ntn-accordion__panel {
+  padding-inline: var(--ntn-gutter);
+}
 
 .ntn-divider {
   border: 0;
@@ -4933,6 +4949,9 @@ i:is([class*=fa-], [data-icon], :empty) {
   margin-top: var(--ntn-space-4);
   min-width: 0;
 }
+.ntn-section__body:first-child {
+  margin-top: 0;
+}
 .ntn-section__body--bleed {
   margin-inline: calc(-1 * var(--ntn-gutter));
 }
@@ -4945,7 +4964,7 @@ i:is([class*=fa-], [data-icon], :empty) {
 .ntn-section:last-child > .ntn-section__body--bleed:last-child {
   margin-bottom: calc(-1 * var(--ntn-gutter));
 }
-.ntn-section:last-child > .ntn-section__body--bleed:last-child .ntn-table tbody tr:last-child td {
+.ntn-section:last-child > .ntn-section__body--bleed:last-child .ntn-table tbody tr:last-child :is(td, th) {
   border-bottom: 0;
 }
 .ntn-section--danger .ntn-section__title {
@@ -5214,7 +5233,7 @@ i:is([class*=fa-], [data-icon], :empty) {
 /* Glass surfaces */
 /* The sheen is a separate image over the fill, so ntn-edge--glow and ntn-gradient, which set
    their own background-image later in the cascade, replace the sheen but keep the fill. */
-:where(.ntn-glass):is(.ntn-card, .ntn-stat, .ntn-accordion), :where(.ntn-glass) :is(.ntn-card, .ntn-stat, .ntn-accordion) {
+:where(.ntn-glass):is(.ntn-card, .ntn-stat, .ntn-accordion:not(.ntn-accordion--flush)), :where(.ntn-glass) :is(.ntn-card, .ntn-stat, .ntn-accordion:not(.ntn-accordion--flush)) {
   background-color: var(--ntn-glass-bg);
   background-image: var(--ntn-surface-sheen);
   box-shadow: var(--ntn-glass-highlight), var(--ntn-shadow-ring), var(--ntn-glass-shadow);
@@ -5244,8 +5263,8 @@ i:is([class*=fa-], [data-icon], :empty) {
 }
 
 /* Nested surfaces stay quiet: no second blur, no second drop. */
-.ntn-glass:is(.ntn-card, .ntn-stat, .ntn-accordion) :is(.ntn-card, .ntn-stat, .ntn-accordion),
-.ntn-glass :is(.ntn-card, .ntn-stat, .ntn-accordion) :is(.ntn-card, .ntn-stat, .ntn-accordion) {
+.ntn-glass:is(.ntn-card, .ntn-stat, .ntn-accordion:not(.ntn-accordion--flush)) :is(.ntn-card, .ntn-stat, .ntn-accordion:not(.ntn-accordion--flush)),
+.ntn-glass :is(.ntn-card, .ntn-stat, .ntn-accordion:not(.ntn-accordion--flush)) :is(.ntn-card, .ntn-stat, .ntn-accordion:not(.ntn-accordion--flush)) {
   box-shadow: none;
   backdrop-filter: none;
 }
@@ -5259,7 +5278,7 @@ i:is([class*=fa-], [data-icon], :empty) {
 /* Back to solid when the user asks for less transparency, and for the phone drawer, which
    slides over page content rather than artwork. */
 @media (prefers-reduced-transparency: reduce) {
-  :where(.ntn-glass):is(.ntn-card, .ntn-stat, .ntn-accordion), :where(.ntn-glass) :is(.ntn-card, .ntn-stat, .ntn-accordion) {
+  :where(.ntn-glass):is(.ntn-card, .ntn-stat, .ntn-accordion:not(.ntn-accordion--flush)), :where(.ntn-glass) :is(.ntn-card, .ntn-stat, .ntn-accordion:not(.ntn-accordion--flush)) {
     background-color: var(--ntn-surface-1);
     background-image: none;
     backdrop-filter: none;
@@ -5313,8 +5332,9 @@ i:is([class*=fa-], [data-icon], :empty) {
 }
 
 /* The lit rim: every raised surface catches the light along its top edge. It is the host's
-   ::after, so the shine (whose halos are the host's pseudo-elements) go without. */
-:is(.ntn-card, .ntn-stat, .ntn-accordion, .ntn-modal, .ntn-edge, .ntn-frame, .ntn-frame__view):not(.ntn-edge--shine)::after {
+   ::after, so the shine (whose halos are the host's pseudo-elements) go without. A flush
+   accordion is not a surface, so it has none. */
+:is(.ntn-card, .ntn-stat, .ntn-accordion, .ntn-modal, .ntn-edge, .ntn-frame, .ntn-frame__view):not(.ntn-edge--shine, .ntn-accordion--flush)::after {
   content: "";
   position: absolute;
   inset: calc(-1 * var(--ntn-hairline));
@@ -5477,16 +5497,26 @@ i:is([class*=fa-], [data-icon], :empty) {
   border-top: 1px solid var(--ntn-table-rule);
   border-bottom: 0;
 }
-.ntn-table:has(tfoot) tbody tr:last-child td {
+.ntn-table:has(tfoot) tbody tr:last-child :is(td, th) {
   border-bottom-color: var(--ntn-table-rule);
 }
-.ntn-table:has(+ .ntn-card__foot) tbody tr:last-child td {
+.ntn-table:has(+ .ntn-card__foot) tbody tr:last-child :is(td, th) {
   border-bottom: 0;
 }
 .ntn-table td {
   padding: var(--ntn-row-pad-y) var(--ntn-space-4);
   border-bottom: 1px solid var(--ntn-border-subtle);
   color: var(--ntn-text-secondary);
+  vertical-align: middle;
+}
+.ntn-table tbody th {
+  padding: var(--ntn-row-pad-y) var(--ntn-space-4);
+  border-bottom-color: var(--ntn-border-subtle);
+  font-size: inherit;
+  font-weight: var(--ntn-weight-medium);
+  color: var(--ntn-text-primary);
+  white-space: normal;
+  user-select: auto;
   vertical-align: middle;
 }
 .ntn-table tbody tr {
@@ -5544,17 +5574,17 @@ i:is([class*=fa-], [data-icon], :empty) {
 .ntn-table--striped tbody tr[aria-selected=true] {
   background: var(--ntn-accent-softer);
 }
-.ntn-table--striped tbody td {
+.ntn-table--striped tbody :is(td, th) {
   border-bottom: 1px solid var(--ntn-table-row-rule);
 }
-.ntn-table--striped tbody tr:last-child td {
+.ntn-table--striped tbody tr:last-child :is(td, th) {
   border-bottom: 1px solid var(--ntn-border-subtle);
 }
 .ntn-table--framed {
   border: var(--ntn-hairline) solid var(--ntn-card-border);
   border-radius: var(--ntn-radius-lg);
 }
-.ntn-table--framed tbody tr:last-child td {
+.ntn-table--framed tbody tr:last-child :is(td, th) {
   border-bottom: 0;
 }
 .ntn-table--framed-x {
@@ -5572,11 +5602,12 @@ i:is([class*=fa-], [data-icon], :empty) {
   border-top-color: var(--ntn-table-head-rule);
 }
 
-/* Inside a card the outer cells line up with the card's own gutter. */
-.ntn-card--flush .ntn-table th:first-child, .ntn-card--flush .ntn-table td:first-child {
+/* Inside a card the outer cells line up with the card's own gutter. A framed table is inset (in a
+   section body, an accordion panel), so its cells keep their own padding inside the frame. */
+.ntn-card--flush .ntn-table:not(.ntn-table--framed, .ntn-table--framed-x, .ntn-table--framed-top) th:first-child, .ntn-card--flush .ntn-table:not(.ntn-table--framed, .ntn-table--framed-x, .ntn-table--framed-top) td:first-child {
   padding-left: var(--ntn-gutter);
 }
-.ntn-card--flush .ntn-table th:last-child, .ntn-card--flush .ntn-table td:last-child {
+.ntn-card--flush .ntn-table:not(.ntn-table--framed, .ntn-table--framed-x, .ntn-table--framed-top) th:last-child, .ntn-card--flush .ntn-table:not(.ntn-table--framed, .ntn-table--framed-x, .ntn-table--framed-top) td:last-child {
   padding-right: var(--ntn-gutter);
 }
 
