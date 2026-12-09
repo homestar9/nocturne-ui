@@ -4933,6 +4933,9 @@ i:is([class*=fa-], [data-icon], :empty) {
   margin-top: var(--ntn-space-4);
   min-width: 0;
 }
+.ntn-section__body:first-child {
+  margin-top: 0;
+}
 .ntn-section__body--bleed {
   margin-inline: calc(-1 * var(--ntn-gutter));
 }

@@ -341,6 +341,10 @@ try {
   const tdOnly = rules.filter((r) => /tr:last-child td\b|--striped tbody td\b/.test(r.sel)).map((r) => r.sel);
   check(tdOnly.length === 0, '...and no last-row or striped rule targets td alone' + (tdOnly.length ? ': ' + tdOnly.join(' | ') : ''));
 
+  // A section body with nothing before it (no head, no description) takes no top margin.
+  const headless = rules.find((r) => r.sel === '.ntn-section__body:first-child');
+  check(headless && /margin-top:\s*0/.test(headless.body), 'a headless section body has no top margin');
+
   console.log('Role sizes (NTN-30)');
   // These rules size themselves from a role token, never a literal, so retuning the token (density)
   // moves them all. Selector → token it must read.

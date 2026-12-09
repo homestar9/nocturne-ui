@@ -6,6 +6,11 @@ renamed or removed class names and tokens.
 
 ## [Unreleased]
 
+### Added
+- **Headless sections.** A section body with nothing before it (no heading row, no description),
+  such as the only group in a tab panel, now starts flush with the wrapper's padding instead of
+  16px below it.
+
 ### Fixed
 - **Row header cells.** A `<th scope="row">` in `<tbody>` was drawn as a head cell: tighter
   padding, small muted text, no wrapping, not selectable, and the head's rule under it. It is now

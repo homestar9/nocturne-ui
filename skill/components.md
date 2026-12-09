@@ -518,6 +518,10 @@ Heading row:
 - `__title` is 14px semibold. `__desc` is 13px muted, at most 60ch.
 - A badge follows the title, then optional `__meta` text ("8 recovery codes left").
 - `__actions` sits at the trailing end. A small button there doesn't make the row taller.
+- A section may have no heading row and no `__desc`, for example the only group in a tab panel,
+  where a title would repeat the tab's name. Its `__body` is then the first child and starts flush
+  with the wrapper's padding. Name the group another way, such as `aria-labelledby` pointing at
+  the tab.
 
 `__body--bleed` makes a table bleed to the card's edges. Its band and rules span the card, and
 its outer cells line up with the section's text. In the last section it sits on the card's
