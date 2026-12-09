@@ -6,6 +6,25 @@ renamed or removed class names and tokens.
 
 ## [Unreleased]
 
+### Added
+- **Flush accordion: `ntn-accordion--flush`.** The collapsible counterpart of `ntn-sections`, for
+  a flush card's body or the tab panel under its tab strip. It has no box of its own: no frame,
+  sheen, ring, clip, lit rim or glass. Summary and panel text line up with the card's gutter.
+  Item rules are the section rule and run edge to edge, with none above the first item. Close a
+  table inside an open item with `ntn-table--framed`.
+- **Headless sections.** A section body with nothing before it (no heading row, no description),
+  such as the only group in a tab panel, now starts flush with the wrapper's padding instead of
+  16px below it.
+
+### Fixed
+- **Framed tables in a flush card.** A `--framed`, `--framed-x` or `--framed-top` table inset in
+  a flush card (in a section body or an accordion panel) had its outer cells padded to the card's
+  gutter inside the frame. They now keep the table's own padding.
+- **Row header cells.** A `<th scope="row">` in `<tbody>` was drawn as a head cell: tighter
+  padding, small muted text, no wrapping, not selectable, and the head's rule under it. It is now
+  a body cell with the `__primary` emphasis. The last-row rules of `--framed`, `--striped`, a bled
+  section table, a table over a card foot and a `<tfoot>` table match it too. (NTN-63)
+
 ## 1.21.0 — 2026-12-08
 
 ### Added

@@ -1561,6 +1561,33 @@
               </table>
             </div>
           </section>
+
+          <p class="sink__label">Row headers · <code>&lt;th scope="row"&gt;</code> in <code>&lt;tbody&gt;</code> is a body cell with the <code>__primary</code> emphasis</p>
+          <section class="ntn-card ntn-card--flush" data-sink-example="Row headers">
+            <header class="ntn-card__head">
+              <div class="ntn-card__heading">
+                <h3 class="ntn-card__title">Issues by page</h3>
+                <p class="ntn-card__sub">The first column names each row.</p>
+              </div>
+            </header>
+            <div class="ntn-table">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Page</th>
+                    <th scope="col" class="ntn-table__num">Missing alt text</th>
+                    <th scope="col" class="ntn-table__num">Broken links</th>
+                    <th scope="col" class="ntn-table__num">Skipped headings</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">/pricing</th><td class="ntn-table__num">4</td><td class="ntn-table__num">1</td><td class="ntn-table__num">0</td></tr>
+                  <tr><th scope="row">/blog/a-long-article-title-that-wraps-onto-a-second-line-in-a-narrow-column</th><td class="ntn-table__num">12</td><td class="ntn-table__num">0</td><td class="ntn-table__num">2</td></tr>
+                  <tr><th scope="row">/about/team</th><td class="ntn-table__num">7</td><td class="ntn-table__num">3</td><td class="ntn-table__num">1</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
         </section>
 
         <!-- ── Tree view ─────────────────────────────────────────────── -->
@@ -2520,7 +2547,7 @@
                 <footer class="ntn-card__foot ntn-row ntn-row--end"><button type="button" class="ntn-btn ntn-btn--primary ntn-btn--sm">Save changes</button></footer>
               </form>
             </div>
-            <span class="sink__label">In a tabbed card: the strip is the head band, the panel is <code>ntn-sections</code></span>
+            <span class="sink__label">In a tabbed card: the strip is the head band, the panel is <code>ntn-sections</code>. Details holds one headless section: no title to repeat the tab, and its body starts flush</span>
             <div class="ntn-grid ntn-grid--2">
               <form class="ntn-card ntn-card--flush" data-theme="dark" style="color:var(--ntn-text-primary)" data-sink-example="Sections in a tab panel">
                 <div class="ntn-card__body">
@@ -2529,9 +2556,7 @@
                     <button type="button" class="ntn-tabs__tab" id="sec-tab-20-btn" role="tab" aria-selected="true" data-ntn-panel="#sec-tab-20">Security</button>
                   </div>
                   <div class="ntn-tabs__panel ntn-sections" id="sec-tab-19" role="tabpanel" aria-labelledby="sec-tab-19-btn" hidden>
-                    <fieldset class="ntn-section" aria-describedby="sec-desc-23">
-                      <legend class="ntn-section__head"><span class="ntn-section__title">Profile</span></legend>
-                      <p class="ntn-section__desc" id="sec-desc-23">How you appear to everyone in this workspace.</p>
+                    <fieldset class="ntn-section" aria-labelledby="sec-tab-19-btn">
                       <div class="ntn-section__body">
                         <div class="ntn-grid ntn-grid--2">
                           <div class="ntn-field">
@@ -2596,9 +2621,7 @@
                     <button type="button" class="ntn-tabs__tab" id="sec-tab-31-btn" role="tab" aria-selected="true" data-ntn-panel="#sec-tab-31">Security</button>
                   </div>
                   <div class="ntn-tabs__panel ntn-sections" id="sec-tab-30" role="tabpanel" aria-labelledby="sec-tab-30-btn" hidden>
-                    <fieldset class="ntn-section" aria-describedby="sec-desc-34">
-                      <legend class="ntn-section__head"><span class="ntn-section__title">Profile</span></legend>
-                      <p class="ntn-section__desc" id="sec-desc-34">How you appear to everyone in this workspace.</p>
+                    <fieldset class="ntn-section" aria-labelledby="sec-tab-30-btn">
                       <div class="ntn-section__body">
                         <div class="ntn-grid ntn-grid--2">
                           <div class="ntn-field">
@@ -3863,6 +3886,7 @@
           <header class="sink__head">
             <h2 class="sink__title">Accordion</h2>
             <code class="sink__code">.ntn-accordion</code>
+            <code class="sink__code">.ntn-accordion--flush</code>
             <p class="sink__note">Native <code>&lt;details&gt;</code>; the chevron is drawn in CSS.</p>
           </header>
           <div class="ntn-accordion" data-sink-example="">
@@ -3878,6 +3902,107 @@
               <summary><i class="fa-light fa-receipt"></i>When are invoices issued?</summary>
               <div class="ntn-accordion__panel">On the first of each month, for the previous month's usage.</div>
             </details>
+          </div>
+          <div class="ntn-stack" style="margin-top:var(--ntn-space-6)">
+            <span class="sink__label"><code>ntn-accordion--flush</code> in a tabbed flush card: the list has no box of its own, so the card is the only surface. A table in an open item takes <code>ntn-table--framed</code></span>
+            <div class="ntn-grid ntn-grid--2">
+              <section class="ntn-card ntn-card--flush" data-theme="dark" style="color:var(--ntn-text-primary)" data-sink-example="Flush, as a tab panel">
+                <div class="ntn-card__body">
+                  <div class="ntn-tabs" role="tablist" aria-label="Content health" style="padding:var(--ntn-space-3) var(--ntn-gutter) 0">
+                    <button type="button" class="ntn-tabs__tab" id="acc-flush-1a-btn" role="tab" aria-selected="true" data-ntn-panel="#acc-flush-1a">By issue</button>
+                    <button type="button" class="ntn-tabs__tab" id="acc-flush-1b-btn" role="tab" aria-selected="false" data-ntn-panel="#acc-flush-1b">By page</button>
+                  </div>
+                  <div class="ntn-tabs__panel ntn-accordion ntn-accordion--flush" id="acc-flush-1a" role="tabpanel" aria-labelledby="acc-flush-1a-btn">
+                    <details class="ntn-accordion__item" open>
+                      <summary><i class="fa-light fa-image"></i>Images without alt text</summary>
+                      <div class="ntn-accordion__panel ntn-stack">
+                        <p style="margin:0">Screen readers announce these images by file name. Describe each one, or mark it decorative.</p>
+                        <div class="ntn-alert ntn-alert--warning" role="status">
+                          <i class="fa-light fa-triangle-exclamation"></i>
+                          <div class="ntn-alert__body"><div class="ntn-alert__text">Two of these pages are in the main navigation.</div></div>
+                        </div>
+                        <div class="ntn-table ntn-table--framed">
+                          <table>
+                            <thead><tr><th scope="col">Page</th><th scope="col" class="ntn-table__num">Images</th></tr></thead>
+                            <tbody>
+                              <tr><th scope="row">/pricing</th><td class="ntn-table__num">4</td></tr>
+                              <tr><th scope="row">/about/team</th><td class="ntn-table__num">7</td></tr>
+                              <tr><th scope="row">/blog/launch</th><td class="ntn-table__num">12</td></tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </details>
+                    <details class="ntn-accordion__item">
+                      <summary><i class="fa-light fa-link-slash"></i>Broken links</summary>
+                      <div class="ntn-accordion__panel">Links that return a 404 or time out.</div>
+                    </details>
+                    <details class="ntn-accordion__item">
+                      <summary><i class="fa-light fa-heading"></i>Skipped heading levels</summary>
+                      <div class="ntn-accordion__panel">A heading jumps a level, so the outline has a gap.</div>
+                    </details>
+                  </div>
+                  <div class="ntn-tabs__panel ntn-table" id="acc-flush-1b" role="tabpanel" aria-labelledby="acc-flush-1b-btn" hidden>
+                    <table>
+                      <thead><tr><th scope="col">Page</th><th scope="col" class="ntn-table__num">Alt text</th><th scope="col" class="ntn-table__num">Links</th><th scope="col" class="ntn-table__num">Headings</th></tr></thead>
+                      <tbody>
+                        <tr><th scope="row">/pricing</th><td class="ntn-table__num">4</td><td class="ntn-table__num">1</td><td class="ntn-table__num">0</td></tr>
+                        <tr><th scope="row">/about/team</th><td class="ntn-table__num">7</td><td class="ntn-table__num">3</td><td class="ntn-table__num">1</td></tr>
+                        <tr><th scope="row">/blog/launch</th><td class="ntn-table__num">12</td><td class="ntn-table__num">0</td><td class="ntn-table__num">2</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+              <section class="ntn-card ntn-card--flush" data-theme="light" style="color:var(--ntn-text-primary)">
+                <div class="ntn-card__body">
+                  <div class="ntn-tabs" role="tablist" aria-label="Content health" style="padding:var(--ntn-space-3) var(--ntn-gutter) 0">
+                    <button type="button" class="ntn-tabs__tab" id="acc-flush-2a-btn" role="tab" aria-selected="true" data-ntn-panel="#acc-flush-2a">By issue</button>
+                    <button type="button" class="ntn-tabs__tab" id="acc-flush-2b-btn" role="tab" aria-selected="false" data-ntn-panel="#acc-flush-2b">By page</button>
+                  </div>
+                  <div class="ntn-tabs__panel ntn-accordion ntn-accordion--flush" id="acc-flush-2a" role="tabpanel" aria-labelledby="acc-flush-2a-btn">
+                    <details class="ntn-accordion__item" open>
+                      <summary><i class="fa-light fa-image"></i>Images without alt text</summary>
+                      <div class="ntn-accordion__panel ntn-stack">
+                        <p style="margin:0">Screen readers announce these images by file name. Describe each one, or mark it decorative.</p>
+                        <div class="ntn-alert ntn-alert--warning" role="status">
+                          <i class="fa-light fa-triangle-exclamation"></i>
+                          <div class="ntn-alert__body"><div class="ntn-alert__text">Two of these pages are in the main navigation.</div></div>
+                        </div>
+                        <div class="ntn-table ntn-table--framed">
+                          <table>
+                            <thead><tr><th scope="col">Page</th><th scope="col" class="ntn-table__num">Images</th></tr></thead>
+                            <tbody>
+                              <tr><th scope="row">/pricing</th><td class="ntn-table__num">4</td></tr>
+                              <tr><th scope="row">/about/team</th><td class="ntn-table__num">7</td></tr>
+                              <tr><th scope="row">/blog/launch</th><td class="ntn-table__num">12</td></tr>
+                            </tbody>
+                          </table>
+                        </div>
+                      </div>
+                    </details>
+                    <details class="ntn-accordion__item">
+                      <summary><i class="fa-light fa-link-slash"></i>Broken links</summary>
+                      <div class="ntn-accordion__panel">Links that return a 404 or time out.</div>
+                    </details>
+                    <details class="ntn-accordion__item">
+                      <summary><i class="fa-light fa-heading"></i>Skipped heading levels</summary>
+                      <div class="ntn-accordion__panel">A heading jumps a level, so the outline has a gap.</div>
+                    </details>
+                  </div>
+                  <div class="ntn-tabs__panel ntn-table" id="acc-flush-2b" role="tabpanel" aria-labelledby="acc-flush-2b-btn" hidden>
+                    <table>
+                      <thead><tr><th scope="col">Page</th><th scope="col" class="ntn-table__num">Alt text</th><th scope="col" class="ntn-table__num">Links</th><th scope="col" class="ntn-table__num">Headings</th></tr></thead>
+                      <tbody>
+                        <tr><th scope="row">/pricing</th><td class="ntn-table__num">4</td><td class="ntn-table__num">1</td><td class="ntn-table__num">0</td></tr>
+                        <tr><th scope="row">/about/team</th><td class="ntn-table__num">7</td><td class="ntn-table__num">3</td><td class="ntn-table__num">1</td></tr>
+                        <tr><th scope="row">/blog/launch</th><td class="ntn-table__num">12</td><td class="ntn-table__num">0</td><td class="ntn-table__num">2</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </section>
+            </div>
           </div>
         </section>
 

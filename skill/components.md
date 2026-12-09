@@ -456,9 +456,10 @@ and a lit rim along the top edge. The rim is the host's `::after`, so don't put 
 `::after` on these blocks. Move the light with `--ntn-edge-light-x` / `-y` (default
 `50% 0%`, the top centre) and its beam with `--ntn-edge-light-size` (default `200px 200px`,
 fixed so every surface lights the same length of edge); set `--ntn-edge-light:
-transparent` on one surface to switch it off there. A `--flush` card, an accordion and a modal
-clip their content with `overflow: clip` (plus a hairline of `overflow-clip-margin`, so the rim
-still paints), not `overflow: hidden`.
+transparent` on one surface to switch it off there. A `--flush` accordion is not a surface, so it
+has none of this. A `--flush` card, an accordion and a modal clip their content with
+`overflow: clip` (plus a hairline of `overflow-clip-margin`, so the rim still paints), not
+`overflow: hidden`.
 
 ```html
 <section class="ntn-card">
@@ -518,6 +519,10 @@ Heading row:
 - `__title` is 14px semibold. `__desc` is 13px muted, at most 60ch.
 - A badge follows the title, then optional `__meta` text ("8 recovery codes left").
 - `__actions` sits at the trailing end. A small button there doesn't make the row taller.
+- A section may have no heading row and no `__desc`, for example the only group in a tab panel,
+  where a title would repeat the tab's name. Its `__body` is then the first child and starts flush
+  with the wrapper's padding. Name the group another way, such as `aria-labelledby` pointing at
+  the tab.
 
 `__body--bleed` makes a table bleed to the card's edges. Its band and rules span the card, and
 its outer cells line up with the section's text. In the last section it sits on the card's
@@ -612,7 +617,7 @@ Modifiers: `--sm` `--lg`. Open with `data-ntn-open="#id"`, close with `data-ntn-
 
 ## Accordion — `ntn-accordion`
 
-Native `<details>`. Elements: `__item` `__panel`. The chevron is drawn by CSS.
+Native `<details>`. Elements: `__item` `__panel`. Modifier: `--flush`. The chevron is drawn by CSS.
 
 ```html
 <div class="ntn-accordion">
@@ -625,6 +630,37 @@ Native `<details>`. Elements: `__item` `__panel`. The chevron is drawn by CSS.
     <div class="ntn-accordion__panel">SSO is available on Enterprise.</div>
   </details>
 </div>
+```
+
+`ntn-accordion--flush` is the collapsible counterpart of `ntn-sections`: a list with no box of its
+own, for a flush card. It has no frame, sheen, ring, lit rim or glass, so the card stays the only
+surface. Never put a plain accordion in a tab panel: card, panel and accordion box read as three
+layers.
+- **Where it goes:** where `ntn-sections` goes. That is the flush card's body, or the
+  `role="tabpanel"` element under the card's tab strip. In a padded body it would inset, so don't
+  compensate.
+- **Rhythm:** summary and panel pad to `--ntn-gutter` inline, so their text lines up with the card
+  head, the tab strip and a flush table's outer cells. Item rules are the section rule
+  (`--ntn-border-subtle`) and run edge to edge. The first item has no rule (the tab strip or card
+  head above closes with its own), and the card's edge or foot closes the last.
+- **Content:** the panel stays padded, so close a table inside it with `ntn-table--framed`.
+
+```html
+<section class="ntn-card ntn-card--flush">
+  <div class="ntn-card__body">
+    <div class="ntn-tabs" role="tablist" aria-label="Content health" style="padding:var(--ntn-space-3) var(--ntn-gutter) 0">…</div>
+    <div class="ntn-tabs__panel ntn-accordion ntn-accordion--flush" id="by-issue" role="tabpanel" aria-labelledby="by-issue-tab">
+      <details class="ntn-accordion__item" open>
+        <summary><i class="fa-light fa-image"></i>Images without alt text</summary>
+        <div class="ntn-accordion__panel">
+          <p>…</p>
+          <div class="ntn-table ntn-table--framed">…</div>
+        </div>
+      </details>
+      …
+    </div>
+  </div>
+</section>
 ```
 
 ## Divider — `ntn-divider`
@@ -696,7 +732,7 @@ backdrop.
 
 | Class | Effect |
 | --- | --- |
-| `ntn-glass` | On a `ntn-card`, `ntn-stat`, `ntn-accordion` or `ntn-sidebar`: that surface turns translucent and blurred, with a lit top edge. On any other element: every such surface inside it does. Table heads and the sidebar brand inside turn to a faint tint. Nested surfaces keep the tint but drop the second blur and shadow |
+| `ntn-glass` | On a `ntn-card`, `ntn-stat`, `ntn-accordion` or `ntn-sidebar`: that surface turns translucent and blurred, with a lit top edge. On any other element: every such surface inside it does. A `--flush` accordion is not a surface: it shows its card's glass. Table heads and the sidebar brand inside turn to a faint tint. Nested surfaces keep the tint but drop the second blur and shadow |
 | `ntn-glass--flat` | With `ntn-glass`: no lit top edge, for that element and everything inside. Use it over the plain `ntn-ambient` glow; keep the edge over a photo |
 | `ntn-glass--clear` | With `ntn-glass`: a thinner fill, for that element and everything inside. Use it over a quiet backdrop where more of the artwork should show |
 | `ntn-glass--frosted` | With `ntn-glass`: a denser fill, for that element and everything inside. Use it where text sits over a busy, full-strength photo |
@@ -987,7 +1023,9 @@ the `?` means nothing to a screen reader:
 
 A wrapper block; `table`, `th`, `td` are styled by tag. Cell classes: `__num` (right-aligned
 mono), `__primary` (emphasised first column), `__actions` (right-aligned button cell),
-`__empty` (empty-state cell). Modifiers: `--bevel`, `--striped`; they combine
+`__empty` (empty-state cell). A row header (`<th scope="row">` in `<tbody>`, the cell that names
+its row) is drawn as a body cell with the `__primary` emphasis, so it needs no class.
+Modifiers: `--bevel`, `--striped`; they combine
 (`ntn-table ntn-table--bevel ntn-table--striped`). A table set inside padded content (a section
 without `__body--bleed`, a padded card or modal body) can take a frame in the card's border
 colour (`--ntn-card-border`). `--framed` draws all four sides with rounded corners, and the

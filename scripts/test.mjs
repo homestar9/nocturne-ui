@@ -333,12 +333,34 @@ try {
     .filter((m) => m[1].split('.ntn-tree__group').length - 1 === Number(m[2])).map((m) => Number(m[2])));
   check([...Array(8)].every((_, i) => flushLevels.has(i + 1)), `a --flush tree indents each level by its depth (levels ${[...flushLevels].sort((a, b) => a - b).join(',')})`);
 
+  // NTN-63: a row header (tbody th) is a body cell, so every rule that drops or recolours the last
+  // row's rule, or draws the striped rule, matches th too.
+  const rowHead = rules.find((r) => r.sel === '.ntn-table tbody th');
+  check(rowHead && /white-space:\s*normal/.test(rowHead.body) && /user-select:\s*auto/.test(rowHead.body) && /--ntn-border-subtle/.test(rowHead.body),
+    'a row header cell (tbody th) wraps, can be selected and takes the body rule');
+  const tdOnly = rules.filter((r) => /tr:last-child td\b|--striped tbody td\b/.test(r.sel)).map((r) => r.sel);
+  check(tdOnly.length === 0, '...and no last-row or striped rule targets td alone' + (tdOnly.length ? ': ' + tdOnly.join(' | ') : ''));
+
+  // A section body with nothing before it (no head, no description) takes no top margin.
+  const headless = rules.find((r) => r.sel === '.ntn-section__body:first-child');
+  check(headless && /margin-top:\s*0/.test(headless.body), 'a headless section body has no top margin');
+
+  // Flush accordion: no box of its own, so no frame, ring, lit rim or glass.
+  const accFlush = rules.find((r) => r.sel === '.ntn-accordion--flush');
+  check(accFlush && /border:\s*0/.test(accFlush.body) && /box-shadow:\s*none/.test(accFlush.body) && /background:\s*transparent/.test(accFlush.body),
+    '.ntn-accordion--flush drops the frame, ring and fill');
+  check(rules.some((r) => /::after$/.test(r.sel) && r.sel.includes('.ntn-accordion,') && r.sel.includes(':not(.ntn-edge--shine, .ntn-accordion--flush)')),
+    '...and takes no lit rim');
+  const glassSurface = rules.find((r) => r.sel.startsWith(':where(.ntn-glass):is(') && /backdrop-filter/.test(r.body));
+  check(glassSurface && glassSurface.sel.includes('.ntn-accordion:not(.ntn-accordion--flush)') && !/\.ntn-accordion[,)]/.test(glassSurface.sel),
+    '...and no glass: it shows its card\'s');
+
   console.log('Role sizes (NTN-30)');
   // These rules size themselves from a role token, never a literal, so retuning the token (density)
   // moves them all. Selector → token it must read.
   const ROLE_SIZES = {
     '.ntn-combo__trigger': 'control-pad-y', '.ntn-combo--sm .ntn-combo__trigger': 'control-pad-y',
-    '.ntn-table th': 'row-pad-y', '.ntn-table td': 'row-pad-y',
+    '.ntn-table th': 'row-pad-y', '.ntn-table td': 'row-pad-y', '.ntn-table tbody th': 'row-pad-y',
     '.ntn-tree__row': 'row-min-h', '.ntn-tree--sm .ntn-tree__row': 'row-min-h',
     '.ntn-menu__item': 'item-pad-y', '.ntn-menu__label': 'item-pad-y', '.ntn-combo__option': 'item-pad-y',
     '.ntn-daterange__preset': 'item-pad-y', '.ntn-sidebar__item': 'item-pad-y',
@@ -348,8 +370,9 @@ try {
     '.ntn-modal__head': 'gutter', '.ntn-modal__body': 'gutter', '.ntn-modal__foot': 'gutter', '.ntn-popover': 'gutter',
     '.ntn-toolbar': 'gutter', '.ntn-filters': 'gutter',
     '.ntn-card--flush .ntn-sections': 'gutter', '.ntn-section + .ntn-section': 'section-gap',
-    '.ntn-card--flush .ntn-table th:first-child, .ntn-card--flush .ntn-table td:first-child': 'gutter',
-    '.ntn-card--flush .ntn-table th:last-child, .ntn-card--flush .ntn-table td:last-child': 'gutter',
+    '.ntn-card--flush .ntn-table:not(.ntn-table--framed, .ntn-table--framed-x, .ntn-table--framed-top) th:first-child, .ntn-card--flush .ntn-table:not(.ntn-table--framed, .ntn-table--framed-x, .ntn-table--framed-top) td:first-child': 'gutter',
+    '.ntn-card--flush .ntn-table:not(.ntn-table--framed, .ntn-table--framed-x, .ntn-table--framed-top) th:last-child, .ntn-card--flush .ntn-table:not(.ntn-table--framed, .ntn-table--framed-x, .ntn-table--framed-top) td:last-child': 'gutter',
+    '.ntn-accordion--flush .ntn-accordion__item > summary': 'gutter', '.ntn-accordion--flush .ntn-accordion__panel': 'gutter',
     '.ntn-alert': 'box-pad-y', '.ntn-toast': 'box-pad-y', '.ntn-accordion__item > summary': 'box-pad-y',
     '.ntn-field': 'field-gap', '.ntn-select': 'field-gap', '.ntn-combo': 'field-gap', '.ntn-daterange': 'field-gap',
     '.ntn-page': 'layout-gap', '.ntn-grid': 'layout-gap', '.ntn-pager__page': 'control-sm',
