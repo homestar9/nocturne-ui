@@ -6,6 +6,8 @@ renamed or removed class names and tokens.
 
 ## [Unreleased]
 
+## 1.23.0 — 2026-12-11
+
 ### Added
 - **Sub-navigation: `ntn-subnav`.** A `<nav>` of `__link`s to the sibling pages behind one
   sidebar entry, with `aria-current="page"` on the current one. It looks like the default
