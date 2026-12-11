@@ -173,6 +173,7 @@
       <div class="ntn-sidebar__group">
         <p class="ntn-sidebar__section">Navigation</p>
         <a class="ntn-sidebar__item" href="#tabs"><i class="fa-light fa-folder"></i><span>Tabs</span></a>
+        <a class="ntn-sidebar__item" href="#subnav"><i class="fa-light fa-sitemap"></i><span>Sub-navigation</span></a>
         <a class="ntn-sidebar__item" href="#crumbs"><i class="fa-light fa-angles-right"></i><span>Breadcrumbs</span></a>
         <a class="ntn-sidebar__item" href="#menu"><i class="fa-light fa-bars"></i><span>Menu</span></a>
         <a class="ntn-sidebar__item" href="#dropdown"><i class="fa-light fa-caret-down"></i><span>Dropdown · Popover</span></a>
@@ -243,8 +244,8 @@
           </header>
           <div class="ntn-card"><div class="ntn-card__body ntn-stack">
             <textarea hidden data-sink-source="From a CDN" data-sink-lang="html" data-sink-inline>
-              <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.22.0/dist/nocturne.css">
-              <script type="module" src="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.22.0/js/nocturne.js"></script>
+              <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.23.0/dist/nocturne.css">
+              <script type="module" src="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.23.0/js/nocturne.js"></script>
             </textarea>
             <div class="ntn-row">
               <a class="ntn-btn ntn-btn--sm ntn-btn--primary" href="dashboard.html"><i class="fa-light fa-gauge-high"></i>Example: Dashboard</a>
@@ -263,8 +264,8 @@
               <title>My app</title>
               <!-- Paint the stored theme before first paint, so light users never see a dark flash. -->
               <script>try{var p=localStorage.getItem('ntn-theme')||'dark';document.documentElement.setAttribute('data-theme',p==='auto'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):p)}catch(e){}</script>
-              <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.22.0/dist/nocturne.css">
-              <script type="module" src="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.22.0/js/nocturne.js"></script>
+              <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.23.0/dist/nocturne.css">
+              <script type="module" src="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.23.0/js/nocturne.js"></script>
               <!-- Icons: Font Awesome. The free set has no Light weight, so the rule below draws Light
                    classes with the Solid faces. Swap both for your Pro kit if you have one. -->
               <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
@@ -322,7 +323,7 @@
             <html lang="en" data-theme="dark">
 
             <!-- Accent: load at most one theme after nocturne.css. Violet needs none. -->
-            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.22.0/themes/emerald.css">
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.23.0/themes/emerald.css">
 
             <!-- Density: compact tightens the whole app; it also works on any subtree. -->
             <html lang="en" data-theme="dark" data-density="compact">
@@ -4011,12 +4012,12 @@
           <header class="sink__head">
             <h2 class="sink__title">Modal</h2>
             <code class="sink__code">.ntn-modal</code>
-            <p class="sink__note">A native <code>&lt;dialog&gt;</code>. Open it with <code>data-ntn-open="#id"</code>.</p>
+            <p class="sink__note">A native <code>&lt;dialog&gt;</code>. Open it with <code>data-ntn-open="#id"</code>. Taller than the window, it keeps its head and foot and scrolls its body.</p>
           </header>
           <div class="ntn-card"><div class="ntn-card__body">
             <div class="ntn-row">
               <button class="ntn-btn ntn-btn--primary" data-ntn-open="#invite" data-sink-example="Trigger and dialog"><i class="fa-light fa-user-plus"></i>Open invite dialog</button>
-              <button class="ntn-btn" data-ntn-open="#terms" data-sink-example="Large (--lg)">Open a large dialog</button>
+              <button class="ntn-btn" data-ntn-open="#terms" data-sink-example="Large (--lg), taller than the window">Open a tall, large dialog</button>
             </div>
           </div></div>
           <dialog class="ntn-modal" id="invite" data-sink-example="Trigger and dialog">
@@ -4065,23 +4066,46 @@
               <button class="ntn-btn ntn-btn--primary" type="button" id="invite-send">Send invite</button>
             </footer>
           </dialog>
-          <dialog class="ntn-modal ntn-modal--lg" id="terms" data-sink-example="Large (--lg)">
-            <header class="ntn-modal__head">
-              <div>
-                <h2 class="ntn-modal__title">Data processing terms</h2>
-                <p class="ntn-modal__desc">The wide dialog, for reading or a two-column form.</p>
+          <!-- Taller than most windows: the head and foot stay put and the body scrolls. The parts sit
+               inside a <form method="dialog">, the other modal shape. -->
+          <dialog class="ntn-modal ntn-modal--lg" id="terms" data-sink-example="Large (--lg), taller than the window">
+            <form method="dialog">
+              <header class="ntn-modal__head">
+                <div>
+                  <h2 class="ntn-modal__title">Data processing terms</h2>
+                  <p class="ntn-modal__desc">The wide dialog, for reading or a two-column form. Taller than the window, it scrolls its body.</p>
+                </div>
+                <button type="button" class="ntn-modal__close" aria-label="Close" data-ntn-close><i class="fa-light fa-xmark"></i></button>
+              </header>
+              <div class="ntn-modal__body">
+                <div class="ntn-grid ntn-grid--2">
+                  <p>We process workspace data only to run the service you asked for, in the region you chose.</p>
+                  <p>Backups stay in the same region and are deleted 30 days after the workspace is.</p>
+                </div>
+                <div class="ntn-table">
+                  <table>
+                    <thead>
+                      <tr><th scope="col">Data</th><th scope="col">Purpose</th><th scope="col">Kept for</th></tr>
+                    </thead>
+                    <tbody>
+                      <tr><th scope="row">Account details</th><td>Sign-in and billing</td><td>Life of the account</td></tr>
+                      <tr><th scope="row">Workspace content</th><td>Running the service</td><td>Until you delete it</td></tr>
+                      <tr><th scope="row">Backups</th><td>Recovery after a failure</td><td>30 days</td></tr>
+                      <tr><th scope="row">Access logs</th><td>Security and audits</td><td>12 months</td></tr>
+                      <tr><th scope="row">Support tickets</th><td>Answering your requests</td><td>24 months</td></tr>
+                      <tr><th scope="row">Usage metrics</th><td>Capacity planning</td><td>90 days, then aggregated</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p>Sub-processors host the service and send email on our behalf. Each is bound by the same terms, and we list them on the trust page thirty days before any change.</p>
+                <p>You can export or delete workspace data at any time from Settings. Deletion is final once the backup window has passed.</p>
+                <p>We tell you within 72 hours of finding a breach that affects your data, with what happened, what it touched and what we are doing about it.</p>
+                <p>These terms follow the main agreement. Where the two differ on personal data, these terms win.</p>
               </div>
-              <button type="button" class="ntn-modal__close" aria-label="Close" data-ntn-close><i class="fa-light fa-xmark"></i></button>
-            </header>
-            <div class="ntn-modal__body">
-              <div class="ntn-grid ntn-grid--2">
-                <p>We process workspace data only to run the service you asked for, in the region you chose.</p>
-                <p>Backups stay in the same region and are deleted 30 days after the workspace is.</p>
-              </div>
-            </div>
-            <footer class="ntn-modal__foot">
-              <button class="ntn-btn ntn-btn--primary" data-ntn-close>Done</button>
-            </footer>
+              <footer class="ntn-modal__foot">
+                <button class="ntn-btn ntn-btn--primary">Done</button>
+              </footer>
+            </form>
           </dialog>
         </section>
 
@@ -4176,6 +4200,33 @@
               </div>
             </div>
           </div>
+        </section>
+
+        <!-- ── Sub-navigation ─────────────────────────────────────────── -->
+        <section class="sink" id="subnav" data-sink-ref="sub-navigation--ntn-subnav">
+          <header class="sink__head">
+            <h2 class="sink__title">Sub-navigation</h2>
+            <code class="sink__code">.ntn-subnav</code>
+            <p class="sink__note">Links to the sibling pages behind one sidebar entry, drawn as underline tabs. No script: Tab reaches every link, and the current page carries <code>aria-current="page"</code>. Each link loads its own page, which marks itself current; here they all point back to this section.</p>
+          </header>
+          <div class="ntn-card"><div class="ntn-card__body ntn-stack">
+            <span class="sink__label">Icon, count badge and a disabled link</span>
+            <nav class="ntn-subnav" aria-label="Users" data-sink-example="Icon, count badge and a disabled link">
+              <a class="ntn-subnav__link" href="#subnav" aria-current="page"><i class="fa-light fa-users"></i>Users</a>
+              <a class="ntn-subnav__link" href="#subnav">User types</a>
+              <a class="ntn-subnav__link" href="#subnav">Login attempts<span class="ntn-badge ntn-badge--count">3</span></a>
+              <a class="ntn-subnav__link" role="link" aria-disabled="true">Audit log</a>
+            </nav>
+            <span class="sink__label">In a narrow column, it scrolls sideways</span>
+            <div style="max-width:260px" data-sink-example="In a narrow column, it scrolls sideways">
+              <nav class="ntn-subnav" aria-label="Redirects">
+                <a class="ntn-subnav__link" href="#subnav" aria-current="page">Redirects</a>
+                <a class="ntn-subnav__link" href="#subnav">404 log</a>
+                <a class="ntn-subnav__link" href="#subnav">Import</a>
+                <a class="ntn-subnav__link" href="#subnav">Settings</a>
+              </nav>
+            </div>
+          </div></div>
         </section>
 
         <!-- ── Breadcrumbs ────────────────────────────────────────────── -->

@@ -36,6 +36,9 @@ Rules of the shell:
 
 - The sidebar owns product navigation; the top bar owns search, notifications, and the account.
 - Never put primary navigation in both.
+- When one sidebar entry covers several sibling pages, a sub-navigation strip (`ntn-subnav`)
+  under the page header moves between them. It never repeats sidebar entries, and a strip with
+  only one link is not drawn.
 - The page header (`ntn-page__head`) carries the H1 and the page's own actions — one primary
   button at most.
 - Collapse to the rail with `data-ntn-toggle=".ntn-sidebar"` on a top-bar icon button.

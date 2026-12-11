@@ -596,6 +596,10 @@ A native `<dialog>`. Elements: `__head` `__title` `__desc` `__close` `__body` `_
 Modifiers: `--sm` `--lg`. Open with `data-ntn-open="#id"`, close with `data-ntn-close`
 (or `dialog.showModal()` / `.close()`).
 
+A dialog taller than the window keeps its head and foot on screen and scrolls its body, so put
+the content in `__body`. Head, body and foot may sit straight in the `<dialog>` or inside a
+`<form method="dialog">` in it.
+
 ```html
 <button class="ntn-btn" data-ntn-open="#invite">Send invite</button>
 
@@ -1425,8 +1429,27 @@ tabs wider than its container scrolls, and the selected tab is kept in view. Fir
 <section id="invoices" hidden>…</section>
 ```
 
-Tabs switch views inside one page; they are not navigation. More than about six, or labels
-longer than two words, means a vertical list or a sidebar instead.
+Tabs switch views inside one page; to move between sibling pages, use `ntn-subnav`. More than
+about six, or labels longer than two words, means a vertical list or a sidebar instead.
+
+## Sub-navigation — `ntn-subnav`
+
+A strip of links to the sibling pages behind one sidebar entry (Users · User types · Login
+attempts), drawn like the underline tabs. It is navigation, not a tablist: a `<nav>` with an
+`aria-label`, and the current page's link carries `aria-current="page"`. It needs no script:
+every link stays in the tab order, arrow keys do nothing, and nothing slides, because each link
+loads a page. A strip wider than its container scrolls sideways.
+
+Element: `__link`, which takes a leading `<i>` and an `ntn-badge--count` like a tab. Disable a link
+with `role="link" aria-disabled="true"` and no `href`, so it cannot navigate.
+
+```html
+<nav class="ntn-subnav" aria-label="Users">
+  <a class="ntn-subnav__link" href="/admin/users" aria-current="page"><i class="fa-light fa-users"></i>Users</a>
+  <a class="ntn-subnav__link" href="/admin/userTypes">User types</a>
+  <a class="ntn-subnav__link" href="/admin/loginAttempts">Login attempts<span class="ntn-badge ntn-badge--count">3</span></a>
+</nav>
+```
 
 ## Breadcrumbs — `ntn-crumbs`
 

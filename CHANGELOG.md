@@ -6,6 +6,27 @@ renamed or removed class names and tokens.
 
 ## [Unreleased]
 
+## 1.23.0 — 2026-12-11
+
+### Added
+- **Sub-navigation: `ntn-subnav`.** A `<nav>` of `__link`s to the sibling pages behind one
+  sidebar entry, with `aria-current="page"` on the current one. It looks like the default
+  underline tabs (one `tab-strip` mixin draws both) but takes no script: every link stays in the
+  tab order and arrow keys do nothing. It scrolls sideways when it overflows. In forced-colours
+  mode the current link's underline, and a selected tab's fallback underline, are Highlight.
+  (NTN-64)
+
+### Changed
+- **Tab underline without the script.** Tabs stretch to the strip's height, and the strip's
+  clip no longer cuts the per-tab underline to 1px, so the no-script underline is the full 2px
+  wherever the sliding ink would sit. Labels and the strip's height are unchanged. (NTN-64)
+
+### Fixed
+- **Tall modals.** A modal taller than the window clipped its foot, so its buttons could not be
+  reached. The open modal is now a flex column: the head and foot keep their size and the body
+  scrolls, with the head, body and foot straight in the `<dialog>` or inside a
+  `<form method="dialog">`. Children of the body (a table) keep their height. (NTN-65)
+
 ## 1.22.0 — 2026-12-08
 
 ### Added
