@@ -372,7 +372,7 @@ try {
     '.ntn-menu__item': 'item-pad-y', '.ntn-menu__label': 'item-pad-y', '.ntn-combo__option': 'item-pad-y',
     '.ntn-daterange__preset': 'item-pad-y', '.ntn-sidebar__item': 'item-pad-y',
     '.ntn-sidebar__sub .ntn-sidebar__item': 'item-pad-y', '.ntn-sidebar[data-collapsed] .ntn-sidebar__item': 'item-pad-y',
-    '.ntn-tabs__tab': 'item-pad-y', '.ntn-tabs--pill .ntn-tabs__tab': 'item-pad-y', '.ntn-pager__step': 'item-pad-y',
+    '.ntn-tabs__tab': 'item-pad-y', '.ntn-tabs--pill .ntn-tabs__tab': 'item-pad-y', '.ntn-subnav__link': 'item-pad-y', '.ntn-pager__step': 'item-pad-y',
     '.ntn-card__head': 'gutter', '.ntn-card__body': 'gutter', '.ntn-card__foot': 'gutter', '.ntn-stat': 'gutter',
     '.ntn-modal__head': 'gutter', '.ntn-modal__body': 'gutter', '.ntn-modal__foot': 'gutter', '.ntn-popover': 'gutter',
     '.ntn-toolbar': 'gutter', '.ntn-filters': 'gutter',

@@ -53,6 +53,39 @@
   i { color: var(--ntn-accent-300); }
 }
 
+/// An underline strip (ntn-tabs, ntn-subnav): a row of items on the strip's bottom rule, scrolling
+/// sideways with the scrollbar hidden. Each `&__#{$item}` is muted text whose 2px accent underline
+/// marks the item matching $current. Forced-colours mode draws transparent borders, so there the
+/// current item's underline is Highlight. Items stretch to the strip's height, so every underline
+/// ends on the strip's clip edge, where the tabs' sliding ink sits, whatever an item holds (a
+/// badge makes it taller). Include it after the host's own declarations.
+@mixin tab-strip($item, $current) {
+  display: flex; align-items: stretch; gap: var(--ntn-space-1); max-width: 100%;
+  border-bottom: 1px solid var(--ntn-border-default);
+  overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -ms-overflow-style: none;
+
+  &::-webkit-scrollbar { display: none; }
+  &__#{$item} {
+    display: inline-flex; align-items: center; gap: 7px; flex: 0 0 auto; margin: 0 var(--ntn-space-2); padding: 0 2px calc(var(--ntn-item-pad-y) + 2px);
+    min-height: var(--ntn-target-min);
+    background: transparent; border: 0; border-bottom: 2px solid transparent; border-radius: 0;
+    color: var(--ntn-text-muted); font-family: var(--ntn-font-sans); font-size: var(--ntn-font-size-sm); font-weight: var(--ntn-weight-medium);
+    line-height: normal; // a <button>'s own; a link would take the page's taller one
+    white-space: nowrap; cursor: pointer;
+    @include transition(color, border-color);
+
+    i { font-size: 14px; }
+    @include hover { color: var(--ntn-text-secondary); }
+    &:focus-visible { border-radius: var(--ntn-radius-xs); @include focus-ring; }
+    &#{$current} {
+      color: var(--ntn-text-primary); border-bottom-color: var(--ntn-accent-500);
+
+      @media (forced-colors: active) { border-bottom-color: Highlight; }
+    }
+    &:disabled, &[aria-disabled="true"] { @include disabled; }
+  }
+}
+
 /// The track of a pill control (ntn-tabs--pill, ntn-toggle-group--pill): a recessed band, 3px
 /// around its items, that the sliding pill moves inside.
 @mixin pill-track {

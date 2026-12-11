@@ -173,6 +173,7 @@
       <div class="ntn-sidebar__group">
         <p class="ntn-sidebar__section">Navigation</p>
         <a class="ntn-sidebar__item" href="#tabs"><i class="fa-light fa-folder"></i><span>Tabs</span></a>
+        <a class="ntn-sidebar__item" href="#subnav"><i class="fa-light fa-sitemap"></i><span>Sub-navigation</span></a>
         <a class="ntn-sidebar__item" href="#crumbs"><i class="fa-light fa-angles-right"></i><span>Breadcrumbs</span></a>
         <a class="ntn-sidebar__item" href="#menu"><i class="fa-light fa-bars"></i><span>Menu</span></a>
         <a class="ntn-sidebar__item" href="#dropdown"><i class="fa-light fa-caret-down"></i><span>Dropdown · Popover</span></a>
@@ -4199,6 +4200,33 @@
               </div>
             </div>
           </div>
+        </section>
+
+        <!-- ── Sub-navigation ─────────────────────────────────────────── -->
+        <section class="sink" id="subnav" data-sink-ref="sub-navigation--ntn-subnav">
+          <header class="sink__head">
+            <h2 class="sink__title">Sub-navigation</h2>
+            <code class="sink__code">.ntn-subnav</code>
+            <p class="sink__note">Links to the sibling pages behind one sidebar entry, drawn as underline tabs. No script: Tab reaches every link, and the current page carries <code>aria-current="page"</code>.</p>
+          </header>
+          <div class="ntn-card"><div class="ntn-card__body ntn-stack">
+            <span class="sink__label">Icon, count badge and a disabled link</span>
+            <nav class="ntn-subnav" aria-label="Users" data-sink-example="Icon, count badge and a disabled link">
+              <a class="ntn-subnav__link" href="#subnav" aria-current="page"><i class="fa-light fa-users"></i>Users</a>
+              <a class="ntn-subnav__link" href="#subnav">User types</a>
+              <a class="ntn-subnav__link" href="#subnav">Login attempts<span class="ntn-badge ntn-badge--count">3</span></a>
+              <a class="ntn-subnav__link" role="link" aria-disabled="true">Audit log</a>
+            </nav>
+            <span class="sink__label">In a narrow column, it scrolls sideways</span>
+            <div style="max-width:260px" data-sink-example="In a narrow column, it scrolls sideways">
+              <nav class="ntn-subnav" aria-label="Redirects">
+                <a class="ntn-subnav__link" href="#subnav" aria-current="page">Redirects</a>
+                <a class="ntn-subnav__link" href="#subnav">404 log</a>
+                <a class="ntn-subnav__link" href="#subnav">Import</a>
+                <a class="ntn-subnav__link" href="#subnav">Settings</a>
+              </nav>
+            </div>
+          </div></div>
         </section>
 
         <!-- ── Breadcrumbs ────────────────────────────────────────────── -->
