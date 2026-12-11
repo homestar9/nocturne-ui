@@ -210,6 +210,13 @@ try {
     return !(r && /overflow:\s*clip/.test(r.body) && /overflow-clip-margin:\s*var\(--ntn-hairline\)/.test(r.body));
   });
   check(unclippedRim.length === 0, 'clipped surfaces use overflow: clip with a hairline of clip margin, so the rim still paints' + (unclippedRim.length ? ': ' + unclippedRim.join(' ') : ''));
+  // A modal taller than the window (the browser caps it) scrolls its body, so the foot stays on screen.
+  const column = (s) => rules.some((r) => r.sel === s && /display:\s*flex/.test(r.body) && /flex-direction:\s*column/.test(r.body));
+  const modalBody = rules.find((r) => r.sel === '.ntn-modal__body');
+  const modalKids = rules.find((r) => r.sel === '.ntn-modal__body > *');
+  check(column('.ntn-modal[open]') && column('.ntn-modal > form') && modalBody && /overflow-y:\s*auto/.test(modalBody.body)
+    && modalKids && /flex-shrink:\s*0/.test(modalKids.body),
+    'an open modal is a flex column (in a <form> too) whose body scrolls without squashing its children (NTN-65)');
 
   console.log('One disabled treatment');
   const disabledRules = rules.filter((r) => /:disabled|\[aria-disabled=("?)true\1\]/.test(r.sel) && /(?:^|[;\s])opacity:/.test(r.body));
@@ -365,7 +372,7 @@ try {
     '.ntn-menu__item': 'item-pad-y', '.ntn-menu__label': 'item-pad-y', '.ntn-combo__option': 'item-pad-y',
     '.ntn-daterange__preset': 'item-pad-y', '.ntn-sidebar__item': 'item-pad-y',
     '.ntn-sidebar__sub .ntn-sidebar__item': 'item-pad-y', '.ntn-sidebar[data-collapsed] .ntn-sidebar__item': 'item-pad-y',
-    '.ntn-tabs__tab': 'item-pad-y', '.ntn-tabs--pill .ntn-tabs__tab': 'item-pad-y', '.ntn-pager__step': 'item-pad-y',
+    '.ntn-tabs__tab': 'item-pad-y', '.ntn-tabs--pill .ntn-tabs__tab': 'item-pad-y', '.ntn-subnav__link': 'item-pad-y', '.ntn-pager__step': 'item-pad-y',
     '.ntn-card__head': 'gutter', '.ntn-card__body': 'gutter', '.ntn-card__foot': 'gutter', '.ntn-stat': 'gutter',
     '.ntn-modal__head': 'gutter', '.ntn-modal__body': 'gutter', '.ntn-modal__foot': 'gutter', '.ntn-popover': 'gutter',
     '.ntn-toolbar': 'gutter', '.ntn-filters': 'gutter',

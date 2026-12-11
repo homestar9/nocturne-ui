@@ -135,6 +135,15 @@ console.log('Tabs announce real changes only, and refresh() is quiet (R13)');
   check(events.join(',') === 'x:initial', `a newly rendered list is announced once with initial (events: ${events.join(',')})`);
 }
 
+console.log('Sub-navigation is left alone: links, not tabs (NTN-64)');
+{
+  const markup = '<nav class="ntn-subnav" aria-label="Users"><a class="ntn-subnav__link" href="/users" aria-current="page">Users</a><a class="ntn-subnav__link" href="/types">User types</a></nav>';
+  const { document, mod } = await page(markup);
+  mod.refresh();
+  check(document.querySelector('.ntn-subnav').outerHTML === markup,
+    'start() and refresh() add no role, tabindex, aria-selected or ink to a subnav, so Tab reaches every link');
+}
+
 console.log('Tab ink follows a tab that resizes on its own (NTN-32)');
 {
   // jsdom has no layout and no ResizeObserver: stub both, then resize a tab without a window resize.
