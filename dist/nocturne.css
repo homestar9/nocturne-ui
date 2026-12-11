@@ -4665,7 +4665,9 @@ i:is([class*=fa-], [data-icon], :empty) {
   }
 }
 
-/* Modal — native <dialog>. Open with dialog.showModal(). */
+/* Modal — native <dialog>. Open with dialog.showModal(). The browser caps a modal dialog at the
+   window; the open dialog is a flex column, so a taller one keeps its head and foot and scrolls its
+   body. Head, body and foot may sit inside a <form method="dialog">, which takes the column too. */
 .ntn-modal {
   width: 100%;
   max-width: 520px;
@@ -4686,7 +4688,14 @@ i:is([class*=fa-], [data-icon], :empty) {
   backdrop-filter: var(--ntn-blur-scrim);
 }
 .ntn-modal[open] {
+  display: flex;
+  flex-direction: column;
   animation: ntn-rise var(--ntn-dur-fast) var(--ntn-ease-out);
+}
+.ntn-modal > form {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
 }
 .ntn-modal__head {
   display: flex;
@@ -4735,6 +4744,10 @@ i:is([class*=fa-], [data-icon], :empty) {
   display: flex;
   flex-direction: column;
   gap: var(--ntn-layout-gap);
+  overflow-y: auto;
+}
+.ntn-modal__body > * {
+  flex-shrink: 0;
 }
 .ntn-modal__foot {
   display: flex;

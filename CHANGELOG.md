@@ -6,6 +6,12 @@ renamed or removed class names and tokens.
 
 ## [Unreleased]
 
+### Fixed
+- **Tall modals.** A modal taller than the window clipped its foot, so its buttons could not be
+  reached. The open modal is now a flex column: the head and foot keep their size and the body
+  scrolls, with the head, body and foot straight in the `<dialog>` or inside a
+  `<form method="dialog">`. Children of the body (a table) keep their height. (NTN-65)
+
 ## 1.22.0 — 2026-12-08
 
 ### Added

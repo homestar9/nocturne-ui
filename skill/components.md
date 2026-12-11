@@ -596,6 +596,10 @@ A native `<dialog>`. Elements: `__head` `__title` `__desc` `__close` `__body` `_
 Modifiers: `--sm` `--lg`. Open with `data-ntn-open="#id"`, close with `data-ntn-close`
 (or `dialog.showModal()` / `.close()`).
 
+A dialog taller than the window keeps its head and foot on screen and scrolls its body, so put
+the content in `__body`. Head, body and foot may sit straight in the `<dialog>` or inside a
+`<form method="dialog">` in it.
+
 ```html
 <button class="ntn-btn" data-ntn-open="#invite">Send invite</button>
 

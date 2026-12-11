@@ -210,6 +210,13 @@ try {
     return !(r && /overflow:\s*clip/.test(r.body) && /overflow-clip-margin:\s*var\(--ntn-hairline\)/.test(r.body));
   });
   check(unclippedRim.length === 0, 'clipped surfaces use overflow: clip with a hairline of clip margin, so the rim still paints' + (unclippedRim.length ? ': ' + unclippedRim.join(' ') : ''));
+  // A modal taller than the window (the browser caps it) scrolls its body, so the foot stays on screen.
+  const column = (s) => rules.some((r) => r.sel === s && /display:\s*flex/.test(r.body) && /flex-direction:\s*column/.test(r.body));
+  const modalBody = rules.find((r) => r.sel === '.ntn-modal__body');
+  const modalKids = rules.find((r) => r.sel === '.ntn-modal__body > *');
+  check(column('.ntn-modal[open]') && column('.ntn-modal > form') && modalBody && /overflow-y:\s*auto/.test(modalBody.body)
+    && modalKids && /flex-shrink:\s*0/.test(modalKids.body),
+    'an open modal is a flex column (in a <form> too) whose body scrolls without squashing its children (NTN-65)');
 
   console.log('One disabled treatment');
   const disabledRules = rules.filter((r) => /:disabled|\[aria-disabled=("?)true\1\]/.test(r.sel) && /(?:^|[;\s])opacity:/.test(r.body));
