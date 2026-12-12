@@ -418,6 +418,97 @@ console.log('Date picker year (NTN-52)');
   check(firstDay(tw, 1) === '2032-01-01', `repeated steps set the year, never add up (${firstDay(tw, 1)})`);
 }
 
+console.log('Date picker: instant commit, presets anchored to max (1.24)');
+{
+  const presets = '<div class="ntn-daterange__presets">' +
+    ['7', 'today', 'yesterday', 'month', 'last-month', 'ytd'].map((k) => `<button type="button" class="ntn-daterange__preset" data-ntn-range="${k}">${k}</button>`).join('') + '</div>';
+  const mk = (attrs, foot = '') => `<div class="ntn-daterange" data-ntn-daterange ${attrs}>
+     <button type="button" class="ntn-daterange__trigger" aria-expanded="false"><span class="ntn-daterange__value" data-ntn-daterange-label></span></button>
+     <div class="ntn-daterange__panel" hidden>${presets}
+       <div class="ntn-daterange__cals"><div class="ntn-daterange__cal" data-ntn-cal="0"></div></div>
+       <footer class="ntn-daterange__foot">${foot}</footer>
+     </div>
+   </div>`;
+  const apply = '<button type="button" data-ntn-daterange-apply>Apply</button>';
+  const { document, window } = await page(
+    `<form id="f">
+       ${mk('id="inst" data-ntn-commit="instant" data-ntn-name="when" data-ntn-start="2026-03-01" data-ntn-end="2026-03-02" data-ntn-max="2026-03-15"')}
+       ${mk('id="one" data-ntn-commit="instant" data-ntn-single data-ntn-start="2026-03-01"', apply)}
+       ${mk('id="draft" data-ntn-start="2026-03-01" data-ntn-end="2026-03-02" data-ntn-max="2026-03-15"', apply)}
+       ${mk('id="nomax" data-ntn-start="2026-03-01" data-ntn-end="2026-03-02"')}
+     </form>
+     <p id="away">elsewhere</p>`);
+  const $ = (sel) => document.querySelector(sel);
+  const data = () => new window.FormData($('#f'));
+  const events = [];
+  const changes = [];
+  $('#f').addEventListener('ntn:daterangechange', (e) => events.push(e.target.id + ':' + e.detail.start + '/' + e.detail.end));
+  $('#f').addEventListener('change', (e) => changes.push(e.target.id));
+  const open = (r) => click(r.querySelector('.ntn-daterange__trigger'));
+  const day = (r, iso) => click(r.querySelector(`[data-ntn-day="${iso}"]`));
+  const preset = (r, k) => click(r.querySelector(`[data-ntn-range="${k}"]`));
+  const committed = (r) => `${r.dataset.ntnStart}/${r.dataset.ntnEnd}`;
+  const pressed = (r) => [...r.querySelectorAll('[data-ntn-range][aria-pressed="true"]')].map((p) => p.dataset.ntnRange).join(',');
+
+  const inst = $('#inst');
+  open(inst);
+  day(inst, '2026-03-05');
+  check(inst.ntnRange.open && committed(inst) === '2026-03-01/2026-03-02' && !events.length, 'instant: the first day of a range commits nothing');
+  day(inst, '2026-03-09');
+  check(!inst.ntnRange.open && committed(inst) === '2026-03-05/2026-03-09' && data().get('when-end') === '2026-03-09',
+    `instant: the second day commits and closes, with no Apply button (${committed(inst)})`);
+  check(events.join() === 'inst:2026-03-05/2026-03-09' && changes.join() === 'inst', `...firing ntn:daterangechange and change, as Apply does (${events.join()}; ${changes.join()})`);
+
+  open(inst);
+  day(inst, '2026-03-11');
+  document.body.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+  check(!inst.ntnRange.open && committed(inst) === '2026-03-05/2026-03-09' && events.length === 1, 'instant: Escape drops a half-picked range');
+  open(inst);
+  day(inst, '2026-03-11');
+  click($('#away'));
+  check(!inst.ntnRange.open && committed(inst) === '2026-03-05/2026-03-09' && events.length === 1, '...and so does an outside click');
+
+  open(inst);
+  preset(inst, '7');
+  check(!inst.ntnRange.open && committed(inst) === '2026-03-09/2026-03-15' && events.length === 2,
+    `instant: a preset commits at once, and counts back from a past data-ntn-max (${committed(inst)})`);
+
+  const one = $('#one');
+  open(one);
+  day(one, '2026-03-20');
+  check(!one.ntnRange.open && committed(one) === '2026-03-20/2026-03-20' && events.at(-1) === 'one:2026-03-20/2026-03-20',
+    'instant, single date: the day click commits, Apply button or not');
+
+  const draft = $('#draft');
+  const cases = { 7: '2026-03-09/2026-03-15', today: '2026-03-15/2026-03-15', yesterday: '2026-03-14/2026-03-14',
+    month: '2026-03-01/2026-03-15', 'last-month': '2026-02-01/2026-02-28', ytd: '2026-01-01/2026-03-15' };
+  for (const [k, want] of Object.entries(cases)) {
+    const was = committed(draft);
+    open(draft);
+    preset(draft, k);
+    const p = pressed(draft);
+    check(draft.ntnRange.open && committed(draft) === was, `draft mode: preset ${k} stays a draft`);
+    click(draft.querySelector('[data-ntn-daterange-apply]'));
+    check(committed(draft) === want && p.split(',').includes(k), `preset ${k} is anchored to max: ${committed(draft)}, pressed ${p}`);
+  }
+
+  const nomax = $('#nomax');
+  const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const now = new Date();
+  const today = iso(now);
+  const weekAgo = iso(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6));
+  open(nomax);
+  preset(nomax, '7');
+  check(iso(nomax.ntnRange.draftStart) === weekAgo && iso(nomax.ntnRange.draftEnd) === today && pressed(nomax) === '7',
+    'without data-ntn-max, presets count back from today');
+  click($('#away'));
+  nomax.dataset.ntnMax = '2999-12-31';
+  open(nomax);
+  preset(nomax, 'today');
+  check(iso(nomax.ntnRange.draftEnd) === today, 'a max after today leaves today as the anchor');
+  click($('#away'));
+}
+
 console.log('Enhanced select (NTN-54)');
 {
   const { document, window, mod } = await page(
@@ -535,6 +626,103 @@ console.log('Enhanced select (NTN-54)');
   const off = $('#s4 .ntn-select__trigger');
   click(off);
   check(off.disabled && !isOpen($('#s4')), 'a disabled select has a disabled trigger that does not open');
+}
+
+console.log('Enhanced select: free text with data-ntn-free (1.24)');
+{
+  const { document, window } = await page(
+    `<form id="f">
+       <label class="ntn-select" id="fr" data-ntn-select data-ntn-free>
+         <span class="ntn-select__label">Source</span>
+         <span class="ntn-select__control"><select name="src"><option value="">Any</option><option value="google">Google</option><option value="news">Newsletter</option></select></span>
+       </label>
+       <label class="ntn-select" id="fr2" data-ntn-select data-ntn-search="Find…" data-ntn-free="Add">
+         <span class="ntn-select__label">Medium</span>
+         <span class="ntn-select__control"><select name="med"><option>email</option></select></span>
+       </label>
+     </form>`);
+  const $ = (sel) => document.querySelector(sel);
+  const key = (el, k) => el.dispatchEvent(new window.KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }));
+  const type = (input, v) => { input.value = v; input.dispatchEvent(new window.Event('input', { bubbles: true })); };
+  const changes = [];
+  $('#f').addEventListener('change', (e) => changes.push(e.target.name + '=' + e.target.value));
+  const asked = [];
+  let rewrite = null;
+  let refuse = false;
+  $('#f').addEventListener('ntn:selectcreate', (e) => {
+    asked.push(e.detail.value);
+    if (refuse) e.preventDefault();
+    if (rewrite) e.detail.value = rewrite(e.detail.value);
+  });
+
+  const fr = $('#fr');
+  const select = fr.querySelector('select');
+  const trigger = fr.querySelector('.ntn-select__trigger');
+  const isOpen = () => !fr.querySelector('.ntn-select__panel').hidden;
+  const active = () => fr.querySelector('.ntn-select__option[data-ntn-active]');
+  const row = () => fr.querySelector('[data-ntn-create]');
+
+  click(trigger);
+  const search = fr.querySelector('.ntn-select__search');
+  check(search && document.activeElement === search, 'data-ntn-free brings the search box without data-ntn-search');
+  check(row() && row().hidden && row().getAttribute('role') === 'option' && row() === fr.querySelector('.ntn-select__list').firstElementChild,
+    'the free-text row is the first option, hidden while the search is empty');
+  type(search, 'GOOGLE');
+  check(row().hidden, 'an exact label match (any case) offers no free-text row');
+  type(search, 'news');
+  check(row().hidden, 'nor does an exact value match');
+  type(search, 'goo');
+  check(!row().hidden && row().textContent === 'Use “goo”' && active().textContent === 'Google',
+    `a partial match offers the row, but the listed match stays active (${row().textContent})`);
+  key(search, 'ArrowUp');
+  check(active() === row() && search.getAttribute('aria-activedescendant') === row().id, '↑ reaches the free-text row, named by aria-activedescendant');
+  type(search, EVIL);
+  check(!row().querySelector('img') && row().textContent === `Use “${EVIL}”` && window.pwned === undefined, 'typed text is drawn as text');
+  check(active() === row() && fr.querySelector('.ntn-select__empty').hidden, 'with no listed match the row is active and the empty state stays hidden');
+
+  type(search, '  Partner Site  ');
+  key(search, 'Enter');
+  check(asked.at(-1) === 'Partner Site', 'Enter fires ntn:selectcreate with the trimmed text');
+  check(select.value === 'Partner Site' && select.options[select.options.length - 1].text === 'Partner Site',
+    'a new value is appended to the native select and selected');
+  check(changes.join() === 'src=Partner Site' && !isOpen() && document.activeElement === trigger,
+    `...firing change once, closing and returning focus (${changes.join()})`);
+  check(fr.querySelector('.ntn-select__value').textContent === 'Partner Site' && new window.FormData($('#f')).get('src') === 'Partner Site',
+    'the trigger shows it and the form posts it');
+
+  click(trigger);
+  check([...fr.querySelectorAll('.ntn-select__option:not([data-ntn-create])')].some((o) => o.textContent === 'Partner Site' && o.getAttribute('aria-selected') === 'true'),
+    'the added value survives re-opening, chosen');
+
+  rewrite = (v) => v.toLowerCase();
+  type(search, 'Google ');
+  check(row().hidden, 'trailing spaces still match exactly');
+  type(search, 'GOOGLE!');
+  click(row());
+  check(select.value === 'google!' && select.options.length === 5, 'a listener may rewrite detail.value, and a click chooses the row');
+  click(trigger);
+  type(search, 'Googl');
+  rewrite = () => 'google';
+  key(search, 'ArrowUp');
+  key(search, 'Enter');
+  check(select.value === 'google' && select.options.length === 5 && !isOpen(), 'a rewritten value that exists selects that option, adding none');
+
+  rewrite = null;
+  refuse = true;
+  const before = changes.length;
+  click(trigger);
+  type(search, 'nope');
+  click(row());
+  check(isOpen() && select.value === 'google' && select.options.length === 5 && changes.length === before, 'preventDefault() refuses: nothing changes and the list stays open');
+  key(search, 'Escape');
+  refuse = false;
+
+  const fr2 = $('#fr2');
+  click(fr2.querySelector('.ntn-select__trigger'));
+  const s2 = fr2.querySelector('.ntn-select__search');
+  type(s2, 'sms');
+  check(s2.placeholder === 'Find…' && fr2.querySelector('[data-ntn-create]').textContent === 'Add “sms”', 'a data-ntn-free value replaces the word "Use"');
+  key(s2, 'Escape');
 }
 
 console.log('Enhanced select: placement and nesting (NTN-54)');

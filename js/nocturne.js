@@ -883,7 +883,11 @@ function ddReposition() {
    dropdown code owns Escape, focus return, outside clicks, Tab-out and repositioning. The list is
    built from the <select> on every open, so options added later need no refresh; refresh(root)
    redraws the trigger after the app sets the value in code. <select multiple> toggles and stays
-   open; <optgroup> becomes a labelled group. */
+   open; <optgroup> becomes a labelled group.
+   data-ntn-free (single select, implies the search box) lets the user enter a value the list lacks:
+   a search that matches no label or value exactly offers a first row, Use "text". Choosing it fires
+   a cancelable ntn:selectcreate ({ value }, which a listener may rewrite), then selects the option
+   with that value, appending one to the <select> when there is none. */
 
 let selSeq = 0;
 const selRoot = (el) => (el && el.closest ? el.closest('[data-ntn-select]') : null);
@@ -895,6 +899,8 @@ const selList = (root) => root.querySelector('.ntn-select__list');
 const selSearch = (root) => root.querySelector('.ntn-select__search');
 const selOptions = (root) => $$('.ntn-select__option', selList(root));
 const selPickable = (root) => selOptions(root).filter((o) => !o.hidden && o.getAttribute('aria-disabled') !== 'true');
+const selFree = (root) => root.hasAttribute('data-ntn-free') && !selNative(root).multiple;
+const selCreateRow = (root) => selList(root).querySelector('[data-ntn-create]');
 const selTyped = new WeakMap();
 
 /** Draws the trigger and panel once; on later calls re-syncs the trigger. */
@@ -914,7 +920,7 @@ function selSetup(root) {
     if (label) list.setAttribute('aria-labelledby', label.id);
     if (select.multiple) list.setAttribute('aria-multiselectable', 'true');
     const panel = make('div', { class: 'ntn-select__panel', 'data-ntn-placement': 'over-end', 'data-ntn-offset': '4' });
-    if (root.hasAttribute('data-ntn-search')) {
+    if (root.hasAttribute('data-ntn-search') || selFree(root)) {
       const search = make('input', { type: 'text', class: 'ntn-select__search', role: 'combobox', 'aria-autocomplete': 'list',
         'aria-expanded': 'true', 'aria-controls': list.id, autocomplete: 'off', spellcheck: 'false',
         placeholder: root.getAttribute('data-ntn-search') || 'Search…' });
@@ -977,6 +983,11 @@ function selBuild(root) {
       nodes.push(group);
     }
   }
+  // The free-text row: first, hidden until a search matches nothing exactly (see selFilter).
+  if (selFree(root)) {
+    nodes.unshift(make('div', { class: 'ntn-select__option', role: 'option', id: `${list.id}-create`,
+      'data-ntn-create': '', 'aria-selected': 'false', hidden: '' }, make('span', { class: 'ntn-select__text' })));
+  }
   list.replaceChildren(...nodes);
 }
 
@@ -995,14 +1006,51 @@ function selActivate(root, option, scroll = true) {
 function selFilter(root) {
   const search = selSearch(root);
   const q = search ? search.value.trim().toLowerCase() : '';
+  const create = selCreateRow(root);
   let hits = 0;
   selOptions(root).forEach((o) => {
+    if (o === create) return;
     o.hidden = !!q && !o.textContent.toLowerCase().includes(q);
     if (!o.hidden) hits++;
   });
   $$('[role="group"]', selList(root)).forEach((grp) => { grp.hidden = !grp.querySelector('.ntn-select__option:not([hidden])'); });
+  if (create) {
+    const exact = !q || Array.from(selNative(root).options)
+      .some((o) => o.text.trim().toLowerCase() === q || o.value.trim().toLowerCase() === q);
+    create.hidden = exact;
+    // Text only: the typed value never reaches the DOM as HTML.
+    if (!exact) { create.firstChild.textContent = `${root.getAttribute('data-ntn-free') || 'Use'} “${search.value.trim()}”`; hits++; }
+  }
   selList(root).hidden = !hits;
   root.querySelector('.ntn-select__empty').hidden = hits > 0;
+}
+
+/* After a search the first listed match is active; the free-text row only when nothing is listed,
+   so Enter keeps picking a listed option. */
+function selFirstHit(root) {
+  const hits = selPickable(root);
+  return hits.find((o) => !o.hasAttribute('data-ntn-create')) || hits[0] || null;
+}
+
+/* Chooses the typed value: ntn:selectcreate may rewrite detail.value or refuse with preventDefault
+   (the panel then stays open). The option with that value is selected, appended if it is new. */
+function selCreate(root) {
+  const select = selNative(root);
+  const search = selSearch(root);
+  const typed = search ? search.value.trim() : '';
+  if (!typed) return;
+  const ev = new CustomEvent('ntn:selectcreate', { bubbles: true, cancelable: true, detail: { value: typed } });
+  if (!root.dispatchEvent(ev)) return;
+  const value = String(ev.detail.value ?? '').trim();
+  if (!value) return;
+  let o = Array.from(select.options).find((x) => x.value === value);
+  if (!o) {
+    o = make('option', { value }, value);
+    select.append(o);
+  }
+  if (!o.selected) { o.selected = true; selFire(select); }
+  selRender(root);
+  ddClose(selCtl(root), { returnFocus: true });
 }
 
 function selOpen(root) {
@@ -1028,6 +1076,7 @@ function selFire(select) {
 /* Single: choose and close. Multiple: toggle and stay open. */
 function selPick(root, option) {
   if (!option || option.getAttribute('aria-disabled') === 'true') return;
+  if (option.hasAttribute('data-ntn-create')) { selCreate(root); return; }
   const select = selNative(root);
   const o = select.options[Number(option.dataset.ntnIndex)];
   if (!o) return;
@@ -1233,7 +1282,8 @@ function setupToggleInk(group) {
    <div class="ntn-daterange" data-ntn-daterange data-ntn-start="2026-09-01" …>
    The trigger, the preset list and the footer are markup; the two month grids are
    rendered here. Selection is draft-first: nothing leaves the component until
-   Apply (or Clear), which fires ntn:daterangechange. The data-ntn-start / -end / -time
+   Apply (or Clear), which fires ntn:daterangechange; with data-ntn-commit="instant" a preset or a
+   finished pick commits by itself. The data-ntn-start / -end / -time
    attributes always hold the committed value: an app may change them and call refresh(root),
    or call setDateRange(). The panel opens in the top layer, placed against the trigger. */
 
@@ -1361,8 +1411,12 @@ function drOnReset(e) {
   });
 }
 
-function drPresetRange(key) {
-  const today = day0(new Date());
+/* A preset counts back from today, or from data-ntn-max when that day is earlier (data that ends
+   before today): the whole window moves, so "7" is still seven days, ending on max. */
+function drPresetRange(key, root) {
+  const max = root ? drParse(root.dataset.ntnMax) : null;
+  const now = day0(new Date());
+  const today = max && max < now ? max : now;
   if (/^\d+$/.test(key)) return [shift(today, 1 - Number(key)), today];
   if (key === 'today') return [today, today];
   if (key === 'yesterday') return [shift(today, -1), shift(today, -1)];
@@ -1515,7 +1569,7 @@ function drRender(root) {
 
   const applied = drLabel(s.draftStart, s.draftEnd, s.time);
   $$('[data-ntn-range]', root).forEach((p) => {
-    const r = drPresetRange(p.getAttribute('data-ntn-range'));
+    const r = drPresetRange(p.getAttribute('data-ntn-range'), root);
     p.setAttribute('aria-pressed', String(!!r && same(r[0], s.draftStart) && same(r[1], s.draftEnd)));
   });
 
@@ -1597,6 +1651,10 @@ function drOpen(root) {
   drPlace(root);
 }
 
+/* data-ntn-commit="instant": a preset, a single date or a range's second day commits at once,
+   the way Apply does; Escape or an outside click still drops a half-picked range. */
+const drInstant = (root) => root.getAttribute('data-ntn-commit') === 'instant';
+
 /* Returns true when the click belonged to the picker. */
 function drOnClick(root, e) {
   const s = drState(root);
@@ -1615,19 +1673,23 @@ function drOnClick(root, e) {
 
   const preset = e.target.closest('[data-ntn-range]');
   if (preset) {
-    const r = drPresetRange(preset.getAttribute('data-ntn-range'));
-    if (r) { s.draftStart = r[0]; s.draftEnd = r[1]; s.hover = null; s.view = monthStart(r[1], -1); drRender(root); }
+    const r = drPresetRange(preset.getAttribute('data-ntn-range'), root);
+    if (r) {
+      s.draftStart = r[0]; s.draftEnd = r[1]; s.hover = null; s.view = monthStart(r[1], -1);
+      if (drInstant(root)) drClose(root, true); else drRender(root);
+    }
     return true;
   }
 
   const cell = e.target.closest('[data-ntn-day]');
   if (cell) {
     const d = drParse(cell.getAttribute('data-ntn-day'));
+    let done = true;
     if (s.single) { s.draftStart = d; s.draftEnd = d; }
-    else if (!s.draftStart || s.draftEnd || d < s.draftStart) { s.draftStart = d; s.draftEnd = null; }
+    else if (!s.draftStart || s.draftEnd || d < s.draftStart) { s.draftStart = d; s.draftEnd = null; done = false; }
     else s.draftEnd = d;
     s.hover = null;
-    drRender(root);
+    if (done && drInstant(root)) drClose(root, true); else drRender(root);
     return true;
   }
 
@@ -1890,7 +1952,7 @@ function onChange(e) {
   if (el.matches('[data-ntn-select] .ntn-select__control > select')) selRender(selRoot(el));
   if (el.matches('.ntn-select__search')) {
     const root = selRoot(el);
-    if (root) { selFilter(root); selActivate(root, selPickable(root)[0] || null); ddPlace(selCtl(root)); }
+    if (root) { selFilter(root); selActivate(root, selFirstHit(root)); ddPlace(selCtl(root)); }
   }
   if (el.matches('[data-ntn-combo-search]')) {
     const root = el.closest('[data-ntn-combo]');
