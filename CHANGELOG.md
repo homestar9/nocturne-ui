@@ -6,6 +6,26 @@ renamed or removed class names and tokens.
 
 ## [Unreleased]
 
+## 1.24.0 — 2026-12-11
+
+### Added
+- **Date picker instant commit: `data-ntn-commit="instant"`.** A preset click commits at once, a
+  range commits on its second day click and a single date on its day click, through the same path
+  as Apply (`ntn:daterangechange`, then `change`). The footer may leave Apply out. Escape or an
+  outside click still drops a half-picked range.
+- **Free text in the enhanced select: `data-ntn-free`.** On a single `data-ntn-select`, a search
+  that matches no option's label or value exactly offers a first row, `Use “text”` (the attribute's
+  value replaces "Use"). Choosing it fires a cancelable `ntn:selectcreate` with `{ value }`, which a
+  listener may rewrite or refuse, then selects the option with that value, appending it to the
+  native `<select>` when it is new, and fires `input` and `change`. The attribute brings the search
+  box on its own.
+
+### Changed
+- **Presets follow `data-ntn-max`.** When the max is before today, presets count back from it:
+  the whole window moves, so `7` is still seven days, ending on the max, and `today`, `yesterday`,
+  `month`, `last-month` and `ytd` use it in place of today. A preset's pressed state compares
+  against the same range. Without a max, or with one today or later, nothing changes.
+
 ## 1.23.0 — 2026-12-11
 
 ### Added

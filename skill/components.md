@@ -182,6 +182,18 @@ Options are read from it on every open; after setting its value in code, call `r
 It loses the platform picker on mobile, so opt in per select.
 - **Search:** `data-ntn-search="Search teams…"` (the placeholder) adds a filter box;
   `data-ntn-empty="No matching teams"` is shown when nothing matches.
+- **Free text:** `data-ntn-free` (single select only; it brings the search box even without
+  `data-ntn-search`) lets the user enter a value the list lacks. When the trimmed search matches no
+  option's label or value exactly (case ignored), a first row reads `Use “text”`
+  (`data-ntn-free="Add"` replaces the word). It is a `role="option"` like the rest, so `↑↓`, the
+  pointer and `↵` reach it; after typing, the first *listed* match stays active, and the row is
+  active only when nothing is listed. Choosing it fires a cancelable, bubbling `ntn:selectcreate` on
+  the block with `detail: { value }` (the trimmed text). A listener may rewrite `e.detail.value` to
+  normalise it, or call `preventDefault()` to refuse (the list stays open). Then the option whose
+  value equals it is selected, or a new `<option value="v">v</option>` is appended to the native
+  select and selected; `input` and `change` fire as for any pick, and the list closes. An appended
+  option is an ordinary option from then on, so it is listed on every later open and posts with
+  the form.
 - **Multiple:** `<select multiple>` toggles options and stays open; the trigger joins the chosen
   labels, or shows `data-ntn-placeholder` (default "Select options").
 - **Groups:** each `<optgroup>` becomes a heading; a disabled group's options can't be picked.
@@ -192,7 +204,8 @@ It loses the platform picker on mobile, so opt in per select.
   trigger's; near the bottom of the viewport it flips, its bottom 4px below the trigger's. The
   control is an `ntn-dropdown`, so it fires `ntn:dropdownshow` / `ntn:dropdownhide`.
 - Script-drawn: `__trigger` `__value` `__panel` `__search` `__list` `__option` `__text` `__tick`
-  `__group` `__empty`, with `data-ntn-active` on the active option.
+  `__group` `__empty`, with `data-ntn-active` on the active option and `data-ntn-create` on the
+  free-text row.
 
 ```html
 <label class="ntn-select" data-ntn-select data-ntn-search="Search teams…" data-ntn-empty="No matching teams">
@@ -201,6 +214,21 @@ It loses the platform picker on mobile, so opt in per select.
     <select name="teams"><option value="" selected>None</option><option value="eng">Engineering</option></select>
   </span>
 </label>
+
+<label class="ntn-select" data-ntn-select data-ntn-free data-ntn-search="Search or type a source…">
+  <span class="ntn-select__label">Campaign source</span>
+  <span class="ntn-select__control">
+    <select name="source"><option value="">Any</option><option value="google">google</option></select>
+  </span>
+</label>
+```
+
+```js
+// Store sources lower-case, and refuse anything with a space.
+document.addEventListener('ntn:selectcreate', (e) => {
+  if (/\s/.test(e.detail.value)) e.preventDefault();
+  else e.detail.value = e.detail.value.toLowerCase();
+});
 ```
 
 ## Dropdown · Multi-select — `ntn-combo`
@@ -1241,6 +1269,13 @@ draft-first: presets and clicks change nothing outside the panel until **Apply**
 `ntn:daterangechange` with `{ start, end }` as `YYYY-MM-DD` (and `startDate` / `endDate` as
 `Date`s). Cancel, Escape, or a click outside reverts.
 
+**Instant commit.** `data-ntn-commit="instant"` on the root drops the draft step: a preset click
+commits at once, a range commits on its second day click, and a single date on its day click. A
+commit is the one Apply makes (`ntn:daterangechange`, then a bubbling `change`, then the panel
+closes), so the footer can leave Apply out; the picker works with it or without. Escape or a click
+outside still drops a half-picked range (one day clicked). Keep the default draft mode for a date
+with a time input, which would close before the time is set.
+
 Each month heading's year is a number input that reads as plain text (`__year`, drawn by
 `nocturne.js`; only the pointer cursor hints at it). Clicking it shows a small field: type a year,
 or step it with `↑` `↓` or the spin buttons, and the month jumps there. `Esc` puts the year back,
@@ -1252,6 +1287,12 @@ Latin digits (Thai, Persian, Arabic, Japanese-era) keep a plain heading.
 Set the initial range with `data-ntn-start` / `data-ntn-end`; bound it with `data-ntn-min` /
 `data-ntn-max`. Preset keys on `data-ntn-range`: a plain number (last N days, ending today),
 `today`, `yesterday`, `month`, `last-month`, `ytd`.
+
+Presets count back from today, or from `data-ntn-max` when that day is before today (data that ends
+yesterday, or a report imported last week). The whole window moves rather than being clipped: with
+`data-ntn-max="2026-06-30"`, `7` is 24–30 June, `today` is 30 June, `yesterday` 29 June, `month`
+1–30 June, `last-month` May and `ytd` 1 January–30 June. A preset button is pressed when the
+draft equals its anchored range. A max of today or later leaves today as the anchor.
 
 **Single date.** Add `data-ntn-single` to the root (and `ntn-daterange--single` for the tighter
 padding), ship one `__cal`, and drop the preset column. A click sets start and end to the same
@@ -1715,6 +1756,7 @@ table, so header, toolbar, filter form and pager can sit anywhere in that wrappe
 | `data-ntn-nest` on `.ntn-tree` | Lets leaf rows accept a child on drop |
 | `data-ntn-multi` on `.ntn-tree` | ⌘/ctrl-click selects several rows |
 | `data-ntn-select` on `.ntn-select` | Draws a listbox over the native select (which still posts and fires `change`); `data-ntn-search`, `data-ntn-empty`, `data-ntn-placeholder` |
+| `data-ntn-free` on a `data-ntn-select` block | Offers `Use “text”` for a search the list lacks; fires cancelable `ntn:selectcreate` (`detail.value`, rewritable), then selects or appends that option |
 | `data-ntn-combo` on `.ntn-combo` | Owns the listbox: open/close, filtering, keyboard, chips; fires `ntn:combochange` |
 | `data-ntn-multi` / `data-ntn-max="2"` on `.ntn-combo` | Multi-select, and how many chips show before `+N` |
 | `data-ntn-combo-value` / `-search` / `-count` / `-none` | Trigger readout, filter input, "n selected", clear-all |
@@ -1736,9 +1778,10 @@ table, so header, toolbar, filter form and pager can sit anywhere in that wrappe
 | `data-ntn-theme-toggle` | Flips dark ⇄ light, persists, swaps the icon |
 | `data-ntn-theme-set="dark\|light\|auto"` | Sets a specific theme preference |
 | `data-ntn-daterange` on `.ntn-daterange` | Renders the month grids, owns selection, opens the panel in the top layer; fires `ntn:daterangechange` on Apply or Clear |
+| `data-ntn-commit="instant"` on the root | A preset, a single date or a range's second day commits at once, as Apply does; Apply may be left out |
 | `data-ntn-start` / `-end` / `-min` / `-max` | Range and bounds, `YYYY-MM-DD`; start / end / time always hold the committed value (change them + `refresh(root)`, or call `setDateRange()`) |
 | `data-ntn-name="field"` on `.ntn-daterange` | Posts `field` (ISO start) and, for a range, `field-end` with its form; fires `change`, honours `form.reset()` |
 | `data-ntn-single` on the root | One date instead of a range |
 | `data-ntn-time="09:30"` + `data-ntn-daterange-time` on an input | Adds a time to a single date; event gains `time`, `startISO`, `endISO` |
-| `data-ntn-range="7\|today\|month\|last-month\|ytd"` on a preset | Sets the draft range |
+| `data-ntn-range="7\|today\|yesterday\|month\|last-month\|ytd"` on a preset | Sets the draft range (commits it with `data-ntn-commit="instant"`); counts back from `data-ntn-max` when that is before today |
 | `data-ntn-daterange-label` / `-summary` / `-apply` / `-cancel` / `-clear` | The picker's trigger text, footer readout, and buttons |

@@ -244,8 +244,8 @@
           </header>
           <div class="ntn-card"><div class="ntn-card__body ntn-stack">
             <textarea hidden data-sink-source="From a CDN" data-sink-lang="html" data-sink-inline>
-              <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.23.0/dist/nocturne.css">
-              <script type="module" src="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.23.0/js/nocturne.js"></script>
+              <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.24.0/dist/nocturne.css">
+              <script type="module" src="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.24.0/js/nocturne.js"></script>
             </textarea>
             <div class="ntn-row">
               <a class="ntn-btn ntn-btn--sm ntn-btn--primary" href="dashboard.html"><i class="fa-light fa-gauge-high"></i>Example: Dashboard</a>
@@ -264,8 +264,8 @@
               <title>My app</title>
               <!-- Paint the stored theme before first paint, so light users never see a dark flash. -->
               <script>try{var p=localStorage.getItem('ntn-theme')||'dark';document.documentElement.setAttribute('data-theme',p==='auto'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):p)}catch(e){}</script>
-              <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.23.0/dist/nocturne.css">
-              <script type="module" src="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.23.0/js/nocturne.js"></script>
+              <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.24.0/dist/nocturne.css">
+              <script type="module" src="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.24.0/js/nocturne.js"></script>
               <!-- Icons: Font Awesome. The free set has no Light weight, so the rule below draws Light
                    classes with the Solid faces. Swap both for your Pro kit if you have one. -->
               <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
@@ -323,7 +323,7 @@
             <html lang="en" data-theme="dark">
 
             <!-- Accent: load at most one theme after nocturne.css. Violet needs none. -->
-            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.23.0/themes/emerald.css">
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@homestar9/nocturne-ui@1.24.0/themes/emerald.css">
 
             <!-- Density: compact tightens the whole app; it also works on any subtree. -->
             <html lang="en" data-theme="dark" data-density="compact">
@@ -567,7 +567,7 @@
           <header class="sink__head">
             <h2 class="sink__title">Select</h2>
             <code class="sink__code">.ntn-select</code>
-            <p class="sink__note">A native <code>&lt;select&gt;</code>, restyled — smallest footprint, and it gets the platform picker on mobile for free. Add <code>data-ntn-select</code> and <code>nocturne.js</code> draws a listbox over it instead (search with <code>data-ntn-search</code>, an empty state with <code>data-ntn-empty</code>), while the native select still posts and fires <code>change</code>. Reach for <a href="#combo">Dropdown</a> when options need descriptions, icons or chips.</p>
+            <p class="sink__note">A native <code>&lt;select&gt;</code>, restyled — smallest footprint, and it gets the platform picker on mobile for free. Add <code>data-ntn-select</code> and <code>nocturne.js</code> draws a listbox over it instead (search with <code>data-ntn-search</code>, an empty state with <code>data-ntn-empty</code>, a typed value the list lacks with <code>data-ntn-free</code>), while the native select still posts and fires <code>change</code>. Reach for <a href="#combo">Dropdown</a> when options need descriptions, icons or chips.</p>
           </header>
           <div class="ntn-card"><div class="ntn-card__body ntn-stack">
             <label class="ntn-select" style="max-width:280px" data-sink-example="Stacked label">
@@ -619,6 +619,11 @@
               <label class="ntn-select ntn-select--inline" data-ntn-select data-sink-example="Enhanced, inline">
                 <span class="ntn-select__label">Sort by</span>
                 <span class="ntn-select__control"><select><option>Newest</option><option>Oldest</option><option>Most active</option></select></span>
+              </label>
+              <label class="ntn-select" data-ntn-select data-ntn-search="Search or type a source…" data-ntn-free data-sink-example="Enhanced, free text">
+                <span class="ntn-select__label">Campaign source</span>
+                <span class="ntn-select__control"><select name="utm-source"><option value="" selected>Any</option><option value="google">google</option><option value="newsletter">newsletter</option><option value="linkedin">linkedin</option></select></span>
+                <span class="ntn-select__hint">Type a source the list lacks and choose <b>Use &ldquo;&hellip;&rdquo;</b>.</span>
               </label>
             </div>
             <div class="ntn-grid ntn-grid--2">
@@ -973,7 +978,7 @@
           <header class="sink__head">
             <h2 class="sink__title">Date &amp; range picker</h2>
             <code class="sink__code">.ntn-daterange</code>
-            <p class="sink__note">Presets, two months, draft-then-apply. Click a month's year to type it or step it. Nothing leaves the component until <b>Apply</b>, which fires <code>ntn:daterangechange</code>. <code>data-ntn-single</code> turns the same component into a single-date picker; add <code>data-ntn-time</code> and a footer time input for date + time. A <code>data-ntn-daterange-clear</code> button empties it, <code>data-ntn-name</code> posts it with a form, and <code>setDateRange()</code> sets it from code. The panel opens in the top layer: try one at the bottom of the window, inside a card, or in the Modal example.</p>
+            <p class="sink__note">Presets, two months, draft-then-apply. Click a month's year to type it or step it. Nothing leaves the component until <b>Apply</b>, which fires <code>ntn:daterangechange</code>. <code>data-ntn-single</code> turns the same component into a single-date picker; add <code>data-ntn-time</code> and a footer time input for date + time. A <code>data-ntn-daterange-clear</code> button empties it, <code>data-ntn-name</code> posts it with a form, and <code>setDateRange()</code> sets it from code. The panel opens in the top layer: try one at the bottom of the window, inside a card, or in the Modal example. With <code>data-ntn-commit="instant"</code> a preset or a finished pick commits by itself, so the footer can drop Apply; presets count back from <code>data-ntn-max</code> when that day is before today.</p>
           </header>
           <div class="ntn-card"><div class="ntn-card__body ntn-stack">
             <div class="ntn-row">
@@ -1011,6 +1016,35 @@
               <span class="sink__label" id="daterange-readout">no change yet</span>
             </div>
             <hr class="ntn-divider">
+            <div class="ntn-row">
+              <div class="ntn-daterange" data-ntn-daterange data-ntn-commit="instant" data-ntn-max="2026-06-30" data-sink-example="Instant, data ending 30 Jun 2026">
+                <button class="ntn-daterange__trigger" type="button" aria-expanded="false">
+                  <i class="fa-light fa-calendar-range"></i>
+                  <span class="ntn-daterange__value" data-ntn-daterange-label data-ntn-placeholder="All time"></span>
+                  <i class="fa-light fa-chevron-down ntn-daterange__caret"></i>
+                </button>
+                <div class="ntn-daterange__panel" hidden>
+                  <div class="ntn-daterange__row">
+                  <div class="ntn-daterange__presets">
+                    <button type="button" class="ntn-daterange__preset" data-ntn-range="7">Last 7 days</button>
+                    <button type="button" class="ntn-daterange__preset" data-ntn-range="28">Last 28 days</button>
+                    <button type="button" class="ntn-daterange__preset" data-ntn-range="90">Last 90 days</button>
+                  </div>
+                  <div class="ntn-daterange__cals">
+                    <div class="ntn-daterange__cal" data-ntn-cal="0"></div>
+                    <div class="ntn-daterange__cal" data-ntn-cal="1"></div>
+                  </div>
+                  </div>
+                  <footer class="ntn-daterange__foot">
+                    <span class="ntn-daterange__summary" data-ntn-daterange-summary></span>
+                    <div class="ntn-daterange__actions">
+                      <button class="ntn-btn ntn-btn--subtle ntn-btn--sm" type="button" data-ntn-daterange-cancel>Cancel</button>
+                    </div>
+                  </footer>
+                </div>
+              </div>
+              <span class="sink__label">Instant: a preset or the second day commits; no Apply. Presets end on <code>data-ntn-max</code>.</span>
+            </div>
             <div class="ntn-row">
               <span class="sink__label" style="min-width:64px">Tiny</span>
               <div class="ntn-daterange ntn-daterange--xs" data-ntn-daterange data-sink-example="Tiny">
@@ -4468,6 +4502,8 @@
               // ntn:tabchange         tablist     { value, tab, initial }
               // ntn:toggle            group       { value, pressed }
               // ntn:combochange       combo       { value, values, labels, multiple }, then a plain change
+              // ntn:selectcreate      select      { value } before a typed value is chosen (data-ntn-free);
+              //                                   rewrite detail.value, or preventDefault() to refuse
               // ntn:dropdownshow      dropdown    { panel }
               // ntn:dropdownhide      dropdown    { panel }
               // ntn:tablechange       table       { page, pages, size, matched, total }
