@@ -6,6 +6,8 @@ renamed or removed class names and tokens.
 
 ## [Unreleased]
 
+## 1.24.0 — 2026-12-11
+
 ### Added
 - **Date picker instant commit: `data-ntn-commit="instant"`.** A preset click commits at once, a
   range commits on its second day click and a single date on its day click, through the same path
