@@ -5557,6 +5557,8 @@ i:is([class*=fa-], [data-icon], :empty) {
 }
 .ntn-table th.ntn-table__num, .ntn-table th.ntn-table__actions {
   text-align: right;
+  font-family: inherit;
+  font-variant-numeric: normal;
 }
 .ntn-table__empty {
   padding: 34px var(--ntn-space-4);

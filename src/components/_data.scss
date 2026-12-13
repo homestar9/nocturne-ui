@@ -41,8 +41,9 @@
   &__num { text-align: right; font-family: var(--ntn-font-mono); font-variant-numeric: tabular-nums; color: var(--ntn-text-primary); }
   &__primary { color: var(--ntn-text-primary); font-weight: var(--ntn-weight-medium); }
   &__actions { text-align: right; white-space: nowrap; }
-  // A header over a numeric or actions column aligns with its values; the th rule above would win.
-  th.ntn-table__num, th.ntn-table__actions { text-align: right; }
+  // A header over a numeric or actions column aligns with its values (the th rule above would win),
+  // but keeps the header font: only the values are mono.
+  th.ntn-table__num, th.ntn-table__actions { text-align: right; font-family: inherit; font-variant-numeric: normal; }
   &__empty { padding: 34px var(--ntn-space-4); text-align: center; color: var(--ntn-text-muted); }
   // Bevel: a raised header. Lit from above, each cell with a lit left edge and a shaded right.
   &--bevel {
