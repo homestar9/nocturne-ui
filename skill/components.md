@@ -1054,7 +1054,7 @@ the `?` means nothing to a screen reader:
 ## Table — `ntn-table`
 
 A wrapper block; `table`, `th`, `td` are styled by tag. Cell classes: `__num` (right-aligned
-mono), `__primary` (emphasised first column), `__actions` (right-aligned button cell),
+mono; on the column's `th` it right-aligns the header and keeps the header font), `__primary` (emphasised first column), `__actions` (right-aligned button cell),
 `__empty` (empty-state cell). A row header (`<th scope="row">` in `<tbody>`, the cell that names
 its row) is drawn as a body cell with the `__primary` emphasis, so it needs no class.
 Modifiers: `--bevel`, `--striped`; they combine

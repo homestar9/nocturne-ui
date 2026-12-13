@@ -347,6 +347,10 @@ try {
     'a row header cell (tbody th) wraps, can be selected and takes the body rule');
   const tdOnly = rules.filter((r) => /tr:last-child td\b|--striped tbody td\b/.test(r.sel)).map((r) => r.sel);
   check(tdOnly.length === 0, '...and no last-row or striped rule targets td alone' + (tdOnly.length ? ': ' + tdOnly.join(' | ') : ''));
+  // NTN-66: `.ntn-table th { text-align: left }` outranks the bare cell classes, so headers need their own rule.
+  const numHead = rules.find((r) => r.sel.includes('.ntn-table th.ntn-table__num') && r.sel.includes('.ntn-table th.ntn-table__actions'));
+  check(numHead && /text-align:\s*right/.test(numHead.body) && /font-family:\s*inherit/.test(numHead.body),
+    'a __num or __actions header aligns right with its column, in the header font (not mono)');
 
   // A section body with nothing before it (no head, no description) takes no top margin.
   const headless = rules.find((r) => r.sel === '.ntn-section__body:first-child');

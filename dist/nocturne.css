@@ -1,4 +1,4 @@
-/*! Nocturne nocturne.css v1.24.0 — dark-first SaaS design system.
+/*! Nocturne nocturne.css v1.24.1 — dark-first SaaS design system.
  *  Compiled from src/*.scss. Edit files in src/, never in dist/. */
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:wght@400..700&display=swap");
@@ -5556,6 +5556,11 @@ i:is([class*=fa-], [data-icon], :empty) {
 .ntn-table__actions {
   text-align: right;
   white-space: nowrap;
+}
+.ntn-table th.ntn-table__num, .ntn-table th.ntn-table__actions {
+  text-align: right;
+  font-family: inherit;
+  font-variant-numeric: normal;
 }
 .ntn-table__empty {
   padding: 34px var(--ntn-space-4);
