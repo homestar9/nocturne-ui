@@ -6,6 +6,8 @@ renamed or removed class names and tokens.
 
 ## [Unreleased]
 
+## 1.24.1 — 2026-12-13
+
 ### Fixed
 - **Number and actions column headers align right (NTN-66).** `.ntn-table th`'s `text-align: left`
   outranked `__num` and `__actions`, so `<th class="ntn-table__num">` sat at the left of a column
